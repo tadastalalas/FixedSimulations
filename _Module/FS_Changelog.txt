@@ -1,0 +1,87 @@
+﻿FS v1.4.0 :
+
+- TODO-FS (design debt, not yet done; none blocks the v1.4.0 release, see docs/CALIBRATION.md):
+   Phase re-roll: the last striker/target pick is used unchecked; Approach leaks melee strikes at (1-p)^13 (SimulationPhasePatches.RerollStriker/RerollStruck).
+   MayBeStruck: 'skirmishing' unused, so skirmishing HA/JavCav take infantry melee; unreachable duplicate screening block.
+   AI battles refill engaged troops to cap every round (setup per session): no waves, no wave morale recovery; differs from player sims and REAL.
+   SIM SUMMARY v=2 lacks the rest of the ledger (step 3b-3): strike accounting (skipped/leaked/exhausted), pools and spent, per-phase hits and downs, missile strikes from fractional pools, start-line context (simulation context, troop-power context per class × side, battle advantage.
+   Ammo pools allow a full strike from a fractional remainder, so pools end slightly negative (BattlePhases.ConsumeAmmo).
+   SIM log: no SIM lines with phases off or in hideouts (3b-4).
+   TUNING.md covers only part of the gameplay constants; every constant needs a verdict and a metric.
+   FS-FEATURE headers missing in most files.
+   SIM split under RBM (Auto = 50/50) is right only for siege assaults; RBM field battles split by a square-root share (FieldShare; F1, EngagedCapHelper.UseEqualSplit).
+   RBM field waves are synchronised across sides and re-target the split at every wave; the SIM refills each side alone below 50 % of its start share (F15, SimulationReinforcementPatch).
+   Naval battles and sea raids keep NavalDLC's own strike ticks (not × 2.2): their troop fights run ~2.2× longer in rounds while ship weapons keep vanilla pace (SimulationTickPatch).
+   Globals.Reserves and Globals.Morale are not cleared on game end; battles still running then keep the old campaign in memory (SubModule.OnGameEnd).
+   Missile kills run low on both sides (−11 to −57 %) and archers melee too much: their arrow pool runs dry mid-battle while real archers shoot all battle; pace the pool per round (F31).
+- Added calibration logging for real battles (Debug Logs):
+   Battle clock counts battle time only; deployment reported separately (deploy=).
+   Fled (left the field alive) and panicked troops per class; first panic time per side.
+   Deployment census per class and tier (replaces "spawned tiers"); reinforcement waves with class tally; fielded, unfielded and engine spawn plan per side.
+   Battle result (winner, resolved, enemy retreated), player kills, player-general flag.
+   First melee kill counts troop melee kills only; missile flag taken from the killing blow.
+   SUMMARY v=2 src=REAL replaces SUMMARY-REAL (schema in docs/CALIBRATION.md).
+   Downs after the battle result (chase) reported separately (xPostDown, tail); dur ends at the result.
+   Friendly kills listed separately (ff=), excluded from kills and xtab; kills by a horse credited to its rider.
+- Added a ctx line to SIM and REAL battle starts: pairing key, mod version, damage model, battle sizes, wave count, difficulty, strengths, leader Tactics, full settings.
+- Debug log session header lists active modules with versions and the Harmony owners of the simulation methods.
+- Oversized debug logs are archived with a timestamp instead of deleted; a write failure is reported in rgl_log.
+- Fixed the SIM start line printing "seed=, seed=".
+- REAL log: every human is tagged when it enters the battle as Roster (start map-event roster), Joined (party absent at start) or Extra (mod-spawned or beyond the roster).
+   Kill/death tables, xtab and timing landmarks count Roster only; Joined/Extra reported per side with origin, party and troop id.
+   Audit compares engine-spawned with tracked Roster troops (audit=); removals without kill, wound or flight counted (gone=); flight after the result counted (xPostFled).
+   Reinforcement batches grouped into waves by the engine timer (xWaves, xBatches); engine spawn settings logged at deployment.
+   Extra snapshot at the battle result; player side in ctx and SUMMARY.
+- Session header lists kind, owner and priority of every Harmony patch on the simulation methods and on the mission spawn, banner, morale and battle-end classes.
+- Fixed the SIM start line showing battle #0; SIM start and SUMMARY lines print dmg= instead of rcm=.
+- REAL log tracks player command: role (general/sergeant), Roster held in player-controlled formations per snapshot (PC) and at most (xPlayerCmd), team split, non-vanilla mission behaviors; DefenderAdvantageFactor logged with 4 decimals.
+- Session header: mission patch owners also cover MissionSpawnSettings, BattleDeploymentHandler, AssignPlayerRoleInTeamMissionController and SandBoxMissions.
+- REAL log: team AI timeline (general, tactic, per-formation AI control, behavior and movement order), logged when it changes; mission patch owners also cover Team, OrderController, Formation and the team AI classes.
+- Added REAL log step 2: hit ledger between Roster troops (landed/blocked hits taken per class, damage and armor absorbed per hit, hits ≥ OverkillCap × max HP, body parts, horse share), fielded/down by class × tier, missile/melee kill timeline, ammo and morale per snapshot; new SUMMARY keys (schema in docs/CALIBRATION.md).
+- REAL log names the code that initialises mission spawning and the DefenderAdvantageFactor it passes (Postfix DefaultBattleMissionAgentSpawnLogic.InitWithSinglePhase).
+- SimulationHitRcmPatches.OverkillCap made internal so the REAL hit ledger uses the same threshold.
+- Fixed REAL zone lines naming Head and ArmLeft by enum aliases (CriticalBodyPartsBegin/End); spawn-init callers no longer list the logging postfix.
+- SIM log moved to SUMMARY v=2 src=SIM (schema in docs/CALIBRATION.md):
+   Counts from the simulation start instead of vanilla TroopCasualties since the map event began.
+   Per side: initial, fielded, unfielded, killed, wounded, fled, routed, alive and benched at the result, waves, reinforced.
+   End reason (rout rule, run-away, wipe), origin (player/ai/joined), seed, hits taken, damage and strikes per down, kills by blow type, morale at start and end.
+   Round landmarks: first kill (artillery included), first melee kill, 25/50/75 % of downs; pursuit rounds and downs.
+   Audit against vanilla TroopCasualties and, for player simulations, the fielded balance.
+   3-round lines add missile/melee kills; end tallies add fled per class and routed engaged+benched.
+- Siege artillery wounds counted as wounded (were counted as killed).
+- REAL log: downs by hits taken before going down (downHits, xDownHits) and missiles shot per side (xShots); mission patch owners logged at each REAL deployment census instead of the session header (RBM AI patches its mission classes per mission, after mission start).
+- Session header lists the Harmony owners of AllocateTroops, EndSimulation, GetSimulationTicksForBattleRound and SimulateBattleRound (Auto Resolve Rebalanced hook points).
+- Auto Resolve Rebalanced is no longer needed and is switched off when installed: all its Harmony patches are removed after module load and again at each game start. One red message says whether it worked; a line goes to the mod log even with Debug Logs off.
+   SubModule.xml: hard dependency replaced by an optional load-order entry (if installed, ARR loads first so its patches exist when they are removed).
+   Siege artillery applies its kill damage once (the second call only served ARR's one-shot guard).
+- SimulateHit rebuild keeps bonuses other mods add before it (BetterAttributes' hero bonus was discarded); Mettle still adjusts the result after FixedSimulations.
+- SIM log: each battle start lists the Harmony owners of the simulation methods (the session header can be written before mods that patch late, e.g. Mettle).
+- Simulated hits without Realistic Combat Mod or RBM Combat now use a Vanilla damage model: armor per body zone through the game's own mission damage formulas (same zones, horse share and caches as the RCM/RBM models). Damage Calibration and Horse Hit Share apply to every setup; logs show dmg=Vanilla instead of dmg=none.
+- SIM log: hit ledger per side — applied damage per strike after Mettle (xDmgPerHit; was FixedSimulations' number before Mettle, now xFsDmgPerHit), heavy/floor/penetration shares, average damage parts (vanilla base, other mods' bonus, damage-model factor, phase factor), heavy hits and damage per hit per class, downs by strikes taken (downHits, xDownHits), fielded and down tiers.
+- Simulated hits are now real hits: each strike lands on a random body zone and deals the damage the active damage model (RCM, RBM Combat or Vanilla) gives for that weapon, skill and armor. Vanilla's tier-based number, its terrain modifiers and its morale damage factor are no longer used.
+   New setting "Leader Bonuses in Simulations" (default off): keeps vanilla's simulation-only leader bonus (Tactics battle advantage, simulation perks such as Pre-Battle Maneuvers, leader power).
+   Removed the compensations for the old tier-based number: armor-factor compression and clamps (SpreadExponent, MinPairFactor/MaxPairFactor) and the 30 % penetration roll; the body-zone draw replaces them.
+   SIM start lines show the mean damage of one landed hit per troop pair for every damage model (were RCM pair factors only).
+   SIM SUMMARY: xBase is now the hit damage from the damage model; xLeader replaces xPair; xPenShare removed.
+- Calibration from Rhagaea (REAL ×5 vs SIM ×3):
+   Model hits scaled by HitQuality 0.51: real landed hits average half the models' ideal hit (TUNING #6).
+   RBM 15 % retreat rule switched off: the losing side fought to the last in every real battle (TUNING #7).
+- Fixed the SIM start line's hit damage per troop pair appearing only with Realistic Combat Mod; it now shows for every damage model.
+- Simulated hits now work like real ones (D3 + D8, docs/SIM_MODEL.md; TUNING #8, #9):
+   Each strike is one landed hit: 2.2× vanilla's strikes per round (naval battles keep NavalDLC's count); the factors that made one strike stand for several hits are gone (approach volley ×6, RBM archers ×1.5 after the approach, melee javelins ×4.5).
+   Damage Calibration default 1.0 (was 1.5); a value saved in MCM stays.
+   Troops keep their damage for the whole battle and go down when it reaches their max HP (was a random roll per strike, no memory). Wounded or killed is still vanilla's survival chance; heroes keep vanilla hit points; AI battles carry the damage between simulation sessions.
+   No per-strike cap at 0.65 × max HP any more; the threshold only marks heavy hits in the logs (OverkillCap renamed HeavyHitFraction).
+- Calibration from Rhagaea (D3 + D8 runs, F25; TUNING #10, #11):
+   Missiles that meet a shield are now blocked (no damage, ammo spent) at the share real battles show (foot 0.33, mounted 0.18), instead of every shielded hit dealing 45 % (RBM) or 60 % damage; landed missiles deal full damage.
+   Morale shock per casualty 26 → 7: real armies keep their morale until most of the side is gone, so defenders now fight nearly to the last.
+   SIM log: blocked missiles per class (blocked r[]) and xBlockedTaken; hit counts and damage per hit count landed strikes only.
+- Simulated troops now have the max HP real battles give them: their own hit points plus their party leader's hit-point perks (Thick Hides, Hardy Frontline, Picked Shots, Well Built, Hard Knock, Unwavering Defense, Minister of Health; D9).
+   Logs: average max HP per side at the start (SIM start line and REAL census maxHp, SUMMARY xMaxHp); SIM heavy hits use the same max HP.
+- Build: RBM's and RCM's DLLs referenced at compile time only when installed, so the Harmony analyzer checks the bridge type names (BHA0003); no runtime dependency added.
+- Fixed lost SIM summaries: player simulations write the finished line and SUMMARY when the result is decided, so reloading at the result screen no longer loses them.
+- Added REAL `hp check` census line (base, SIM and mission max HP of non-hero troops, active agent-stat model); mission patch owners include the agent-stat model.
+- Simulated troops' max HP now includes Perk Fixes and Rebalance's surgeon Minister of Health, as its mission patch adds it.
+   REAL log: hp check shows the mission model's value (model=); new "hp gain by party" line.
+- Simulated spearmen hit harder in field battles (sieges unchanged): real battles showed spears killing 1.3–3× more.
+- Simulated archers keep shooting while they have arrows and join the melee less often once out.
