@@ -1,4 +1,9 @@
-﻿using HarmonyLib;
+﻿using FixedSimulations.Compat;
+using FixedSimulations.Core;
+using FixedSimulations.Diagnostics;
+using FixedSimulations.Missions;
+using FixedSimulations.Simulation;
+using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.Core;
@@ -13,29 +18,36 @@ namespace FixedSimulations
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
-            _harmony = new Harmony(Globals.HarmonyId);
+            McmBridge.Load();
+            _harmony = new Harmony(ModInfo.HarmonyId);
             _harmony.PatchAll(typeof(SubModule).Assembly);
         }
-        
+
         protected override void OnBeforeInitialModuleScreenSetAsRoot()
         {
             base.OnBeforeInitialModuleScreenSetAsRoot();
-            ModCompat.DisableAutoResolveRebalanced("after load"); // every module's OnSubModuleLoad has run
+            ModCompat.SwitchOffSimulationMods("after load"); // every module's OnSubModuleLoad has run
         }
-        
+
+        protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
+        {
+            base.OnGameStart(game, gameStarterObject);
+            ModSettings.Reload();
+        }
+
         public override void OnGameInitializationFinished(Game game)
         {
             base.OnGameInitializationFinished(game);
             if (game.GameType is not Campaign) return;
-            ModCompat.DisableAutoResolveRebalanced("game start"); // catches patches added while the game started
-            ModCompat.ShowArrResult();
+            ModCompat.SwitchOffSimulationMods("game start"); // RBM patches again at every game start
+            ModCompat.ShowSwitchedOff();
             ModCompat.WarnIfConflicting();
         }
-        
+
         public override void OnMissionBehaviorInitialize(Mission mission)
         {
             base.OnMissionBehaviorInitialize(mission);
-            if (DebugLog.Enabled && Campaign.Current is not null && MapEvent.PlayerMapEvent is not null
+            if (FsLog.Enabled && Campaign.Current is not null && MapEvent.PlayerMapEvent is not null
                 && mission.CombatType == Mission.MissionCombatType.Combat)
                 mission.AddMissionBehavior(new RealBattleLog());
         }
@@ -43,9 +55,9 @@ namespace FixedSimulations
         protected override void OnSubModuleUnloaded()
         {
             base.OnSubModuleUnloaded();
-            _harmony?.UnpatchAll(Globals.HarmonyId);
+            _harmony?.UnpatchAll(ModInfo.HarmonyId);
         }
-        
+
         public override void OnGameEnd(Game game)
         {
             base.OnGameEnd(game);

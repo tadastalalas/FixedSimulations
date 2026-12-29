@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Polski" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="Poprawione symulacje" />
+		<string id="FS_JKtr4Xc" text="Ogólne" />
+		<string id="FS_ZuPp74v" text="Włącz limit walczących jednostek" />
+		<string id="FS_QcyH9EA" text="W symulowanych bitwach walczy naraz tylko tyle jednostek co w prawdziwej bitwie, a posiłki przychodzą z rezerw. [Domyślnie: włączone]" />
+		<string id="FS_iJHmmGl" text="Posiłki poniżej (%)" />
+		<string id="FS_4vVbxwX" text="Strona wzywa posiłki, gdy liczba jej walczących jednostek spadnie poniżej tego procentu jej części limitu. [Domyślnie: 50]" />
+		<string id="FS_lLlup5J" text="Ręczny limit łączny" />
+		<string id="FS_ECzSJ4s" text="0 = limity zależą od opcji wielkości bitwy w grze (bitwy polowe, oblężenia, wypady i bitwy morskie mają osobne wartości). Każda inna wartość to łączny limit dla wszystkich rodzajów bitew. [Domyślnie: 0]" />
+		<string id="FS_ohpoxna" text="Zasada podziału jednostek" />
+		<string id="FS_puDQv1m" text="Auto: równy podział 50/50, gdy RBM jest wczytany (RBM wyrównuje prawdziwe bitwy), w innym razie proporcjonalny podział gry (najwyżej 75% dla jednej strony). Możesz też wybrać zasadę. [Domyślnie: Auto]" />
+		<string id="FS_lDVcz0P" text="Auto (wykrywa RBM)" />
+		<string id="FS_DBeq0tO" text="Proporcjonalny jak w grze" />
+		<string id="FS_720KYdy" text="Równy 50/50" />
+		<string id="FS_nQeTkyF" text="Używaj kolejności pojawiania się jednostek" />
+		<string id="FS_MLyjUQD" text="Wybiera walczące jednostki w kolejności z prawdziwych bitew: najpierw bohaterowie, potem według opcji priorytetu pojawiania się jednostek w grze. Strony SI używają moda Unit Spawn Prioritization For AI, gdy jest włączony. [Domyślnie: włączone]" />
+		<string id="FS_RZxBdcW" text="Odtwarzaj morale prawdziwych bitew" />
+		<string id="FS_IrLd4WG" text="Symulowane bitwy używają morale prawdziwych bitew: spada wraz ze stratami, rośnie po przybyciu posiłków, a przy niskim morale uciekają pojedyncze jednostki. Oddziały nie tracą już 3 punktów morale za każdą przegraną rundę symulacji. [Domyślnie: włączone]" />
+		<string id="FS_y9DfYSd" text="Rodzaje bitew" />
+		<string id="FS_P8VhZtJ" text="Bitwy polowe" />
+		<string id="FS_es8YrZ6" text="Oblężenia" />
+		<string id="FS_yf2ogSa" text="Wypady" />
+		<string id="FS_85MXe1S" text="Grabieże" />
+		<string id="FS_uawOTPP" text="Kryjówki" />
+		<string id="FS_NvQXDoL" text="Atakujący są ograniczeni do liczby jednostek z prawdziwej misji w kryjówce; bronią się wszyscy bandyci. [Domyślnie: włączone]" />
+		<string id="FS_XTLfglr" text="Bitwy morskie" />
+		<string id="FS_tTZshpx" text="Mody walki (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="Używaj modelu obrażeń RCM" />
+		<string id="FS_KJB6c9w" text="Gdy Realistic Combat Mod (RCM) jest wczytany, symulowane trafienia używają jego zasad pancerza i broni (kolczuga przeciw cięciom, płyty przeciw kłuciu, urazy od uderzeń, przebijalność pocisków). Bez RCM nie działa. [Domyślnie: włączone]" />
+		<string id="FS_WUE1K30" text="Używaj modelu obrażeń RBM" />
+		<string id="FS_Mjsd6oz" text="Gdy moduł Combat z RBM jest włączony (a RCM nie jest wczytany), symulowane trafienia używają wartości pancerza, materiałów i wzoru obrażeń RBM. Bez RBM Combat nie działa. [Domyślnie: włączone]" />
+		<string id="FS_vft7dFI" text="Kalibracja obrażeń" />
+		<string id="FS_1uqSPI4" text="Mnoży obrażenia symulowanych trafień, z RCM i RBM lub bez nich. 1.0 = każde trafienie zadaje obrażenia jednego trafienia z prawdziwej bitwy. Zwiększ, aby skrócić bitwy. [Domyślnie: 1.0]" />
+		<string id="FS_goT1C9i" text="Udział trafień w konia (%)" />
+		<string id="FS_UozZ5ZT" text="Część trafień w jednostki konne, która trafia w konia i jego pancerz zamiast w jeźdźca. Dotyczy nowo obliczanych par. [Domyślnie: 25]" />
+		<string id="FS_RHE2RtV" text="Premie dowódcy w symulacjach" />
+		<string id="FS_vOmdRGs" text="Gra daje symulowanym trafieniom premię za umiejętność Taktyka dowódcy armii, atuty symulacji (np. Manewry przed bitwą) i jego siłę. Może ona potroić każde trafienie. W prawdziwych bitwach takiej premii nie ma. [Domyślnie: wyłączone]" />
+		<string id="FS_NmNj6Rw" text="Fazy bitwy" />
+		<string id="FS_g1GhrNA" text="Włącz fazy bitwy" />
+		<string id="FS_4uC2WB4" text="Symulowane bitwy przebiegają w fazach: podejście pod ostrzałem, szarża jazdy, potem walka wręcz. Konni łucznicy nękają wroga, dopóki mają strzały, a posiłki zbierają się przed walką. [Domyślnie: włączone]" />
+		<string id="FS_qrVqFiP" text="Doktryna" />
+		<string id="FS_Xd57aL2" text="Auto: taktyka RBM, gdy RBM jest wczytany (dłuższe podejście, powtarzane szarże jazdy), w innym razie prosta szarża SI gry, zależna od umiejętności Taktyka dowódcy. [Domyślnie: Auto]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="Czas podejścia (rundy)" />
+		<string id="FS_ShsKtP9" text="Rundy ostrzału przed starciem linii. Zmieniają go jazda, teren i (doktryna Vanilla) umiejętność Taktyka dowódcy. [Domyślnie: 4]" />
+		<string id="FS_5LeEfCt" text="Premia do szarży jazdy" />
+		<string id="FS_QNFglNJ" text="Dodatkowe obrażenia jazdy przy pierwszym starciu. Zmniejszają je włócznie wroga. W doktrynie RBM jedna czwarta zostaje na czas walki wręcz. [Domyślnie: 0.30]" />
+		<string id="FS_O9Rk6SD" text="Turnieje" />
+		<string id="FS_O36kjE8" text="Symuluj rundy turniejów" />
+		<string id="FS_uq2IxpC" text="Turnieje SI są rozgrywane w rundach (grupy po czterech, przechodzi dwóch najlepszych, na koniec pojedynek finałowy) zamiast jednego losowania z gry. [Domyślnie: włączone]" />
+		<string id="FS_PGJ4sdb" text="Waga umiejętności" />
+		<string id="FS_dUrPIK9" text="Wyżej = lepszy zawodnik wygrywa częściej. 1.0 = proporcjonalnie do siły. [Domyślnie: 2.0]" />
+		<string id="FS_6gjFwg2" text="Siła jednostek (%)" />
+		<string id="FS_6uZRJMW" text="Obrażenia uczestników, którzy nie są bohaterami. Zastępuje atuty bojowe, które mają tylko bohaterowie. [Domyślnie: 85]" />
+		<string id="FS_8THh7zF" text="Ustawienia techniczne" />
+		<string id="FS_sTIzZ3J" text="Rejestruj tylko bitwy gracza" />
+		<string id="FS_HFzOLGR" text="Rejestruje tylko symulowane bitwy, w których bierzesz udział, a nie bitwy między oddziałami SI. [Domyślnie: wyłączone]" />
+		<string id="FS_JQMWa2k" text="Rejestrowanie do debugowania" />
+		<string id="FS_1psRmxV" text="Zapisuje podsumowania bitew w pliku w folderze logs tego moda (tylko w języku angielskim). [Domyślnie: wyłączone]" />
+		<string id="FS_cH7gIOB" text="{MOD}: wyłączono. Poprawione symulacje same obliczają symulowane bitwy." />
+		<string id="FS_YafM43V" text="Poprawione symulacje nie mogły wyłączyć moda {MOD}. Symulowane bitwy będą błędne. Wyłącz go w jego ustawieniach lub usuń." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod i moduł Combat z RBM są włączone jednocześnie i nadpisują sobie nawzajem pancerz i obrażenia. Wyłącz Combat w ustawieniach RBM (RBM AI nie przeszkadza). Do tego czasu symulowane bitwy używają Realistic Combat Mod." />
+	</strings>
+</base>

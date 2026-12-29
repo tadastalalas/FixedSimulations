@@ -1,4 +1,8 @@
 ﻿using System.Collections.Generic;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
+using FixedSimulations.Diagnostics;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
@@ -8,14 +12,13 @@ using TaleWorlds.Library;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: Battle phases: approach, contact, melee | gate: setting:PhasesEnabled | Prefix/Postfix: clock of the round, skips strikes the phase forbids, picks striker and target again
 // Drives the phase engine: SimulateBattleRound is the phase clock; SimulateSingleTroopHit
 // prefix gates/skips strikes ("marching troops don't fight"); SelectRandomSimulationTroop
 // postfix re-rolls striker/target per phase eligibility. Single-threaded by design.
 [HarmonyPatch]
 internal static class SimulationPhasePatches
 {
-    private const int RerollAttempts = 12;
-
     private static PhaseState? _state;
     private static MapEventSide? _strikerSide;
     private static MapEventSide? _struckSide;
@@ -101,7 +104,7 @@ internal static class SimulationPhasePatches
         List<UniqueTroopDescriptor> list, ref int index, ref UniqueTroopDescriptor descriptor, ref CharacterObject troop)
     {
         PhaseState state = _state!;
-        for (int attempt = 0; attempt < RerollAttempts; attempt++)
+        for (int attempt = 0; attempt < Balance.RerollAttempts; attempt++)
         {
             TroopClass cls = BattlePhases.EffectiveClass(state, troop);
             if (BattlePhases.CanStrike(state, side, cls, descriptor) && BattlePhases.AcceptStrikerMix(state, side, cls)) break;
@@ -121,7 +124,7 @@ internal static class SimulationPhasePatches
     {
         PhaseState state = _state!;
         TroopClass cls = BattlePhases.EffectiveClass(state, troop);
-        for (int attempt = 0; attempt < RerollAttempts; attempt++)
+        for (int attempt = 0; attempt < Balance.RerollAttempts; attempt++)
         {
             if (BattlePhases.MayBeStruck(state, side, cls, descriptor, _strikeIsMissile, _strikerClass)) break;
             index = MBRandom.RandomInt(list.Count);
@@ -147,10 +150,10 @@ internal static class SimulationPhasePatches
         if (_state is null || __instance != _struckSide) return;
         if (__result) BattlePhases.OnCasualty(__instance, _struckClass, _strikerClass, _strikeIsMissile);
         // Ledger: landed strikes only; the damage argument holds the HP-memory verdict by now, so log the strike's damage.
-        if (DebugLog.Enabled && !_strikeBlocked)
+        if (FsLog.Enabled && !_strikeBlocked)
             BattlePhases.OnStrikeApplied(_state, __instance, SimulationHealthPatches.StrikeDamage, __result, _strikeIsMissile, _struckClass, _struckDescriptor, _struckTroop);
     }
-    
+
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MapEventSide), nameof(MapEventSide.OnTroopWounded))]
     private static void WoundedPostfix(MapEventSide __instance)

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="日本語" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="修正版シミュレーション" />
+		<string id="FS_JKtr4Xc" text="一般" />
+		<string id="FS_ZuPp74v" text="交戦部隊数の上限を有効にする" />
+		<string id="FS_QcyH9EA" text="シミュレーション戦闘で同時に戦う部隊の数を実際の戦闘と同じにし、増援を予備から呼び込みます。[デフォルト: 有効]" />
+		<string id="FS_iJHmmGl" text="増援を呼ぶ割合 (%)" />
+		<string id="FS_4vVbxwX" text="交戦中の部隊が自軍の上限枠のこの割合を下回ると、増援を呼び込みます。[デフォルト: 50]" />
+		<string id="FS_lLlup5J" text="手動の合計上限" />
+		<string id="FS_ECzSJ4s" text="0 = 上限はゲームの戦闘規模オプションに従います（屋外戦闘、攻城戦、出撃戦、海戦はそれぞれ独自の値を使用）。それ以外の値は、すべての戦闘タイプの合計上限になります。[デフォルト: 0]" />
+		<string id="FS_ohpoxna" text="部隊の配分ルール" />
+		<string id="FS_puDQv1m" text="自動: RBM が読み込まれている場合は 50/50 の均等配分（RBM は実際の戦闘を均等にします）、それ以外はゲームの比例配分（一方は最大 75%）。ルールを指定することもできます。[デフォルト: 自動]" />
+		<string id="FS_lDVcz0P" text="自動（RBM を判別）" />
+		<string id="FS_DBeq0tO" text="ゲームと同じ比例配分" />
+		<string id="FS_720KYdy" text="均等 50/50" />
+		<string id="FS_nQeTkyF" text="部隊の出現順を使用する" />
+		<string id="FS_MLyjUQD" text="実際の戦闘の出現順で交戦部隊を選びます。まず英雄、次にゲームの部隊出現優先度オプションに従います。Mod「Unit Spawn Prioritization For AI」が有効な場合、AI 側はそれに従います。[デフォルト: 有効]" />
+		<string id="FS_RZxBdcW" text="実際の戦闘の士気を再現する" />
+		<string id="FS_IrLd4WG" text="シミュレーション戦闘で実際の戦闘の士気を使用します。損害で下がり、増援の到着で回復し、低いと兵士が個別に逃走します。敗れたシミュレーションラウンドごとに部隊の士気が 3 下がることはなくなります。[デフォルト: 有効]" />
+		<string id="FS_y9DfYSd" text="戦闘タイプ" />
+		<string id="FS_P8VhZtJ" text="屋外戦闘" />
+		<string id="FS_es8YrZ6" text="攻城戦" />
+		<string id="FS_yf2ogSa" text="出撃戦" />
+		<string id="FS_85MXe1S" text="襲撃" />
+		<string id="FS_uawOTPP" text="隠れ家" />
+		<string id="FS_NvQXDoL" text="攻撃側は実際の隠れ家ミッションの部隊数に制限され、盗賊は全員が防衛します。[デフォルト: 有効]" />
+		<string id="FS_XTLfglr" text="海戦" />
+		<string id="FS_tTZshpx" text="戦闘 Mod (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="RCM のダメージモデルを使用" />
+		<string id="FS_KJB6c9w" text="Realistic Combat Mod (RCM) が読み込まれている場合、シミュレーションの攻撃にその防具と武器のルール（斬撃に対する鎖帷子、刺突に対する板金鎧、打撃による外傷、飛び道具の貫通）を使用します。RCM がなければ効果はありません。[デフォルト: 有効]" />
+		<string id="FS_WUE1K30" text="RBM のダメージモデルを使用" />
+		<string id="FS_Mjsd6oz" text="RBM の Combat モジュールが有効で RCM が読み込まれていない場合、シミュレーションの攻撃に RBM の防具値、素材、ダメージ計算式を使用します。RBM Combat がなければ効果はありません。[デフォルト: 有効]" />
+		<string id="FS_vft7dFI" text="ダメージ調整" />
+		<string id="FS_1uqSPI4" text="RCM や RBM の有無にかかわらず、シミュレーションの攻撃ダメージに掛ける倍率です。1.0 = 各攻撃が実際の戦闘での命中 1 回分のダメージを与えます。上げると戦闘が短くなります。[デフォルト: 1.0]" />
+		<string id="FS_goT1C9i" text="馬に当たる割合 (%)" />
+		<string id="FS_UozZ5ZT" text="騎乗部隊への攻撃のうち、騎手ではなく馬とその馬鎧に当たる割合です。新しく計算される組み合わせに適用されます。[デフォルト: 25]" />
+		<string id="FS_RHE2RtV" text="シミュレーションでの指揮官ボーナス" />
+		<string id="FS_vOmdRGs" text="ゲームは、軍団指揮官の戦術スキル、シミュレーション用パーク（戦闘前の演習など）、強さに応じてシミュレーションの攻撃にボーナスを与えます。攻撃が 3 倍になることもあります。実際の戦闘にこのボーナスはありません。[デフォルト: 無効]" />
+		<string id="FS_NmNj6Rw" text="戦闘フェーズ" />
+		<string id="FS_g1GhrNA" text="戦闘フェーズを有効にする" />
+		<string id="FS_4uC2WB4" text="シミュレーション戦闘を段階的に進めます。飛び道具の中での接近、騎兵の突撃、そして白兵戦です。弓騎兵は矢がある間は遊撃し、増援は戦う前に集結します。[デフォルト: 有効]" />
+		<string id="FS_qrVqFiP" text="戦法" />
+		<string id="FS_Xd57aL2" text="自動: RBM が読み込まれている場合は RBM の戦術（長い接近、繰り返される騎兵突撃）、それ以外は指揮官の戦術スキルに左右されるゲーム AI の単純な突撃。[デフォルト: 自動]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="接近の長さ（ラウンド）" />
+		<string id="FS_ShsKtP9" text="戦列がぶつかる前の射撃ラウンド数です。騎兵、地形、（戦法が Vanilla の場合は）指揮官の戦術スキルで変わります。[デフォルト: 4]" />
+		<string id="FS_5LeEfCt" text="騎兵突撃ボーナス" />
+		<string id="FS_QNFglNJ" text="最初の接触時の騎兵の追加ダメージです。敵の槍が多いほど減ります。戦法が RBM の場合、その 4 分の 1 が白兵戦の間も残ります。[デフォルト: 0.30]" />
+		<string id="FS_O9Rk6SD" text="トーナメント" />
+		<string id="FS_O36kjE8" text="トーナメントの勝ち抜き戦を再現" />
+		<string id="FS_uq2IxpC" text="AI のトーナメントを、ゲームの 1 回の抽選ではなく勝ち抜き戦（4 人 1 組、上位 2 人が進出、最後に決勝戦）で行います。[デフォルト: 有効]" />
+		<string id="FS_PGJ4sdb" text="スキルの影響度" />
+		<string id="FS_dUrPIK9" text="高いほど、強い参加者が勝ちやすくなります。1.0 = 強さに比例。[デフォルト: 2.0]" />
+		<string id="FS_6gjFwg2" text="兵士の強さ (%)" />
+		<string id="FS_6uZRJMW" text="英雄ではない参加者のダメージです。英雄だけが持つ戦闘パークの差を表します。[デフォルト: 85]" />
+		<string id="FS_8THh7zF" text="技術設定" />
+		<string id="FS_sTIzZ3J" text="プレイヤーの戦闘のみ記録" />
+		<string id="FS_HFzOLGR" text="自分が参加したシミュレーション戦闘だけを記録し、AI 部隊同士の戦闘は記録しません。[デフォルト: 無効]" />
+		<string id="FS_JQMWa2k" text="デバッグ用ログ" />
+		<string id="FS_1psRmxV" text="戦闘の概要をこの Mod の logs フォルダー内のファイルに書き込みます（英語のみ）。[デフォルト: 無効]" />
+		<string id="FS_cH7gIOB" text="{MOD} をオフにしました。シミュレーション戦闘は「修正版シミュレーション」が計算します。" />
+		<string id="FS_YafM43V" text="「修正版シミュレーション」は {MOD} をオフにできませんでした。シミュレーション戦闘の結果が正しくなりません。その設定でオフにするか、削除してください。" />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod と RBM の Combat モジュールが両方とも有効で、互いの防具とダメージを上書きしています。RBM の設定で Combat を無効にしてください（RBM AI は問題ありません）。それまで、シミュレーション戦闘は Realistic Combat Mod に従います。" />
+	</strings>
+</base>

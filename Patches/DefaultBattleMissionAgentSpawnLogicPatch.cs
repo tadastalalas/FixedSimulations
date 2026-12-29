@@ -1,11 +1,12 @@
 ﻿using System.Diagnostics;
 using System.Text;
+using FixedSimulations.Diagnostics;
 using HarmonyLib;
 using TaleWorlds.MountAndBlade;
 
 namespace FixedSimulations.Patches;
 
-// FS-FEATURE: REAL log names the code that initialises mission spawning and the DefenderAdvantageFactor it passes | gate: setting:DebugLogs | Postfix: read-only, after the initial split is computed
+// FS-FEATURE: REAL log names the code that initialises mission spawning and the DefenderAdvantageFactor it passes | gate: setting:LoggingEnabled | Postfix: read-only, after the initial split is computed
 [HarmonyPatch(typeof(DefaultBattleMissionAgentSpawnLogic), nameof(DefaultBattleMissionAgentSpawnLogic.InitWithSinglePhase))]
 internal static class DefaultBattleMissionAgentSpawnLogicPatch
 {
@@ -13,9 +14,9 @@ internal static class DefaultBattleMissionAgentSpawnLogicPatch
 
     private static void Postfix(DefaultBattleMissionAgentSpawnLogic __instance, int defenderTotalSpawn, int attackerTotalSpawn, int defenderInitialSpawn, int attackerInitialSpawn)
     {
-        if (__instance is null || !DebugLog.Enabled) return;
+        if (__instance is null || !FsLog.Enabled) return;
         MissionSpawnSettings settings = __instance.SpawnSettings;
-        DebugLog.Line($"REAL spawn init def(total={defenderTotalSpawn} asked={defenderInitialSpawn}) atk(total={attackerTotalSpawn} asked={attackerInitialSpawn})"
+        FsLog.Debug($"REAL spawn init def(total={defenderTotalSpawn} asked={defenderInitialSpawn}) atk(total={attackerTotalSpawn} asked={attackerInitialSpawn})"
                       + $" defAdv={settings.DefenderAdvantageFactor:0.0000} maxSide={settings.MaximumBattleSideRatio:0.00} callers[{Callers()}]");
     }
 

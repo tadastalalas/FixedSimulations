@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Deutsch" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="Korrigierte Simulationen" />
+		<string id="FS_JKtr4Xc" text="Allgemein" />
+		<string id="FS_ZuPp74v" text="Begrenzung der kämpfenden Truppen aktivieren" />
+		<string id="FS_QcyH9EA" text="In simulierten Schlachten kämpfen nur so viele Truppen gleichzeitig wie in einer echten Schlacht, Verstärkungen kommen aus den Reserven. [Standard: aktiviert]" />
+		<string id="FS_iJHmmGl" text="Verstärken unter (%)" />
+		<string id="FS_4vVbxwX" text="Eine Seite holt Verstärkung, wenn ihre kämpfenden Truppen unter diesen Prozentsatz ihres Anteils an der Obergrenze fallen. [Standard: 50]" />
+		<string id="FS_lLlup5J" text="Manuelle Gesamtobergrenze" />
+		<string id="FS_ECzSJ4s" text="0 = die Obergrenzen folgen den Optionen des Spiels zur Schlachtgröße (Feldschlachten, Belagerungen, Ausfälle und Seeschlachten haben jeweils einen eigenen Wert). Jeder andere Wert ist die Gesamtobergrenze für alle Schlachtarten. [Standard: 0]" />
+		<string id="FS_ohpoxna" text="Regel für die Truppenaufteilung" />
+		<string id="FS_puDQv1m" text="Auto: gleiche Aufteilung 50/50, wenn RBM geladen ist (RBM gleicht echte Schlachten an), sonst die anteilige Aufteilung des Spiels (höchstens 75% für eine Seite). Oder wähle eine Regel. [Standard: Auto]" />
+		<string id="FS_lDVcz0P" text="Auto (erkennt RBM)" />
+		<string id="FS_DBeq0tO" text="Anteilig wie im Spiel" />
+		<string id="FS_720KYdy" text="Gleich 50/50" />
+		<string id="FS_nQeTkyF" text="Reihenfolge der Truppenplatzierung verwenden" />
+		<string id="FS_MLyjUQD" text="Wählt die kämpfenden Truppen in der Reihenfolge echter Schlachten: zuerst Helden, dann nach der Spieloption für die Reihenfolge der Truppen. KI-Seiten folgen der Mod Unit Spawn Prioritization For AI, wenn sie aktiviert ist. [Standard: aktiviert]" />
+		<string id="FS_RZxBdcW" text="Moral echter Schlachten nachbilden" />
+		<string id="FS_IrLd4WG" text="Simulierte Schlachten verwenden die Moral echter Schlachten: Sie sinkt mit Verlusten, steigt mit eintreffenden Verstärkungen, und bei niedriger Moral fliehen einzelne Truppen. Trupps verlieren nicht mehr 3 Moral pro verlorener Simulationsrunde. [Standard: aktiviert]" />
+		<string id="FS_y9DfYSd" text="Schlachtarten" />
+		<string id="FS_P8VhZtJ" text="Feldschlachten" />
+		<string id="FS_es8YrZ6" text="Belagerungen" />
+		<string id="FS_yf2ogSa" text="Ausfälle" />
+		<string id="FS_85MXe1S" text="Plünderungen" />
+		<string id="FS_uawOTPP" text="Verstecke" />
+		<string id="FS_NvQXDoL" text="Die Angreifer sind auf die Truppenzahl der echten Versteck-Mission begrenzt; alle Banditen verteidigen. [Standard: aktiviert]" />
+		<string id="FS_XTLfglr" text="Seeschlachten" />
+		<string id="FS_tTZshpx" text="Kampf-Mods (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="Schadensmodell von RCM verwenden" />
+		<string id="FS_KJB6c9w" text="Wenn Realistic Combat Mod (RCM) geladen ist, verwenden simulierte Treffer dessen Regeln für Rüstungen und Waffen (Kettenrüstung gegen Schnitte, Platten gegen Stiche, stumpfes Trauma, Durchschlag von Geschossen). Ohne RCM keine Wirkung. [Standard: aktiviert]" />
+		<string id="FS_WUE1K30" text="Schadensmodell von RBM verwenden" />
+		<string id="FS_Mjsd6oz" text="Wenn das Combat-Modul von RBM aktiviert ist (und RCM nicht geladen ist), verwenden simulierte Treffer die Rüstungswerte, Materialien und Schadensformel von RBM. Ohne RBM Combat keine Wirkung. [Standard: aktiviert]" />
+		<string id="FS_vft7dFI" text="Schadenskalibrierung" />
+		<string id="FS_1uqSPI4" text="Multipliziert den Schaden simulierter Treffer, mit oder ohne RCM oder RBM. 1.0 = jeder Treffer verursacht den Schaden eines Treffers in einer echten Schlacht. Ein höherer Wert verkürzt die Schlachten. [Standard: 1.0]" />
+		<string id="FS_goT1C9i" text="Anteil der Pferdetreffer (%)" />
+		<string id="FS_UozZ5ZT" text="Anteil der Treffer gegen berittene Truppen, die das Pferd und seine Rüstung statt den Reiter treffen. Gilt für neu berechnete Paarungen. [Standard: 25]" />
+		<string id="FS_RHE2RtV" text="Anführerboni in Simulationen" />
+		<string id="FS_vOmdRGs" text="Das Spiel gibt simulierten Treffern einen Bonus aus der Fähigkeit Taktik des Armeeführers, Simulationsvorteilen (z. B. Manöver vor der Schlacht) und seiner Stärke. Er kann jeden Treffer verdreifachen. In echten Schlachten gibt es diesen Bonus nicht. [Standard: deaktiviert]" />
+		<string id="FS_NmNj6Rw" text="Schlachtphasen" />
+		<string id="FS_g1GhrNA" text="Schlachtphasen aktivieren" />
+		<string id="FS_4uC2WB4" text="Simulierte Schlachten laufen in Phasen ab: Annäherung unter Beschuss, Kavallerieangriff, dann Nahkampf. Berittene Bogenschützen plänkeln, solange ihre Pfeile reichen, und Verstärkungen sammeln sich, bevor sie kämpfen. [Standard: aktiviert]" />
+		<string id="FS_qrVqFiP" text="Doktrin" />
+		<string id="FS_Xd57aL2" text="Auto: RBM-Taktik, wenn RBM geladen ist (längere Annäherung, wiederholte Kavallerieangriffe), sonst der einfache Sturmangriff der Spiel-KI, der von der Fähigkeit Taktik des Anführers abhängt. [Standard: Auto]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="Dauer der Annäherung (Runden)" />
+		<string id="FS_ShsKtP9" text="Runden mit Fernkampf, bevor die Linien aufeinandertreffen. Kavallerie, Gelände und (Doktrin Vanilla) die Fähigkeit Taktik des Anführers verändern sie. [Standard: 4]" />
+		<string id="FS_5LeEfCt" text="Bonus für Kavallerieangriffe" />
+		<string id="FS_QNFglNJ" text="Zusätzlicher Kavallerieschaden beim ersten Kontakt. Feindliche Speere verringern ihn. Mit der RBM-Doktrin bleibt ein Viertel davon im Nahkampf erhalten. [Standard: 0.30]" />
+		<string id="FS_O9Rk6SD" text="Turniere" />
+		<string id="FS_O36kjE8" text="Turnierrunden simulieren" />
+		<string id="FS_uq2IxpC" text="KI-Turniere werden in Runden ausgetragen (Vierergruppen, die besten zwei kommen weiter, am Ende ein Finalduell) statt mit der einzelnen Auslosung des Spiels. [Standard: aktiviert]" />
+		<string id="FS_PGJ4sdb" text="Gewicht der Fähigkeiten" />
+		<string id="FS_dUrPIK9" text="Höher = der bessere Kämpfer gewinnt öfter. 1.0 = im Verhältnis zur Stärke. [Standard: 2.0]" />
+		<string id="FS_6gjFwg2" text="Truppenstärke (%)" />
+		<string id="FS_6uZRJMW" text="Schaden von Teilnehmern, die keine Helden sind. Der Wert steht für die Kampfvorteile, die nur Helden haben. [Standard: 85]" />
+		<string id="FS_8THh7zF" text="Technische Einstellungen" />
+		<string id="FS_sTIzZ3J" text="Nur Schlachten des Spielers protokollieren" />
+		<string id="FS_HFzOLGR" text="Protokolliert nur simulierte Schlachten, an denen du teilnimmst, nicht die Schlachten zwischen KI-Trupps. [Standard: deaktiviert]" />
+		<string id="FS_JQMWa2k" text="Protokollierung für Debugging" />
+		<string id="FS_1psRmxV" text="Schreibt Schlachtberichte in eine Datei im Ordner logs dieser Mod (nur Englisch). [Standard: deaktiviert]" />
+		<string id="FS_cH7gIOB" text="{MOD} wurde abgeschaltet: Korrigierte Simulationen berechnet simulierte Schlachten selbst." />
+		<string id="FS_YafM43V" text="Korrigierte Simulationen konnte {MOD} nicht abschalten. Simulierte Schlachten werden falsch sein. Bitte schalte es in seinen Einstellungen ab oder entferne es." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod und das Combat-Modul von RBM sind beide aktiviert und überschreiben gegenseitig ihre Rüstung und ihren Schaden. Bitte deaktiviere Combat in den RBM-Einstellungen (RBM AI ist in Ordnung). Bis dahin folgen simulierte Schlachten Realistic Combat Mod." />
+	</strings>
+</base>

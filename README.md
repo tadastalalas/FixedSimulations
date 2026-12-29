@@ -1,0 +1,26 @@
+# Fixed Simulations
+
+A mod for Mount & Blade II: Bannerlord. Simulated battles, AI against AI and your own Send Troops, are fought like real battles: a limited number of troops at once, reserves and reinforcement waves, battle phases, morale, and hits that count weapons and armor.
+
+The mod saves nothing, so it can be added or removed anytime.
+
+- **Download:** [Nexus Mods](https://www.nexusmods.com/mountandblade2bannerlord/mods/12593)
+- **Game version:** 1.5.7
+- **Required:** [Harmony](https://www.nexusmods.com/mountandblade2bannerlord/mods/2006)
+- **Optional:** [Mod Configuration Menu](https://www.nexusmods.com/mountandblade2bannerlord/mods/612), for changing the settings in game
+
+## Features
+
+All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md). How the simulation works is described in [docs/SIM_MODEL.md](docs/SIM_MODEL.md).
+
+## Building
+
+Create a file `supported-game-versions.txt` one folder above this one, with the single line `v1.5.7`. Then:
+
+```
+dotnet build FixedSimulations.csproj -c Release
+```
+
+## License
+
+MIT, see [LICENSE.txt](_Module/LICENSE.txt).

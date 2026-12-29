@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixed Simulations - configuration.
+
+  This file is ONLY used when Mod Configuration Menu (MCM) is NOT installed.
+  With MCM installed, use: Options -> Mod Options -> Fixed Simulations.
+
+  GeneralSettings
+    Enabled                  true  - simulated battles engage only as many troops as a real battle would. Default: true.
+    RefillThresholdPercent   0 to 90. A side pulls reinforcements when its engaged troops drop below this percent of its share. Default: 50.
+    ManualTotalCap           0 = the caps follow the game's Battle Size options. 1 to 2000 = total cap for all battle types. Default: 0.
+    SplitMode                Auto (equal split with RBM, otherwise the game's), VanillaProportional or Equal. Default: Auto.
+    UseSpawnPrioritization   true  - engaged troops are picked in the spawn order of real battles. Default: true.
+    ReplicateMorale          true  - simulated battles use the morale of real battles. Default: true.
+
+  BattleTypeSettings
+    true or false: where the troop cap is used (field battles, sieges, sally outs, raids, hideouts, naval battles). Default: true.
+
+  CombatModSettings
+    RcmSimulationDamage      true  - use the damage rules of Realistic Combat Mod when it is loaded. Default: true.
+    RbmSimulationDamage      true  - use the damage rules of RBM Combat when it is enabled. Default: true.
+    RcmCalibration           0.25 to 10. Multiplies the damage of simulated hits, with or without these mods. Default: 1.0.
+    HorseHitShare            0 to 60. Percent of the hits against mounted troops that strike the horse. Default: 25.
+    SimLeaderBonuses         true  - keep the game's bonus from the army leader's Tactics skill and perks. Default: false.
+
+  BattlePhaseSettings
+    PhasesEnabled            true  - simulated battles run in phases: approach, contact, melee. Default: true.
+    Doctrine                 Auto (RBM tactics when RBM is loaded), Vanilla or Rbm. Default: Auto.
+    ApproachRounds           1 to 8. Rounds of missile fire before the lines meet. Default: 4.
+    ChargeBonus              0 to 1. Extra cavalry damage on first contact. Default: 0.30.
+
+  TournamentSettings
+    TournamentBrackets       true  - AI tournaments are fought in rounds. Default: true.
+    TournamentDecisiveness   0.5 to 4. Higher = the better fighter wins more often. Default: 2.0.
+    TournamentTroopStrength  25 to 100. Percent of damage of participants who are not heroes. Default: 85.
+
+  TechnicalSettings
+    LogPlayerBattlesOnly     true  - log only the battles you take part in. Default: false.
+    LoggingEnabled           true  - write battle summaries to Modules\FixedSimulations\logs\ (English only). Default: false.
+
+  The file is read every time a campaign is started or loaded.
+  If this file is missing or broken, the mod recreates it with the default settings.
+-->
+<ModConfiguration>
+    <GeneralSettings>
+        <Enabled>true</Enabled>
+        <RefillThresholdPercent>50</RefillThresholdPercent>
+        <ManualTotalCap>0</ManualTotalCap>
+        <SplitMode>Auto</SplitMode>
+        <UseSpawnPrioritization>true</UseSpawnPrioritization>
+        <ReplicateMorale>true</ReplicateMorale>
+    </GeneralSettings>
+    <BattleTypeSettings>
+        <CapField>true</CapField>
+        <CapSiege>true</CapSiege>
+        <CapSallyOut>true</CapSallyOut>
+        <CapRaid>true</CapRaid>
+        <CapHideout>true</CapHideout>
+        <CapNaval>true</CapNaval>
+    </BattleTypeSettings>
+    <CombatModSettings>
+        <RcmSimulationDamage>true</RcmSimulationDamage>
+        <RbmSimulationDamage>true</RbmSimulationDamage>
+        <RcmCalibration>1.0</RcmCalibration>
+        <HorseHitShare>25</HorseHitShare>
+        <SimLeaderBonuses>false</SimLeaderBonuses>
+    </CombatModSettings>
+    <BattlePhaseSettings>
+        <PhasesEnabled>true</PhasesEnabled>
+        <Doctrine>Auto</Doctrine>
+        <ApproachRounds>4</ApproachRounds>
+        <ChargeBonus>0.30</ChargeBonus>
+    </BattlePhaseSettings>
+    <TournamentSettings>
+        <TournamentBrackets>true</TournamentBrackets>
+        <TournamentDecisiveness>2.0</TournamentDecisiveness>
+        <TournamentTroopStrength>85</TournamentTroopStrength>
+    </TournamentSettings>
+    <TechnicalSettings>
+        <LogPlayerBattlesOnly>false</LogPlayerBattlesOnly>
+        <LoggingEnabled>false</LoggingEnabled>
+    </TechnicalSettings>
+</ModConfiguration>

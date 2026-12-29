@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="English" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="Fixed Simulations" />
+		<string id="FS_JKtr4Xc" text="General" />
+		<string id="FS_ZuPp74v" text="Enable Engaged Troop Cap" />
+		<string id="FS_QcyH9EA" text="Simulated battles engage only as many troops as a real battle would and pull reinforcements from the reserves. [Default: enabled]" />
+		<string id="FS_iJHmmGl" text="Reinforce Below (%)" />
+		<string id="FS_4vVbxwX" text="A side pulls reinforcements when its engaged troops drop below this percent of its share of the cap. [Default: 50]" />
+		<string id="FS_lLlup5J" text="Manual Total Cap Override" />
+		<string id="FS_ECzSJ4s" text="0 = the caps follow the game's Battle Size options (field battles, sieges, sally outs and naval battles each use their own value). Any other value is the total cap for all battle types. [Default: 0]" />
+		<string id="FS_ohpoxna" text="Troop Split Rule" />
+		<string id="FS_puDQv1m" text="Auto: equal 50/50 split when RBM is loaded (RBM equalizes real battles), otherwise the game's proportional split (at most 75% for one side). Or choose a rule. [Default: Auto]" />
+		<string id="FS_lDVcz0P" text="Auto (RBM aware)" />
+		<string id="FS_DBeq0tO" text="Vanilla Proportional" />
+		<string id="FS_720KYdy" text="Equal 50/50" />
+		<string id="FS_nQeTkyF" text="Use Unit Spawn Prioritization" />
+		<string id="FS_MLyjUQD" text="Picks the engaged troops in the spawn order of real battles: heroes first, then by the game's Unit Spawn Prioritization option. AI sides follow the mod Unit Spawn Prioritization For AI when it is enabled. [Default: enabled]" />
+		<string id="FS_RZxBdcW" text="Replicate Real Battle Morale" />
+		<string id="FS_IrLd4WG" text="Simulated battles use the morale of real battles: it drops with casualties, recovers when reinforcements arrive, and low morale makes single troops flee. Parties no longer lose 3 morale per lost simulation round. [Default: enabled]" />
+		<string id="FS_y9DfYSd" text="Battle Types" />
+		<string id="FS_P8VhZtJ" text="Field Battles" />
+		<string id="FS_es8YrZ6" text="Sieges" />
+		<string id="FS_yf2ogSa" text="Sally Outs" />
+		<string id="FS_85MXe1S" text="Raids" />
+		<string id="FS_uawOTPP" text="Hideouts" />
+		<string id="FS_NvQXDoL" text="The attackers are capped to the troop count of the real hideout mission; all bandits defend. [Default: enabled]" />
+		<string id="FS_XTLfglr" text="Naval Battles" />
+		<string id="FS_tTZshpx" text="Combat Mods (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="Use RCM Damage Model" />
+		<string id="FS_KJB6c9w" text="When Realistic Combat Mod (RCM) is loaded, simulated hits use its armor and weapon rules (mail against cuts, plate against pierce, blunt trauma, missile penetration). No effect without RCM. [Default: enabled]" />
+		<string id="FS_WUE1K30" text="Use RBM Damage Model" />
+		<string id="FS_Mjsd6oz" text="When RBM's Combat module is enabled (and RCM is not loaded), simulated hits use RBM's armor values, materials and damage formula. No effect without RBM Combat. [Default: enabled]" />
+		<string id="FS_vft7dFI" text="Damage Calibration" />
+		<string id="FS_1uqSPI4" text="Multiplies the damage of simulated hits, with or without RCM or RBM. 1.0 = every hit deals the damage of one landed hit in a real battle. Raise it to shorten battles. [Default: 1.0]" />
+		<string id="FS_goT1C9i" text="Horse Hit Share (%)" />
+		<string id="FS_UozZ5ZT" text="Share of the hits against mounted troops that strike the horse and its armor instead of the rider. Applies to newly computed matchups. [Default: 25]" />
+		<string id="FS_RHE2RtV" text="Leader Bonuses in Simulations" />
+		<string id="FS_vOmdRGs" text="The game gives simulated hits a bonus from the army leader's Tactics skill, simulation perks (e.g. Pre-Battle Maneuvers) and power. It can triple every hit. Real battles have no such bonus. [Default: disabled]" />
+		<string id="FS_NmNj6Rw" text="Battle Phases" />
+		<string id="FS_g1GhrNA" text="Enable Battle Phasing" />
+		<string id="FS_4uC2WB4" text="Simulated battles run in phases: approach under missile fire, cavalry charge, then melee. Horse archers skirmish while their arrows last, and reinforcements regroup before they fight. [Default: enabled]" />
+		<string id="FS_qrVqFiP" text="Doctrine" />
+		<string id="FS_Xd57aL2" text="Auto: RBM tactics when RBM is loaded (longer approach, repeated cavalry charges), otherwise the simple charge of the game's AI, which depends on the leader's Tactics skill. [Default: Auto]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="Approach Duration (rounds)" />
+		<string id="FS_ShsKtP9" text="Rounds of missile fire before the lines meet. Cavalry, terrain and (Vanilla doctrine) the leader's Tactics skill change it. [Default: 4]" />
+		<string id="FS_5LeEfCt" text="Cavalry Charge Bonus" />
+		<string id="FS_QNFglNJ" text="Extra cavalry damage on first contact. Enemy spears reduce it. With the RBM doctrine a quarter of it stays through the melee. [Default: 0.30]" />
+		<string id="FS_O9Rk6SD" text="Tournaments" />
+		<string id="FS_O36kjE8" text="Simulate Tournament Brackets" />
+		<string id="FS_uq2IxpC" text="AI tournaments are fought in rounds (groups of four, the best two advance, then a final duel) instead of the game's single draw. [Default: enabled]" />
+		<string id="FS_PGJ4sdb" text="Skill Decisiveness" />
+		<string id="FS_dUrPIK9" text="Higher = the better fighter wins more often. 1.0 = in proportion to strength. [Default: 2.0]" />
+		<string id="FS_6gjFwg2" text="Troop Strength (%)" />
+		<string id="FS_6uZRJMW" text="Damage of participants who are not heroes. It stands in for the combat perks that only heroes have. [Default: 85]" />
+		<string id="FS_8THh7zF" text="Technical settings" />
+		<string id="FS_sTIzZ3J" text="Log Player Battles Only" />
+		<string id="FS_HFzOLGR" text="Logs only the simulated battles you take part in, not battles between AI parties. [Default: disabled]" />
+		<string id="FS_JQMWa2k" text="Logging for debugging" />
+		<string id="FS_1psRmxV" text="Writes battle summaries to a file in the logs folder of this mod (English only). [Default: disabled]" />
+		<string id="FS_cH7gIOB" text="{MOD} was switched off: Fixed Simulations calculates simulated battles itself." />
+		<string id="FS_YafM43V" text="Fixed Simulations could not switch off {MOD}. Simulated battles will be wrong. Please turn it off in its settings or remove it." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod and RBM's Combat module are both enabled and overwrite each other's armor and damage. Please disable Combat in the RBM settings (RBM AI is fine). Until then, simulated battles follow Realistic Combat Mod." />
+	</strings>
+</base>

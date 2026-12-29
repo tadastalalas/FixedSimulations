@@ -1,8 +1,11 @@
-﻿using HarmonyLib;
+﻿using FixedSimulations.Core;
+using FixedSimulations.Simulation;
+using HarmonyLib;
 using TaleWorlds.CampaignSystem.MapEvents;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: Runtime state of a simulated battle removed when it ends | gate: always | Postfix: after vanilla ended the session or the battle
 [HarmonyPatch]
 internal static class SimulationCleanupPatches
 {

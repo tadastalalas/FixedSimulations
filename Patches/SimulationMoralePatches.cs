@@ -1,4 +1,7 @@
 ﻿using System.Collections.Generic;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Settlements;
@@ -7,24 +10,19 @@ using TaleWorlds.Library;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: Morale of real battles in simulated ones | gate: setting:ReplicateMorale | Postfix: sets, reads and moves the side morale; Prefix: skips the flat -3 party morale per lost round
 // Replicates mission morale in simulated battles: sinks per casualty (mission casualty
 // factor), rises on kills, recovers via reinforcements, and routs individual troops at
 // low morale instead of only vanilla's all-at-once side rout at 0.
 [HarmonyPatch]
 internal static class SimulationMoralePatches
 {
-    // Shock fitted to REAL Rhagaea morale (runs 1/5): sides hold 71–78 until 20–27 % are left (SIM at 26: 25–26), TUNING #11.
-    // GainPerKill: mission-derived (the striker side gains ~2.25 across the shock radius).
-    private const float ShockPerCasualty = 7f;
-    private const float GainPerKill = 19f;
-    private const float RoutThreshold = 25f;
-
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MapEventSide), nameof(MapEventSide.MakeReadyForSimulation))]
     private static void InitPostfix(MapEventSide __instance)
     {
         if (__instance.MapEvent is null) return;
-        if (__instance.HasTroopLimit || !(Settings.Instance?.ReplicateMorale ?? true) || !EngagedCapHelper.IsCapEnabledFor(__instance.MapEvent))
+        if (__instance.HasTroopLimit || !ModSettings.ReplicateMorale || !EngagedCapHelper.IsCapEnabledFor(__instance.MapEvent))
         {
             Globals.Morale.Remove(__instance);
             return;
@@ -45,7 +43,7 @@ internal static class SimulationMoralePatches
         float value = state.Current;
         MapEvent mapEvent = __instance.MapEvent;
         if (mapEvent.EventType == MapEvent.BattleTypes.Siege && (__instance.MissionSide == BattleSideEnum.Defender || mapEvent.MapEventSettlement.CurrentSiegeState == Settlement.SiegeState.InTheLordsHall))
-            value = MathF.Max(value, 30f); // mirror vanilla siege floor
+            value = MathF.Max(value, Balance.SiegeMoraleFloor); // mirror vanilla siege floor
         __result = value;
     }
 
@@ -69,20 +67,20 @@ internal static class SimulationMoralePatches
 
         // Mission casualty factor: 1 + 2 * removedRatio; reinforcements grow the denominator.
         float removedRatio = (float)__instance.TroopCasualties / (__instance.TroopCasualties + engaged);
-        struck.Current = MathF.Max(0f, struck.Current - ShockPerCasualty * (1f + 2f * removedRatio) / engaged);
+        struck.Current = MathF.Max(0f, struck.Current - Balance.ShockPerCasualty * (1f + Balance.ShockPerShareGone * removedRatio) / engaged);
 
         if (Globals.Morale.TryGetValue(__instance.OtherSide, out SimulationMorale? striker))
         {
             int strikerEngaged = __instance.OtherSide.NumRemainingSimulationTroops;
             if (strikerEngaged > 0)
-                striker.Current = MathF.Min(100f, striker.Current + GainPerKill / strikerEngaged);
+                striker.Current = MathF.Min(Balance.MaxMorale, striker.Current + Balance.GainPerKill / strikerEngaged);
         }
 
         // Low morale: individual troops flee (per-agent panic analogue; heroes hold the line).
         // Siege defenders have no line of retreat — REAL garrisons fight to the last man.
-        if (struck.Current >= RoutThreshold || engaged <= 1) return;
+        if (struck.Current >= Balance.RoutThreshold || engaged <= 1) return;
         if (__instance.MapEvent.IsSiegeAssault && __instance.MissionSide == BattleSideEnum.Defender) return;
-        if (MBRandom.RandomFloat >= (RoutThreshold - struck.Current) / RoutThreshold) return;
+        if (MBRandom.RandomFloat >= (Balance.RoutThreshold - struck.Current) / Balance.RoutThreshold) return;
         int index = MBRandom.RandomInt(engaged);
         UniqueTroopDescriptor descriptor = ____simulationTroopList[index];
         if (!____allocatedTroops.TryGetValue(descriptor, out MapEventParty? party) || party.GetTroop(descriptor).IsHero) return;

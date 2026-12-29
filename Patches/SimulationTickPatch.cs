@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using FixedSimulations.Core;
+using HarmonyLib;
 using TaleWorlds.CampaignSystem.GameComponents;
 using TaleWorlds.Core;
 
@@ -11,9 +12,7 @@ namespace FixedSimulations.Patches;
 [HarmonyPatch(typeof(DefaultCombatSimulationModel), nameof(DefaultCombatSimulationModel.GetSimulationTicksForBattleRound))]
 internal static class SimulationTickPatch
 {
-    private const float StrikesPerTick = 2.2f;
-
     private static void Postfix(ref (int defenderRounds, int attackerRounds) __result) =>
-        __result = (MBRandom.RoundRandomized(__result.defenderRounds * StrikesPerTick),
-            MBRandom.RoundRandomized(__result.attackerRounds * StrikesPerTick));
+        __result = (MBRandom.RoundRandomized(__result.defenderRounds * Balance.StrikesPerTick),
+            MBRandom.RoundRandomized(__result.attackerRounds * Balance.StrikesPerTick));
 }

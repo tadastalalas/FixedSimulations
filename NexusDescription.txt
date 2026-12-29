@@ -1,0 +1,158 @@
+[center][size=4]Simulated battles are [color=#93c47d]fought like real battles[/color]: with reserves, waves, morale, arrows and armor.[/size]
+[size=3]Works for all [color=#93c47d]AI battles[/color] on the world map and for your own [color=#93c47d]Send Troops[/color].[/size]
+
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color][/center]
+
+[color=#ffff00][size=4]Why this mod exists[/size][/color]
+   In the unmodded game, a simulated battle has little in common with the battle you would fight yourself.
+
+[color=#e06666]   Both armies fight with all their men at once. 4000 against 2000 is one giant brawl, while a real battle has room for a limited number of troops.[/color]
+[color=#ea9999]   A hit is worked out from the tier of the two troops. Weapons, armor and skills do not count.[/color]
+[color=#e06666]   Nobody marches, nobody runs out of arrows, and a lost round costs every party morale.[/color]
+[color=#ea9999]   So the result can be far off. Storming a castle of 700 with 2500 good troops cost me about 400 men in a real battle and about 100 with Send Troops.[/color]
+
+[color=#93c47d][size=4]   This mod changes all of that.[/size][/color]
+
+   For example, 4000 against 2000 troops at Battle Size 1000 now starts with [color=#93c47d]667 against 333[/color], and both sides send [color=#93c47d]wave after wave[/color] until one of them has nobody left.
+
+[color=#ffff00][size=4]Quick answers[/size][/color]
+   This mod is [color=#93c47d]plug and play[/color]: install it together with Harmony and play.
+
+[color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] Everything works right away and follows your own Battle Size options. The settings are only there if you want to change something.
+[color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
+[color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It writes nothing into your save, so you can also remove it anytime.
+[color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only a mod that also [color=#e06666]calculates simulated battles[/color] gets in its way. Two of them are switched off by this mod, see Compatibility. If you see something strange with another mod, tell me.
+[color=#6fa8dc]   Do I still need Auto Resolve Rebalanced? [/color][color=#93c47d]No.[/color] Older versions needed it. You can remove it, and its special settings don't matter any more.
+[color=#6fa8dc]   Does it slow the game down? [/color][color=#93c47d]No.[/color] The damage of every pair of troops is worked out once and then remembered.
+
+[color=#ffff00][size=4]What's new in v1.5.7.0 (since v1.4.0)[/size][/color]
+[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
+[color=#93c47d]   Mod Configuration Menu and Auto Resolve Rebalanced are no longer required.[/color]
+[color=#ffd966]   Hits use the real weapons, skills and armor of the troops, also without combat mods.[/color]
+[color=#93c47d]   Troops keep their wounds for the whole battle and fall when their hit points are used up.[/color]
+[color=#ffd966]   Shields block arrows and javelins as often as in real battles.[/color]
+[color=#93c47d]   Armies keep their morale longer, and beaten defenders fight nearly to the last man.[/color]
+[color=#93c47d]   "Damage Calibration" is now 1.0 by default. [/color][color=#e06666]Updating?[/color] The menu keeps your old value (1.5), so set it to 1.0 yourself.
+[color=#ffd966]   Fixed the armor and damage of Realistic Battle Mod not being used with its newest version.[/color]
+[color=#93c47d]   12 languages, and a settings file for playing without Mod Configuration Menu.[/color]
+[color=#93c47d]   More fixes - see the Changelog tab.[/color]
+
+[color=#ffff00][size=4]Features[/size][/color]
+   Every feature is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
+
+[color=#6fa8dc][size=3]Engaged troops and reserves[/size][/color]
+[color=#ffd966]   Only as many troops fight at once as in a real battle. The rest waits as a reserve.[/color]
+[color=#93c47d]   Field battles, sieges, sally outs and naval battles each follow their own Battle Size option of the game.[/color]
+[color=#ffd966]   A side gets reinforcements when its fighting troops drop below 50% of its share.[/color]
+[color=#93c47d]   In a hideout, only as many attackers fight as in the real mission.[/color]
+
+[color=#6fa8dc][size=3]Who fights first[/size][/color]
+[color=#ffd966]   Troops come in the order of real battles: heroes first, then by the Unit Spawn Prioritization option of the game.[/color]
+
+[color=#6fa8dc][size=3]Real hits[/size][/color]
+[color=#ffd966]   Every hit lands on a random part of the body and has to get through the armor worn there: helmet, body armor, gloves, boots or cape.[/color]
+[color=#93c47d]   The weapon, the skill and the kind of damage count. Riders share the hits with their horse and its armor.[/color]
+[color=#ffd966]   A troop keeps its wounds for the whole battle. It has the same hit points as in a real battle, with the perks of the party leader.[/color]
+[color=#93c47d]   A shield stops part of the arrows and javelins.[/color]
+
+[color=#6fa8dc][size=3]Battle phases[/size][/color]
+[color=#ffd966]   Approach: the armies march at each other, and only archers, horse archers and javelin riders fight. Open land makes the march longer, forests and much cavalry make it shorter.[/color]
+[color=#93c47d]   Contact: the cavalry charges with a bonus. The more spearmen the enemy has, the smaller it gets.[/color]
+[color=#ffd966]   Melee: the infantry lines fight it out. Archers behind the line are hard to reach until the line breaks.[/color]
+[color=#93c47d]   Everyone shoots only the arrows, bolts and javelins they carry. Horse archers without arrows fight on in the melee.[/color]
+[color=#ffd966]   Reinforcements need a round to arrive before they can fight, and can be shot at on the way.[/color]
+[color=#93c47d]   In field battles, both sides have a slightly better or worse day, so the same two armies do not always end the same way.[/color]
+
+[color=#6fa8dc][size=3]Sieges[/size][/color]
+[color=#ffd966]   The assault starts with a march on the walls under fire. The defenders take cover, only their archers and engines shoot.[/color]
+[color=#93c47d]   Catapults, ballistas and trebuchets fire with limited ammunition and also aim at each other. The more crowded the attackers are, the more a stone kills.[/color]
+[color=#ffd966]   Siege towers can be destroyed before they reach the wall. Rams nearly always make it to the gate.[/color]
+[color=#93c47d]   Higher wall levels help the defenders more. A breach takes most of that away.[/color]
+[color=#ffd966]   Archers on the walls never run out of arrows. Attackers have only what they and their reinforcements bring.[/color]
+
+[color=#6fa8dc][size=3]Morale[/size][/color]
+[color=#ffd966]   Morale drops with casualties and rises with kills and fresh troops.[/color]
+[color=#93c47d]   At low morale, soldiers flee one by one. Heroes never do, and neither do the defenders in an assault.[/color]
+[color=#ffd966]   Parties no longer lose morale for every lost round of the simulation.[/color]
+
+[color=#6fa8dc][size=3]Tournaments[/size][/color]
+[color=#ffd966]   AI tournaments are fought in rounds: groups of four, the best two advance, then a final duel.[/color]
+[color=#93c47d]   Skills, armor and equipment decide who wins more often.[/color]
+
+[color=#ffff00][size=4]With Realistic Battle Mod[/size][/color]
+[color=#ffd966]   Simulated hits use the armor values, materials and damage formula of [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url][color=#ffd966], when its Combat part is on.[/color]
+[color=#93c47d]   Both sides get the same number of fighting troops.[/color]
+[color=#ffd966]   Armies approach longer, and the cavalry charges again and again.[/color]
+[color=#93c47d]   Its own Auto Resolve is switched off, because both mods calculate the same battles. Combat and AI stay as they are.[/color]
+
+[color=#ffff00][size=4]With Realistic Combat Mod[/size][/color]
+[color=#ffd966]   Simulated hits use the materials of [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url][color=#ffd966]: mail against cuts, plate against arrows, blunt weapons that hurt through a helmet.[/color]
+[color=#93c47d]   The numbers come from the mod itself, so your changes in rcm_config.xml count in simulations, too.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (using AI translation)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+
+[color=#ffff00][size=4]Settings[/size][/color]
+   Most settings just turn a part of the mod on or off, and those are [color=#6aa84f]on[/color] by default. Only these need a word more:
+[color=#6fa8dc]General[/color]
+[color=#ffd966]   Reinforce Below (%)[/color] - 0 to 90, default [color=#93c47d]50[/color]
+[color=#ffd966]   Manual Total Cap Override[/color] - 0 to 2000, default [color=#93c47d]0[/color] (0 = use the Battle Size options of the game)
+[color=#ffd966]   Troop Split Rule[/color] - Auto (RBM aware) / Vanilla Proportional / Equal 50/50, default [color=#93c47d]Auto (RBM aware)[/color]
+[color=#6fa8dc]Combat Mods (RCM / RBM)[/color]
+[color=#ffd966]   Damage Calibration[/color] - 0.25 to 10.00, default [color=#93c47d]1.00[/color] (higher = shorter battles)
+[color=#ffd966]   Horse Hit Share (%)[/color] - 0 to 60, default [color=#93c47d]25[/color]
+[color=#ffd966]   Leader Bonuses in Simulations[/color] - default [color=#e06666]off[/color] (the game's own bonus from the leader's Tactics and power, which real battles do not have)
+[color=#6fa8dc]Battle Phases[/color]
+[color=#ffd966]   Doctrine[/color] - Auto (RBM aware) / Vanilla / RBM, default [color=#93c47d]Auto (RBM aware)[/color]
+[color=#ffd966]   Approach Duration (rounds)[/color] - 1 to 8, default [color=#93c47d]4[/color]
+[color=#ffd966]   Cavalry Charge Bonus[/color] - 0.00 to 1.00, default [color=#93c47d]0.30[/color]
+[color=#6fa8dc]Tournaments[/color]
+[color=#ffd966]   Skill Decisiveness[/color] - 0.5 to 4.0, default [color=#93c47d]2.0[/color] (higher = the better fighter wins more often)
+[color=#ffd966]   Troop Strength (%)[/color] - 25 to 100, default [color=#93c47d]85[/color] (for participants who are not heroes)
+[color=#6fa8dc]Technical settings[/color]
+[color=#ffd966]   Log Player Battles Only[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Logging for debugging[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]FixedSimulations[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+[color=#6fa8dc]   Updating:[/color] from 1.4.0 or older, set [color=#ffd966]Damage Calibration[/color] to [color=#93c47d]1.0[/color]. The menu keeps the old value.
+
+[color=#ffff00][size=4]Game versions[/size][/color]
+[color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files".
+
+[color=#ffff00][size=4]Compatibility[/size][/color]
+   Can be added/removed [color=#93c47d]anytime[/color].
+   Does [color=#93c47d]not add data[/color] to save game files.
+   Uses Harmony patches in the simulation of battles and tournaments. Real battles are not changed.
+[color=#93c47d]   Works with [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9153]Unit Spawn Prioritization For AI[/url]. It finds them by itself.
+[color=#93c47d]   Works with[/color] mods that add a bonus to simulated hits, for example Better Attributes and Mettle.
+[color=#e06666]   Switched off by this mod: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3453]Auto Resolve Rebalanced[/url] and the Auto Resolve of Realistic Battle Mod. A red message tells you when that happens.
+[color=#e06666]   Use only one of the two:[/color] Realistic Combat Mod or the Combat part of Realistic Battle Mod. Both change armor and damage, and this mod warns you when both are on.
+   Simulated battles were matched to real battles played with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7116]Realistic Combat Adjustments[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11019]AI Kick N Bash[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7933]Stamina System[/url]. You need none of them.
+
+[color=#ffff00][size=4]Requirements[/size][/color]
+[color=#e06666]   Required: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[color=#6aa84f]   Optional: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], for changing the settings in game.
+
+[color=#ffff00][size=4]Installation[/size][/color]
+   Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+   If you use Realistic Battle Mod, put it above this mod in the launcher.
+   Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+   Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+   Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
+
+[color=#ffff00][size=4]Found a problem?[/size][/color]
+   Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+   Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]FixedSimulations[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+
+[color=#a4c2f4]General Credits:[/color]
+   Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+   Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+   Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/FixedSimulations]https://github.com/tadastalalas/FixedSimulations[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On: [/color][url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url][color=#a4c2f4] or [/color][url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

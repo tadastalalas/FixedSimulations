@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Türkçe" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="Düzeltilmiş Simülasyonlar" />
+		<string id="FS_JKtr4Xc" text="Genel" />
+		<string id="FS_ZuPp74v" text="Savaşan birlik sınırını etkinleştir" />
+		<string id="FS_QcyH9EA" text="Simüle edilen savaşlarda aynı anda yalnızca gerçek bir savaştaki kadar birlik savaşır ve takviyeler yedeklerden gelir. [Varsayılan: etkin]" />
+		<string id="FS_iJHmmGl" text="Şunun altında takviye (%)" />
+		<string id="FS_4vVbxwX" text="Bir taraf, savaşan birlikleri sınırdaki payının bu yüzdesinin altına düşünce takviye çağırır. [Varsayılan: 50]" />
+		<string id="FS_lLlup5J" text="Elle toplam sınır" />
+		<string id="FS_ECzSJ4s" text="0 = sınırlar oyunun savaş boyutu seçeneklerini izler (meydan savaşları, kuşatmalar, huruçlar ve deniz savaşlarının her birinin kendi değeri vardır). Başka her değer, tüm savaş türleri için toplam sınırdır. [Varsayılan: 0]" />
+		<string id="FS_ohpoxna" text="Birlik paylaşım kuralı" />
+		<string id="FS_puDQv1m" text="Otomatik: RBM yüklüyse eşit 50/50 paylaşım (RBM gerçek savaşları eşitler), değilse oyunun orantılı paylaşımı (bir taraf için en fazla %75). Ya da bir kural seçin. [Varsayılan: Otomatik]" />
+		<string id="FS_lDVcz0P" text="Otomatik (RBM'yi algılar)" />
+		<string id="FS_DBeq0tO" text="Oyundaki gibi orantılı" />
+		<string id="FS_720KYdy" text="Eşit 50/50" />
+		<string id="FS_nQeTkyF" text="Birlik çıkış sırasını kullan" />
+		<string id="FS_MLyjUQD" text="Savaşan birlikleri gerçek savaşlardaki çıkış sırasına göre seçer: önce kahramanlar, sonra oyunun birlik çıkış önceliği seçeneğine göre. Yapay zekâ tarafları, etkinse Unit Spawn Prioritization For AI modunu izler. [Varsayılan: etkin]" />
+		<string id="FS_RZxBdcW" text="Gerçek savaş moralini uygula" />
+		<string id="FS_IrLd4WG" text="Simüle edilen savaşlar gerçek savaşların moralini kullanır: kayıplarla düşer, takviyeler gelince yükselir ve düşük moralde tek tek birlikler kaçar. Gruplar artık kaybedilen her simülasyon turu için 3 moral kaybetmez. [Varsayılan: etkin]" />
+		<string id="FS_y9DfYSd" text="Savaş türleri" />
+		<string id="FS_P8VhZtJ" text="Meydan savaşları" />
+		<string id="FS_es8YrZ6" text="Kuşatmalar" />
+		<string id="FS_yf2ogSa" text="Huruçlar" />
+		<string id="FS_85MXe1S" text="Yağmalar" />
+		<string id="FS_uawOTPP" text="Sığınaklar" />
+		<string id="FS_NvQXDoL" text="Saldıranlar gerçek sığınak görevindeki birlik sayısıyla sınırlıdır; tüm haydutlar savunur. [Varsayılan: etkin]" />
+		<string id="FS_XTLfglr" text="Deniz savaşları" />
+		<string id="FS_tTZshpx" text="Dövüş modları (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="RCM hasar modelini kullan" />
+		<string id="FS_KJB6c9w" text="Realistic Combat Mod (RCM) yüklüyken simüle edilen vuruşlar onun zırh ve silah kurallarını kullanır (kesiğe karşı zincir zırh, delmeye karşı levha zırh, künt travma, mermi delişi). RCM olmadan etkisi yoktur. [Varsayılan: etkin]" />
+		<string id="FS_WUE1K30" text="RBM hasar modelini kullan" />
+		<string id="FS_Mjsd6oz" text="RBM'nin Combat modülü etkinken (ve RCM yüklü değilken) simüle edilen vuruşlar RBM'nin zırh değerlerini, malzemelerini ve hasar formülünü kullanır. RBM Combat olmadan etkisi yoktur. [Varsayılan: etkin]" />
+		<string id="FS_vft7dFI" text="Hasar ayarı" />
+		<string id="FS_1uqSPI4" text="RCM veya RBM olsun ya da olmasın, simüle edilen vuruşların hasarını çarpar. 1.0 = her vuruş, gerçek bir savaşta isabet eden bir vuruşun hasarını verir. Savaşları kısaltmak için artırın. [Varsayılan: 1.0]" />
+		<string id="FS_goT1C9i" text="Ata gelen vuruş payı (%)" />
+		<string id="FS_UozZ5ZT" text="Atlı birliklere yapılan vuruşların, binici yerine ata ve zırhına gelen payı. Yeni hesaplanan eşleşmelere uygulanır. [Varsayılan: 25]" />
+		<string id="FS_RHE2RtV" text="Simülasyonlarda komutan bonusları" />
+		<string id="FS_vOmdRGs" text="Oyun, simüle edilen vuruşlara ordu komutanının Taktik becerisinden, simülasyon yeteneklerinden (ör. Savaş Öncesi Manevraları) ve gücünden bir bonus verir. Bu bonus her vuruşu üç katına çıkarabilir. Gerçek savaşlarda böyle bir bonus yoktur. [Varsayılan: devre dışı]" />
+		<string id="FS_NmNj6Rw" text="Savaş aşamaları" />
+		<string id="FS_g1GhrNA" text="Savaş aşamalarını etkinleştir" />
+		<string id="FS_4uC2WB4" text="Simüle edilen savaşlar aşamalarla ilerler: atış altında yaklaşma, süvari hücumu, sonra yakın dövüş. Atlı okçular okları bitene kadar çatışır ve takviyeler dövüşmeden önce toplanır. [Varsayılan: etkin]" />
+		<string id="FS_qrVqFiP" text="Doktrin" />
+		<string id="FS_Xd57aL2" text="Otomatik: RBM yüklüyse RBM taktikleri (daha uzun yaklaşma, tekrarlanan süvari hücumları), değilse oyunun yapay zekâsının, komutanın Taktik becerisine bağlı basit hücumu. [Varsayılan: Otomatik]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="Yaklaşma süresi (tur)" />
+		<string id="FS_ShsKtP9" text="Hatlar karşılaşmadan önceki atış turları. Süvari, arazi ve (Vanilla doktrini) komutanın Taktik becerisi bunu değiştirir. [Varsayılan: 4]" />
+		<string id="FS_5LeEfCt" text="Süvari hücumu bonusu" />
+		<string id="FS_QNFglNJ" text="İlk temasta ek süvari hasarı. Düşman mızrakları bunu azaltır. RBM doktrininde dörtte biri yakın dövüş boyunca kalır. [Varsayılan: 0.30]" />
+		<string id="FS_O9Rk6SD" text="Turnuvalar" />
+		<string id="FS_O36kjE8" text="Turnuva turlarını simüle et" />
+		<string id="FS_uq2IxpC" text="Yapay zekâ turnuvaları, oyunun tek çekilişi yerine turlar hâlinde yapılır (dörtlü gruplar, en iyi iki kişi ilerler, sonunda final düellosu). [Varsayılan: etkin]" />
+		<string id="FS_PGJ4sdb" text="Becerinin ağırlığı" />
+		<string id="FS_dUrPIK9" text="Yüksek = iyi dövüşçü daha sık kazanır. 1.0 = güçle orantılı. [Varsayılan: 2.0]" />
+		<string id="FS_6gjFwg2" text="Birlik gücü (%)" />
+		<string id="FS_6uZRJMW" text="Kahraman olmayan katılımcıların hasarı. Yalnızca kahramanların sahip olduğu dövüş yeteneklerinin yerini tutar. [Varsayılan: 85]" />
+		<string id="FS_8THh7zF" text="Teknik ayarlar" />
+		<string id="FS_sTIzZ3J" text="Yalnızca oyuncunun savaşlarını kaydet" />
+		<string id="FS_HFzOLGR" text="Yalnızca sizin katıldığınız simüle edilen savaşları kaydeder, yapay zekâ grupları arasındaki savaşları kaydetmez. [Varsayılan: devre dışı]" />
+		<string id="FS_JQMWa2k" text="Hata ayıklama için günlük kaydı" />
+		<string id="FS_1psRmxV" text="Savaş özetlerini bu modun logs klasöründeki bir dosyaya yazar (yalnızca İngilizce). [Varsayılan: devre dışı]" />
+		<string id="FS_cH7gIOB" text="{MOD} kapatıldı: Düzeltilmiş Simülasyonlar, simüle edilen savaşları kendisi hesaplar." />
+		<string id="FS_YafM43V" text="Düzeltilmiş Simülasyonlar şunu kapatamadı: {MOD}. Simüle edilen savaşlar yanlış olacak. Lütfen onu kendi ayarlarından kapatın ya da kaldırın." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod ile RBM'nin Combat modülü aynı anda etkin ve birbirlerinin zırh ve hasar değerlerinin üzerine yazıyor. Lütfen RBM ayarlarında Combat'ı devre dışı bırakın (RBM AI sorun değil). O zamana kadar simüle edilen savaşlar Realistic Combat Mod'u izler." />
+	</strings>
+</base>

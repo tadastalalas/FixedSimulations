@@ -1,4 +1,7 @@
 ﻿using System.Collections.Generic;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Roster;
@@ -6,6 +9,7 @@ using TaleWorlds.Core;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: Engaged troop cap | gate: setting:Enabled and the setting of the battle type | Postfix: benches the troops above the cap
 [HarmonyPatch(typeof(MapEventSide), nameof(MapEventSide.MakeReadyForSimulation))]
 internal static class SimulationTroopCapPatch
 {
@@ -22,7 +26,7 @@ internal static class SimulationTroopCapPatch
         int capShare = EngagedCapHelper.ComputeCapShare(__instance, ____simulationTroopList.Count);
         if (____simulationTroopList.Count <= capShare) return;
 
-        if (Settings.Instance?.UseSpawnPrioritization ?? true)
+        if (ModSettings.UseSpawnPrioritization)
             SimulationSpawnOrder.Sort(____simulationTroopList, ____allocatedTroops, priorTroops);
 
         SimulationReserve reserve = new() { CapShare = capShare };

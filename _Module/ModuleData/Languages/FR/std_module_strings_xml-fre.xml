@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="Français" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="Simulations corrigées" />
+		<string id="FS_JKtr4Xc" text="Général" />
+		<string id="FS_ZuPp74v" text="Activer la limite de troupes engagées" />
+		<string id="FS_QcyH9EA" text="Les batailles simulées n'engagent que le nombre de troupes d'une vraie bataille et font venir les renforts des réserves. [Par défaut : activé]" />
+		<string id="FS_iJHmmGl" text="Renforcer en dessous de (%)" />
+		<string id="FS_4vVbxwX" text="Un camp fait venir des renforts quand ses troupes engagées passent sous ce pourcentage de sa part de la limite. [Par défaut : 50]" />
+		<string id="FS_lLlup5J" text="Limite totale manuelle" />
+		<string id="FS_ECzSJ4s" text="0 = les limites suivent les options de taille de bataille du jeu (batailles de terrain, sièges, sorties et batailles navales ont chacun leur valeur). Toute autre valeur est la limite totale pour tous les types de bataille. [Par défaut : 0]" />
+		<string id="FS_ohpoxna" text="Règle de répartition des troupes" />
+		<string id="FS_puDQv1m" text="Auto : répartition égale 50/50 si RBM est chargé (RBM égalise les vraies batailles), sinon la répartition proportionnelle du jeu (75% au plus pour un camp). Ou choisissez une règle. [Par défaut : Auto]" />
+		<string id="FS_lDVcz0P" text="Auto (détecte RBM)" />
+		<string id="FS_DBeq0tO" text="Proportionnelle comme le jeu" />
+		<string id="FS_720KYdy" text="Égale 50/50" />
+		<string id="FS_nQeTkyF" text="Utiliser l'ordre d'apparition des troupes" />
+		<string id="FS_MLyjUQD" text="Choisit les troupes engagées dans l'ordre d'apparition des vraies batailles : les héros d'abord, puis selon l'option de priorité d'apparition du jeu. Les camps de l'IA suivent le mod Unit Spawn Prioritization For AI s'il est activé. [Par défaut : activé]" />
+		<string id="FS_RZxBdcW" text="Reproduire le moral des vraies batailles" />
+		<string id="FS_IrLd4WG" text="Les batailles simulées utilisent le moral des vraies batailles : il baisse avec les pertes, remonte à l'arrivée des renforts, et un moral bas fait fuir des troupes une à une. Les groupes ne perdent plus 3 de moral par tour de simulation perdu. [Par défaut : activé]" />
+		<string id="FS_y9DfYSd" text="Types de bataille" />
+		<string id="FS_P8VhZtJ" text="Batailles de terrain" />
+		<string id="FS_es8YrZ6" text="Sièges" />
+		<string id="FS_yf2ogSa" text="Sorties" />
+		<string id="FS_85MXe1S" text="Raids" />
+		<string id="FS_uawOTPP" text="Repaires" />
+		<string id="FS_NvQXDoL" text="Les attaquants sont limités au nombre de troupes de la vraie mission de repaire ; tous les bandits défendent. [Par défaut : activé]" />
+		<string id="FS_XTLfglr" text="Batailles navales" />
+		<string id="FS_tTZshpx" text="Mods de combat (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="Utiliser le modèle de dégâts de RCM" />
+		<string id="FS_KJB6c9w" text="Quand Realistic Combat Mod (RCM) est chargé, les coups simulés utilisent ses règles d'armure et d'arme (mailles contre les coupures, plaques contre la perforation, traumatisme contondant, pénétration des projectiles). Sans effet sans RCM. [Par défaut : activé]" />
+		<string id="FS_WUE1K30" text="Utiliser le modèle de dégâts de RBM" />
+		<string id="FS_Mjsd6oz" text="Quand le module Combat de RBM est activé (et que RCM n'est pas chargé), les coups simulés utilisent les valeurs d'armure, les matériaux et la formule de dégâts de RBM. Sans effet sans RBM Combat. [Par défaut : activé]" />
+		<string id="FS_vft7dFI" text="Calibrage des dégâts" />
+		<string id="FS_1uqSPI4" text="Multiplie les dégâts des coups simulés, avec ou sans RCM ou RBM. 1.0 = chaque coup inflige les dégâts d'un coup porté dans une vraie bataille. Augmentez la valeur pour raccourcir les batailles. [Par défaut : 1.0]" />
+		<string id="FS_goT1C9i" text="Part des coups sur le cheval (%)" />
+		<string id="FS_UozZ5ZT" text="Part des coups contre les troupes montées qui touchent le cheval et son armure au lieu du cavalier. S'applique aux nouveaux calculs. [Par défaut : 25]" />
+		<string id="FS_RHE2RtV" text="Bonus de chef dans les simulations" />
+		<string id="FS_vOmdRGs" text="Le jeu donne aux coups simulés un bonus selon la compétence Tactique du chef d'armée, les atouts de simulation (par ex. Manœuvres de pré-bataille) et sa puissance. Il peut tripler chaque coup. Les vraies batailles n'ont pas ce bonus. [Par défaut : désactivé]" />
+		<string id="FS_NmNj6Rw" text="Phases de bataille" />
+		<string id="FS_g1GhrNA" text="Activer les phases de bataille" />
+		<string id="FS_4uC2WB4" text="Les batailles simulées se déroulent en phases : approche sous les tirs, charge de cavalerie, puis mêlée. Les archers montés harcèlent tant qu'ils ont des flèches, et les renforts se regroupent avant de combattre. [Par défaut : activé]" />
+		<string id="FS_qrVqFiP" text="Doctrine" />
+		<string id="FS_Xd57aL2" text="Auto : tactiques de RBM si RBM est chargé (approche plus longue, charges de cavalerie répétées), sinon la simple charge de l'IA du jeu, qui dépend de la compétence Tactique du chef. [Par défaut : Auto]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="Durée de l'approche (tours)" />
+		<string id="FS_ShsKtP9" text="Tours de tir avant la rencontre des lignes. La cavalerie, le terrain et (doctrine Vanilla) la compétence Tactique du chef la modifient. [Par défaut : 4]" />
+		<string id="FS_5LeEfCt" text="Bonus de charge de cavalerie" />
+		<string id="FS_QNFglNJ" text="Dégâts supplémentaires de la cavalerie au premier contact. Les lances ennemies les réduisent. Avec la doctrine RBM, un quart reste pendant la mêlée. [Par défaut : 0.30]" />
+		<string id="FS_O9Rk6SD" text="Tournois" />
+		<string id="FS_O36kjE8" text="Simuler les tours de tournoi" />
+		<string id="FS_uq2IxpC" text="Les tournois de l'IA se jouent en plusieurs tours (groupes de quatre, les deux meilleurs avancent, puis un duel final) au lieu du tirage unique du jeu. [Par défaut : activé]" />
+		<string id="FS_PGJ4sdb" text="Poids des compétences" />
+		<string id="FS_dUrPIK9" text="Plus haut = le meilleur combattant gagne plus souvent. 1.0 = en proportion de la force. [Par défaut : 2.0]" />
+		<string id="FS_6gjFwg2" text="Force des troupes (%)" />
+		<string id="FS_6uZRJMW" text="Dégâts des participants qui ne sont pas des héros. Remplace les atouts de combat que seuls les héros possèdent. [Par défaut : 85]" />
+		<string id="FS_8THh7zF" text="Paramètres techniques" />
+		<string id="FS_sTIzZ3J" text="Journaliser seulement les batailles du joueur" />
+		<string id="FS_HFzOLGR" text="Journalise seulement les batailles simulées auxquelles vous participez, pas celles entre groupes de l'IA. [Par défaut : désactivé]" />
+		<string id="FS_JQMWa2k" text="Journalisation pour le débogage" />
+		<string id="FS_1psRmxV" text="Écrit des résumés de bataille dans un fichier du dossier logs de ce mod (anglais uniquement). [Par défaut : désactivé]" />
+		<string id="FS_cH7gIOB" text="{MOD} a été désactivé : Simulations corrigées calcule lui-même les batailles simulées." />
+		<string id="FS_YafM43V" text="Simulations corrigées n'a pas pu désactiver {MOD}. Les batailles simulées seront fausses. Veuillez le désactiver dans ses paramètres ou le retirer." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod et le module Combat de RBM sont tous deux activés et écrasent mutuellement leurs armures et leurs dégâts. Veuillez désactiver Combat dans les paramètres de RBM (RBM AI ne pose pas de problème). D'ici là, les batailles simulées suivent Realistic Combat Mod." />
+	</strings>
+</base>

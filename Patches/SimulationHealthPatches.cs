@@ -1,4 +1,7 @@
 ﻿using System.Collections.Generic;
+using FixedSimulations.Compat;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
 using HarmonyLib;
 using Helpers;
 using TaleWorlds.CampaignSystem;
@@ -7,7 +10,6 @@ using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
-using TaleWorlds.Library;
 
 namespace FixedSimulations.Patches;
 
@@ -104,8 +106,7 @@ internal static class SimulationHealthPatches
             if (stored.Count == 0) health.Carried.Remove((party, troop));
         }
     }
-    
-    
+
     // Mission max HP, cached per side for the battle (the party leader's perks don't change mid-battle).
     internal static int MaxHpOf(MapEventSide side, CharacterObject troop, PartyBase? party)
     {
@@ -127,31 +128,24 @@ internal static class SimulationHealthPatches
     }
 
     // D9: a troop's max HP in missions is its own plus its party leader's hit-point perks, the list
-    // SandboxAgentStatCalculateModel.GetEffectiveMaxHealth applies to non-hero agents (vanilla 1.4.8; re-verify on updates).
+    // SandboxAgentStatCalculateModel.GetEffectiveMaxHealth applies to non-hero agents (vanilla 1.5.7; re-verify on updates).
     internal static int MissionMaxHitPoints(CharacterObject troop, MobileParty? party, bool siegeAssault)
     {
         CharacterObject? leader = party?.LeaderHero?.CharacterObject;
         if (party is null || leader is null) return troop.MaxHitPoints();
         ExplainedNumber hp = new(troop.MaxHitPoints());
-        bool atSea = party.IsCurrentlyAtSea;
-        if (!atSea)
-        {
-            PerkHelper.AddPerkBonusForParty(DefaultPerks.TwoHanded.ThickHides, party, false, ref hp);
-            PerkHelper.AddPerkBonusForParty(DefaultPerks.Polearm.HardyFrontline, party, true, ref hp);
-        }
-        if (troop.IsRanged) PerkHelper.AddPerkBonusForParty(DefaultPerks.Crossbow.PickedShots, party, false, ref hp);
+        BattleEnvironment environment = party.CurrentBattleEnvironment; // perks that work only on land or at sea
+        PerkHelper.AddPerkBonusForParty(DefaultPerks.TwoHanded.ThickHides, party, false, ref hp, environment);
+        PerkHelper.AddPerkBonusForParty(DefaultPerks.Polearm.HardyFrontline, party, true, ref hp, environment);
+        if (troop.IsRanged) PerkHelper.AddPerkBonusForParty(DefaultPerks.Crossbow.PickedShots, party, false, ref hp, environment);
         if (!troop.IsMounted || siegeAssault) // on foot; siege assaults have no horses
         {
-            if (!atSea) PerkHelper.AddPerkBonusForParty(DefaultPerks.Athletics.WellBuilt, party, false, ref hp);
-            PerkHelper.AddPerkBonusForParty(DefaultPerks.Polearm.HardKnock, party, false, ref hp);
-            if (!atSea && troop.IsInfantry) PerkHelper.AddPerkBonusForParty(DefaultPerks.OneHanded.UnwaveringDefense, party, false, ref hp);
+            PerkHelper.AddPerkBonusForParty(DefaultPerks.Athletics.WellBuilt, party, false, ref hp, environment);
+            PerkHelper.AddPerkBonusForParty(DefaultPerks.Polearm.HardKnock, party, false, ref hp, environment);
+            if (troop.IsInfantry) PerkHelper.AddPerkBonusForParty(DefaultPerks.OneHanded.UnwaveringDefense, party, false, ref hp, environment);
         }
-        if (leader.GetPerkValue(DefaultPerks.Medicine.MinisterOfHealth))
-        {
-            int bonus = (int)(MathF.Max(leader.GetSkillValue(DefaultSkills.Medicine) - Campaign.Current.Models.CharacterDevelopmentModel.MaxSkillRequiredForEpicPerkBonus, 0)
-                              * DefaultPerks.Medicine.MinisterOfHealth.PrimaryBonus);
-            if (bonus > 0) hp.Add(bonus);
-        }
+        PerkHelper.AddEpicPerkBonusForCharacter(DefaultPerks.Medicine.MinisterOfHealth, leader, DefaultSkills.Medicine, true, ref hp,
+            Campaign.Current.Models.CharacterDevelopmentModel.MaxSkillRequiredForEpicPerkBonus, -1, environment);
         // Perk Fixes' GetEffectiveMaxHealth postfix swaps the leader's Minister of Health for the surgeon's (0 without it).
         return (int)(hp.ResultNumber + PerkFixesBridge.HealthDelta(party, party.LeaderHero));
     }

@@ -1,10 +1,14 @@
 ﻿using System.Collections.Generic;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.Core;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: The reserve routs together with its side | gate: always, only with a reserve | Prefix: the reserve is back before vanilla routs the side
 [HarmonyPatch(typeof(MapEventSide), nameof(MapEventSide.Route))]
 internal static class SimulationRoutePatch
 {

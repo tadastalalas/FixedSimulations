@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+	<tags>
+		<tag language="한국어" />
+	</tags>
+	<strings>
+		<string id="FS_SfJ68h3" text="수정된 시뮬레이션" />
+		<string id="FS_JKtr4Xc" text="일반" />
+		<string id="FS_ZuPp74v" text="교전 병력 상한 사용" />
+		<string id="FS_QcyH9EA" text="시뮬레이션 전투에서 실제 전투와 같은 수의 병력만 동시에 싸우고, 증원군은 예비대에서 불러옵니다. [기본값: 활성화]" />
+		<string id="FS_iJHmmGl" text="증원 기준 (%)" />
+		<string id="FS_4vVbxwX" text="한쪽의 교전 병력이 상한 몫의 이 비율 아래로 떨어지면 증원군을 불러옵니다. [기본값: 50]" />
+		<string id="FS_lLlup5J" text="수동 총 상한" />
+		<string id="FS_ECzSJ4s" text="0 = 상한이 게임의 전투 규모 옵션을 따릅니다(야전, 공성전, 출격전, 해전은 각각 고유한 값을 사용). 다른 값은 모든 전투 유형의 총 상한입니다. [기본값: 0]" />
+		<string id="FS_ohpoxna" text="병력 배분 규칙" />
+		<string id="FS_puDQv1m" text="자동: RBM이 로드되면 50/50 균등 배분(RBM은 실제 전투를 균등하게 만듭니다), 아니면 게임의 비례 배분(한쪽 최대 75%). 규칙을 직접 고를 수도 있습니다. [기본값: 자동]" />
+		<string id="FS_lDVcz0P" text="자동 (RBM 감지)" />
+		<string id="FS_DBeq0tO" text="게임과 같은 비례 배분" />
+		<string id="FS_720KYdy" text="균등 50/50" />
+		<string id="FS_nQeTkyF" text="병력 등장 순서 사용" />
+		<string id="FS_MLyjUQD" text="실제 전투의 등장 순서로 교전 병력을 고릅니다. 영웅이 먼저이고, 그다음은 게임의 병력 등장 우선순위 옵션을 따릅니다. Unit Spawn Prioritization For AI 모드가 켜져 있으면 AI 측은 그 모드를 따릅니다. [기본값: 활성화]" />
+		<string id="FS_RZxBdcW" text="실제 전투의 사기 재현" />
+		<string id="FS_IrLd4WG" text="시뮬레이션 전투가 실제 전투의 사기를 사용합니다. 사상자가 나면 떨어지고, 증원군이 도착하면 회복되며, 사기가 낮으면 병사가 하나씩 도망칩니다. 부대는 더 이상 패배한 시뮬레이션 라운드마다 사기를 3씩 잃지 않습니다. [기본값: 활성화]" />
+		<string id="FS_y9DfYSd" text="전투 유형" />
+		<string id="FS_P8VhZtJ" text="야전" />
+		<string id="FS_es8YrZ6" text="공성전" />
+		<string id="FS_yf2ogSa" text="출격전" />
+		<string id="FS_85MXe1S" text="약탈" />
+		<string id="FS_uawOTPP" text="은신처" />
+		<string id="FS_NvQXDoL" text="공격 측은 실제 은신처 임무의 병력 수로 제한되고, 모든 도적이 방어합니다. [기본값: 활성화]" />
+		<string id="FS_XTLfglr" text="해전" />
+		<string id="FS_tTZshpx" text="전투 모드 (RCM / RBM)" />
+		<string id="FS_aq5FJYq" text="RCM 피해 모델 사용" />
+		<string id="FS_KJB6c9w" text="Realistic Combat Mod(RCM)가 로드되면 시뮬레이션 타격이 그 방어구와 무기 규칙(베기를 막는 사슬 갑옷, 찌르기를 막는 판금, 둔기 외상, 투사체 관통)을 사용합니다. RCM이 없으면 효과가 없습니다. [기본값: 활성화]" />
+		<string id="FS_WUE1K30" text="RBM 피해 모델 사용" />
+		<string id="FS_Mjsd6oz" text="RBM의 Combat 모듈이 켜져 있고 RCM이 로드되지 않았으면 시뮬레이션 타격이 RBM의 방어구 수치, 재질, 피해 공식을 사용합니다. RBM Combat이 없으면 효과가 없습니다. [기본값: 활성화]" />
+		<string id="FS_vft7dFI" text="피해 보정" />
+		<string id="FS_1uqSPI4" text="RCM이나 RBM 사용 여부와 관계없이 시뮬레이션 타격의 피해에 곱합니다. 1.0 = 모든 타격이 실제 전투에서 적중한 한 번의 피해를 줍니다. 높이면 전투가 짧아집니다. [기본값: 1.0]" />
+		<string id="FS_goT1C9i" text="말이 맞는 비율 (%)" />
+		<string id="FS_UozZ5ZT" text="기마 병력을 향한 타격 중 기수가 아니라 말과 말 갑옷에 맞는 비율입니다. 새로 계산되는 대결에 적용됩니다. [기본값: 25]" />
+		<string id="FS_RHE2RtV" text="시뮬레이션의 지휘관 보너스" />
+		<string id="FS_vOmdRGs" text="게임은 군대 지휘관의 전술 스킬, 시뮬레이션 특전(예: 전투 전 조작), 힘에 따라 시뮬레이션 타격에 보너스를 줍니다. 모든 타격이 세 배가 될 수도 있습니다. 실제 전투에는 이런 보너스가 없습니다. [기본값: 비활성화]" />
+		<string id="FS_NmNj6Rw" text="전투 단계" />
+		<string id="FS_g1GhrNA" text="전투 단계 사용" />
+		<string id="FS_4uC2WB4" text="시뮬레이션 전투가 단계별로 진행됩니다. 사격 속 접근, 기병 돌격, 그다음 근접전입니다. 기마 궁수는 화살이 있는 동안 견제하고, 증원군은 싸우기 전에 집결합니다. [기본값: 활성화]" />
+		<string id="FS_qrVqFiP" text="교리" />
+		<string id="FS_Xd57aL2" text="자동: RBM이 로드되면 RBM 전술(더 긴 접근, 반복되는 기병 돌격), 아니면 지휘관의 전술 스킬에 따라 달라지는 게임 AI의 단순한 돌격. [기본값: 자동]" />
+		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_w53Y0Zb" text="RBM" />
+		<string id="FS_xM681Zt" text="접근 시간 (라운드)" />
+		<string id="FS_ShsKtP9" text="전열이 맞붙기 전의 사격 라운드 수입니다. 기병, 지형, (Vanilla 교리일 때) 지휘관의 전술 스킬에 따라 달라집니다. [기본값: 4]" />
+		<string id="FS_5LeEfCt" text="기병 돌격 보너스" />
+		<string id="FS_QNFglNJ" text="첫 접촉 때 기병의 추가 피해입니다. 적의 창병이 많을수록 줄어듭니다. RBM 교리에서는 4분의 1이 근접전 동안 유지됩니다. [기본값: 0.30]" />
+		<string id="FS_O9Rk6SD" text="토너먼트" />
+		<string id="FS_O36kjE8" text="토너먼트 대진 시뮬레이션" />
+		<string id="FS_uq2IxpC" text="AI 토너먼트를 게임의 한 번 추첨 대신 여러 라운드(4인 1조, 상위 2명 진출, 마지막에 결승 대결)로 진행합니다. [기본값: 활성화]" />
+		<string id="FS_PGJ4sdb" text="스킬의 영향력" />
+		<string id="FS_dUrPIK9" text="높을수록 더 강한 참가자가 자주 이깁니다. 1.0 = 힘에 비례. [기본값: 2.0]" />
+		<string id="FS_6gjFwg2" text="병사 힘 (%)" />
+		<string id="FS_6uZRJMW" text="영웅이 아닌 참가자의 피해입니다. 영웅만 가진 전투 특전의 차이를 나타냅니다. [기본값: 85]" />
+		<string id="FS_8THh7zF" text="기술 설정" />
+		<string id="FS_sTIzZ3J" text="플레이어의 전투만 기록" />
+		<string id="FS_HFzOLGR" text="플레이어가 참여한 시뮬레이션 전투만 기록하고 AI 부대 간의 전투는 기록하지 않습니다. [기본값: 비활성화]" />
+		<string id="FS_JQMWa2k" text="디버깅을 위한 로깅" />
+		<string id="FS_1psRmxV" text="전투 요약을 이 모드의 logs 폴더에 있는 파일에 기록합니다(영어 전용). [기본값: 비활성화]" />
+		<string id="FS_cH7gIOB" text="{MOD}: 꺼졌습니다. 시뮬레이션 전투는 수정된 시뮬레이션 모드가 직접 계산합니다." />
+		<string id="FS_YafM43V" text="수정된 시뮬레이션 모드가 다음을 끄지 못했습니다: {MOD}. 시뮬레이션 전투 결과가 잘못될 수 있습니다. 해당 설정에서 끄거나 제거해 주세요." />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod와 RBM의 Combat 모듈이 모두 켜져 있어 서로의 방어구와 피해를 덮어씁니다. RBM 설정에서 Combat을 꺼 주세요(RBM AI는 괜찮습니다). 그때까지 시뮬레이션 전투는 Realistic Combat Mod를 따릅니다." />
+	</strings>
+</base>

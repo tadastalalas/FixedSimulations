@@ -1,11 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using FixedSimulations.Core;
+using FixedSimulations.Data;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem.MapEvents;
 using TaleWorlds.Core;
 
 namespace FixedSimulations.Patches;
 
+// FS-FEATURE: Reinforcement waves from the reserve | gate: setting:RefillThresholdPercent, only with a reserve | Postfix: refills after the strike was applied
 [HarmonyPatch(typeof(MapEventSide), "ApplySimulationDamageToSelectedTroop")]
 internal static class SimulationReinforcementPatch
 {
@@ -17,7 +21,7 @@ internal static class SimulationReinforcementPatch
         if (!Globals.Reserves.TryGetValue(__instance, out SimulationReserve? reserve) || reserve.Troops.Count == 0) return;
 
         // TODO-FS: REAL F15: RBM field waves are synced across sides and refill each side to a FieldShare target recomputed from active + unspawned troops.
-        int threshold = Settings.Instance?.RefillThresholdPercent ?? 50;
+        int threshold = ModSettings.RefillThresholdPercent;
         int refillBelow = Math.Max(1, reserve.CapShare * threshold / 100);
         if (____simulationTroopList.Count >= refillBelow) return;
 
