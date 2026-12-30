@@ -28,9 +28,8 @@ internal static class TournamentArmor
     internal static float BluntThrough(CharacterObject c)
     {
         if (Cache.TryGetValue(c, out float cached)) return cached;
-        float through = RcmBridge.IsActive ? RcmSimulationModel.GetBluntDamageThrough(c)
-            : RbmBridge.IsCombatActive ? RbmThrough(c.Equipment)
-            : VanillaThrough(c.Equipment);
+        float? rcm = RcmBridge.IsActive ? RcmSimulationModel.GetBluntDamageThrough(c) : null;
+        float through = rcm ?? (RbmBridge.IsCombatActive ? RbmThrough(c.Equipment) : VanillaThrough(c.Equipment));
         Cache[c] = through;
         return through;
     }

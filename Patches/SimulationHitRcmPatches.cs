@@ -35,7 +35,7 @@ internal static class SimulationHitRcmPatches
     // The active damage model's table for this pair; null when the Vanilla model failed (vanilla's number stands).
     internal static ZoneTable? ZoneTableFor(CharacterObject striker, CharacterObject struck)
     {
-        if (ModSettings.RcmSimulationDamage && RcmBridge.IsActive) return RcmSimulationModel.GetZoneTable(striker, struck);
+        if (ModSettings.RcmSimulationDamage && RcmBridge.IsActive && RcmSimulationModel.GetZoneTable(striker, struck) is { } rcm) return rcm;
         return ModSettings.RbmSimulationDamage && RbmBridge.IsCombatActive
             ? RbmSimulationModel.GetZoneTable(striker, struck)
             : VanillaSimulationModel.GetZoneTable(striker, struck);
@@ -69,7 +69,7 @@ internal static class SimulationHitRcmPatches
         float leader = table is not null && ModSettings.SimLeaderBonuses
             ? LeaderBonus(strikerParty, struckParty, strikerAdvantage, strikerSideMorale, struckSideMorale)
             : 1f;
-        float calibration = ModSettings.RcmCalibration;
+        float calibration = ModSettings.DamageCalibration;
         // Bonuses other mods added after the stash (BetterAttributes' hero bonus) carry over as a multiplier.
         float foreign = _vanillaResult > 0f ? __result.ResultNumber / _vanillaResult : 1f;
         float raw = hit * leader * foreign * calibration * phaseFactor;

@@ -85,9 +85,9 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
     public bool RbmSimulationDamage { get; set; } = ModConfiguration.RbmSimulationDamageDefault;
 
-    [SettingPropertyFloatingInteger(Texts.Ids.RcmCalibration, ModConfiguration.RcmCalibrationMin, ModConfiguration.RcmCalibrationMax, TwoDecimalsFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.RcmCalibrationHint)]
+    [SettingPropertyFloatingInteger(Texts.Ids.DamageCalibration, ModConfiguration.DamageCalibrationMin, ModConfiguration.DamageCalibrationMax, TwoDecimalsFormat, Order = 2, RequireRestart = false, HintText = Texts.Ids.DamageCalibrationHint)]
     [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
-    public float RcmCalibration { get; set; } = ModConfiguration.RcmCalibrationDefault;
+    public float DamageCalibration { get; set; } = ModConfiguration.DamageCalibrationDefault;
 
     [SettingPropertyInteger(Texts.Ids.HorseHitShare, ModConfiguration.HorseHitShareMin, ModConfiguration.HorseHitShareMax, PercentFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.HorseHitShareHint)]
     [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]

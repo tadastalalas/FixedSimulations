@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Yalnızca sizin katıldığınız simüle edilen savaşları kaydeder, yapay zekâ grupları arasındaki savaşları kaydetmez. [Varsayılan: devre dışı]" />
 		<string id="FS_JQMWa2k" text="Hata ayıklama için günlük kaydı" />
 		<string id="FS_1psRmxV" text="Savaş özetlerini bu modun logs klasöründeki bir dosyaya yazar (yalnızca İngilizce). [Varsayılan: devre dışı]" />
-		<string id="FS_cH7gIOB" text="{MOD} kapatıldı: Düzeltilmiş Simülasyonlar, simüle edilen savaşları kendisi hesaplar." />
+		<string id="FS_cH7gIOB" text="{MOD} kapatıldı: Düzeltilmiş Simülasyonlar, simüle edilen savaşları kendisi hesaplar. Lütfen şunu kaldırın: {MOD}." />
 		<string id="FS_YafM43V" text="Düzeltilmiş Simülasyonlar şunu kapatamadı: {MOD}. Simüle edilen savaşlar yanlış olacak. Lütfen onu kendi ayarlarından kapatın ya da kaldırın." />
+		<string id="FS_Rk4vT2n" text="Simüle edilen savaşları Düzeltilmiş Simülasyonlar hesaplar, bu yüzden RBM'nin otomatik savaşı kapatıldı. RBM'nin geri kalanı açık kalır. Tamamen kapatmak için: ana menü, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} de simüle edilen savaşları hesaplıyor. Lütfen Düzeltilmiş Simülasyonlar ile birlikte başka bir otomatik savaş modu kullanmayın." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod ile RBM'nin Combat modülü aynı anda etkin ve birbirlerinin zırh ve hasar değerlerinin üzerine yazıyor. Lütfen RBM ayarlarında Combat'ı devre dışı bırakın (RBM AI sorun değil). O zamana kadar simüle edilen savaşlar Realistic Combat Mod'u izler." />
 	</strings>
 </base>

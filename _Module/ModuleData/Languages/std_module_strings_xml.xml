@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Logs only the simulated battles you take part in, not battles between AI parties. [Default: disabled]" />
 		<string id="FS_JQMWa2k" text="Logging for debugging" />
 		<string id="FS_1psRmxV" text="Writes battle summaries to a file in the logs folder of this mod (English only). [Default: disabled]" />
-		<string id="FS_cH7gIOB" text="{MOD} was switched off: Fixed Simulations calculates simulated battles itself." />
+		<string id="FS_cH7gIOB" text="{MOD} was switched off: Fixed Simulations calculates simulated battles itself. Please remove {MOD}." />
 		<string id="FS_YafM43V" text="Fixed Simulations could not switch off {MOD}. Simulated battles will be wrong. Please turn it off in its settings or remove it." />
+		<string id="FS_Rk4vT2n" text="Fixed Simulations calculates the simulated battles, so RBM's Auto Resolve is switched off. The rest of RBM stays on. To turn it off for good: main menu, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} also calculates simulated battles. Please do not use another auto resolve mod together with Fixed Simulations." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod and RBM's Combat module are both enabled and overwrite each other's armor and damage. Please disable Combat in the RBM settings (RBM AI is fine). Until then, simulated battles follow Realistic Combat Mod." />
 	</strings>
 </base>

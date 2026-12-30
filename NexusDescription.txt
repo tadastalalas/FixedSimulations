@@ -22,8 +22,8 @@
 [color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
 [color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It writes nothing into your save, so you can also remove it anytime.
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony.
-[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only a mod that also [color=#e06666]calculates simulated battles[/color] gets in its way. Two of them are switched off by this mod, see Compatibility. If you see something strange with another mod, tell me.
-[color=#6fa8dc]   Do I still need Auto Resolve Rebalanced? [/color][color=#93c47d]No.[/color] Older versions needed it. You can remove it, and its special settings don't matter any more.
+[color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only another [color=#e06666]auto resolve mod[/color] gets in its way, so please don't use one together with this mod. If you see something strange with another mod, tell me.
+[color=#6fa8dc]   Do I still need Auto Resolve Rebalanced? [/color][color=#93c47d]No.[/color] Older versions needed it, now the two don't belong together. [color=#e06666]Please remove it.[/color]
 [color=#6fa8dc]   Does it slow the game down? [/color][color=#93c47d]No.[/color] The damage of every pair of troops is worked out once and then remembered.
 
 [color=#ffff00][size=4]What's new in v1.5.7.0 (since v1.4.0)[/size][/color]
@@ -33,7 +33,7 @@
 [color=#93c47d]   Troops keep their wounds for the whole battle and fall when their hit points are used up.[/color]
 [color=#ffd966]   Shields block arrows and javelins as often as in real battles.[/color]
 [color=#93c47d]   Armies keep their morale longer, and beaten defenders fight nearly to the last man.[/color]
-[color=#93c47d]   "Damage Calibration" is now 1.0 by default. [/color][color=#e06666]Updating?[/color] The menu keeps your old value (1.5), so set it to 1.0 yourself.
+[color=#93c47d]   "Damage Calibration" is now 1.0 by default, also when you update. You don't have to change anything.[/color]
 [color=#ffd966]   Fixed the armor and damage of Realistic Battle Mod not being used with its newest version.[/color]
 [color=#93c47d]   12 languages, and a settings file for playing without Mod Configuration Menu.[/color]
 [color=#93c47d]   More fixes - see the Changelog tab.[/color]
@@ -84,7 +84,8 @@
 [color=#ffd966]   Simulated hits use the armor values, materials and damage formula of [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url][color=#ffd966], when its Combat part is on.[/color]
 [color=#93c47d]   Both sides get the same number of fighting troops.[/color]
 [color=#ffd966]   Armies approach longer, and the cavalry charges again and again.[/color]
-[color=#93c47d]   Its own Auto Resolve is switched off, because both mods calculate the same battles. Combat and AI stay as they are.[/color]
+[color=#93c47d]   Its own Auto Resolve is switched off, because only one mod can calculate the battles. Combat and AI stay as they are.[/color]
+   You don't have to do anything. To turn it off for good: main menu > [color=#ffd966]RBM Configuration[/color] > [color=#ffd966]Detailed Auto Resolve[/color].
 
 [color=#ffff00][size=4]With Realistic Combat Mod[/size][/color]
 [color=#ffd966]   Simulated hits use the materials of [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url][color=#ffd966]: mail against cuts, plate against arrows, blunt weapons that hurt through a helmet.[/color]
@@ -116,7 +117,6 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 
 [color=#6fa8dc]   With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
 [color=#6fa8dc]   Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]FixedSimulations[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
-[color=#6fa8dc]   Updating:[/color] from 1.4.0 or older, set [color=#ffd966]Damage Calibration[/color] to [color=#93c47d]1.0[/color]. The menu keeps the old value.
 
 [color=#ffff00][size=4]Game versions[/size][/color]
 [color=#93c47d]   1.5.7[/color]. For 1.4.8, use the last version for it under "Old files".
@@ -127,7 +127,8 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Uses Harmony patches in the simulation of battles and tournaments. Real battles are not changed.
 [color=#93c47d]   Works with [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9153]Unit Spawn Prioritization For AI[/url]. It finds them by itself.
 [color=#93c47d]   Works with[/color] mods that add a bonus to simulated hits, for example Better Attributes and Mettle.
-[color=#e06666]   Switched off by this mod: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3453]Auto Resolve Rebalanced[/url] and the Auto Resolve of Realistic Battle Mod. A red message tells you when that happens.
+[color=#e06666]   Do not use any other auto resolve mod[/color] together with this one, also not [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3453]Auto Resolve Rebalanced[/url]. If one is installed, a red message tells you its name.
+[color=#93c47d]   Handled by itself:[/color] the Auto Resolve of Realistic Battle Mod is switched off while you play with this mod.
 [color=#e06666]   Use only one of the two:[/color] Realistic Combat Mod or the Combat part of Realistic Battle Mod. Both change armor and damage, and this mod warns you when both are on.
    Simulated battles were matched to real battles played with [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7116]Realistic Combat Adjustments[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11019]AI Kick N Bash[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/7933]Stamina System[/url]. You need none of them.
 

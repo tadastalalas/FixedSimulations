@@ -19,7 +19,7 @@
   CombatModSettings
     RcmSimulationDamage      true  - use the damage rules of Realistic Combat Mod when it is loaded. Default: true.
     RbmSimulationDamage      true  - use the damage rules of RBM Combat when it is enabled. Default: true.
-    RcmCalibration           0.25 to 10. Multiplies the damage of simulated hits, with or without these mods. Default: 1.0.
+    DamageCalibration        0.25 to 10. Multiplies the damage of simulated hits, with or without these mods. Default: 1.0.
     HorseHitShare            0 to 60. Percent of the hits against mounted troops that strike the horse. Default: 25.
     SimLeaderBonuses         true  - keep the game's bonus from the army leader's Tactics skill and perks. Default: false.
 
@@ -61,7 +61,7 @@
     <CombatModSettings>
         <RcmSimulationDamage>true</RcmSimulationDamage>
         <RbmSimulationDamage>true</RbmSimulationDamage>
-        <RcmCalibration>1.0</RcmCalibration>
+        <DamageCalibration>1.0</DamageCalibration>
         <HorseHitShare>25</HorseHitShare>
         <SimLeaderBonuses>false</SimLeaderBonuses>
     </CombatModSettings>

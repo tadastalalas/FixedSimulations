@@ -5,6 +5,8 @@ namespace FixedSimulations.Core;
 internal static class Texts
 {
     private const string ModVariable = "MOD";
+    private const string MenuVariable = "MENU";
+    private const string SettingVariable = "SETTING";
 
     #region Settings
     public static readonly TextObject ModName = new(Ids.ModName);
@@ -14,6 +16,12 @@ internal static class Texts
     public static readonly TextObject CombatModConflict = new(Ids.CombatModConflict);
 
     internal static TextObject SimulationModSwitchedOff(string mod) => new TextObject(Ids.SimulationModSwitchedOff).SetTextVariable(ModVariable, mod);
+
+    // RBM's own text ids, so its menu and setting show the names the player sees in RBM.
+    internal static TextObject RbmAutoResolveSwitchedOff() => new TextObject(Ids.RbmAutoResolveSwitchedOff)
+        .SetTextVariable(MenuVariable, new TextObject(Ids.RbmMenu)).SetTextVariable(SettingVariable, new TextObject(Ids.RbmAutoResolveSetting));
+
+    internal static TextObject OtherSimulationMod(string mod) => new TextObject(Ids.OtherSimulationMod).SetTextVariable(ModVariable, mod);
 
     internal static TextObject SimulationModNotSwitchedOff(string mod) => new TextObject(Ids.SimulationModNotSwitchedOff).SetTextVariable(ModVariable, mod);
     #endregion
@@ -51,8 +59,8 @@ internal static class Texts
         public const string RcmSimulationDamageHint = "{=FS_KJB6c9w}When Realistic Combat Mod (RCM) is loaded, simulated hits use its armor and weapon rules (mail against cuts, plate against pierce, blunt trauma, missile penetration). No effect without RCM. [Default: enabled]";
         public const string RbmSimulationDamage = "{=FS_WUE1K30}Use RBM Damage Model";
         public const string RbmSimulationDamageHint = "{=FS_Mjsd6oz}When RBM's Combat module is enabled (and RCM is not loaded), simulated hits use RBM's armor values, materials and damage formula. No effect without RBM Combat. [Default: enabled]";
-        public const string RcmCalibration = "{=FS_vft7dFI}Damage Calibration";
-        public const string RcmCalibrationHint = "{=FS_1uqSPI4}Multiplies the damage of simulated hits, with or without RCM or RBM. 1.0 = every hit deals the damage of one landed hit in a real battle. Raise it to shorten battles. [Default: 1.0]";
+        public const string DamageCalibration = "{=FS_vft7dFI}Damage Calibration";
+        public const string DamageCalibrationHint = "{=FS_1uqSPI4}Multiplies the damage of simulated hits, with or without RCM or RBM. 1.0 = every hit deals the damage of one landed hit in a real battle. Raise it to shorten battles. [Default: 1.0]";
         public const string HorseHitShare = "{=FS_goT1C9i}Horse Hit Share (%)";
         public const string HorseHitShareHint = "{=FS_UozZ5ZT}Share of the hits against mounted troops that strike the horse and its armor instead of the rider. Applies to newly computed matchups. [Default: 25]";
         public const string SimLeaderBonuses = "{=FS_RHE2RtV}Leader Bonuses in Simulations";
@@ -83,8 +91,12 @@ internal static class Texts
         #endregion
 
         #region Other mods
-        public const string SimulationModSwitchedOff = "{=FS_cH7gIOB}{MOD} was switched off: Fixed Simulations calculates simulated battles itself.";
+        public const string SimulationModSwitchedOff = "{=FS_cH7gIOB}{MOD} was switched off: Fixed Simulations calculates simulated battles itself. Please remove {MOD}.";
         public const string SimulationModNotSwitchedOff = "{=FS_YafM43V}Fixed Simulations could not switch off {MOD}. Simulated battles will be wrong. Please turn it off in its settings or remove it.";
+        public const string RbmAutoResolveSwitchedOff = "{=FS_Rk4vT2n}Fixed Simulations calculates the simulated battles, so RBM's Auto Resolve is switched off. The rest of RBM stays on. To turn it off for good: main menu, {MENU}, {SETTING}.";
+        public const string OtherSimulationMod = "{=FS_pW9sLe6}{MOD} also calculates simulated battles. Please do not use another auto resolve mod together with Fixed Simulations.";
+        public const string RbmMenu = "{=RBM_CON_020}RBM Configuration";
+        public const string RbmAutoResolveSetting = "{=RBM_CON_093}Detailed Auto Resolve";
         public const string CombatModConflict = "{=FS_w1NtLTn}Realistic Combat Mod and RBM's Combat module are both enabled and overwrite each other's armor and damage. Please disable Combat in the RBM settings (RBM AI is fine). Until then, simulated battles follow Realistic Combat Mod.";
         #endregion
     }

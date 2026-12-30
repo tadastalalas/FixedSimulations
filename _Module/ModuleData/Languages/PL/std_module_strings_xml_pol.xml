@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Rejestruje tylko symulowane bitwy, w których bierzesz udział, a nie bitwy między oddziałami SI. [Domyślnie: wyłączone]" />
 		<string id="FS_JQMWa2k" text="Rejestrowanie do debugowania" />
 		<string id="FS_1psRmxV" text="Zapisuje podsumowania bitew w pliku w folderze logs tego moda (tylko w języku angielskim). [Domyślnie: wyłączone]" />
-		<string id="FS_cH7gIOB" text="{MOD}: wyłączono. Poprawione symulacje same obliczają symulowane bitwy." />
+		<string id="FS_cH7gIOB" text="{MOD}: wyłączono. Poprawione symulacje same obliczają symulowane bitwy. Usuń ten mod: {MOD}." />
 		<string id="FS_YafM43V" text="Poprawione symulacje nie mogły wyłączyć moda {MOD}. Symulowane bitwy będą błędne. Wyłącz go w jego ustawieniach lub usuń." />
+		<string id="FS_Rk4vT2n" text="Poprawione symulacje obliczają symulowane bitwy, dlatego automatyczne rozstrzyganie bitew w RBM jest wyłączone. Reszta RBM działa dalej. Aby wyłączyć je na stałe: menu główne, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} także oblicza symulowane bitwy. Nie używaj innego moda do automatycznych bitew razem z Poprawionymi symulacjami." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod i moduł Combat z RBM są włączone jednocześnie i nadpisują sobie nawzajem pancerz i obrażenia. Wyłącz Combat w ustawieniach RBM (RBM AI nie przeszkadza). Do tego czasu symulowane bitwy używają Realistic Combat Mod." />
 	</strings>
 </base>

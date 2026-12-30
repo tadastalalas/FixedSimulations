@@ -50,7 +50,7 @@ internal abstract class McmBridge
 
     internal abstract bool RbmSimulationDamage();
 
-    internal abstract float RcmCalibration();
+    internal abstract float DamageCalibration();
 
     internal abstract int HorseHitShare();
 

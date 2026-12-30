@@ -37,7 +37,7 @@ internal static class ModSettings
     #region CombatModSettings
     internal static bool RcmSimulationDamage => _mcm != null ? _mcm.RcmSimulationDamage() : _xml.CombatModSettings.RcmSimulationDamage;
     internal static bool RbmSimulationDamage => _mcm != null ? _mcm.RbmSimulationDamage() : _xml.CombatModSettings.RbmSimulationDamage;
-    internal static float RcmCalibration => _mcm != null ? _mcm.RcmCalibration() : _xml.CombatModSettings.RcmCalibration;
+    internal static float DamageCalibration => _mcm != null ? _mcm.DamageCalibration() : _xml.CombatModSettings.DamageCalibration;
     internal static int HorseHitShare => _mcm != null ? _mcm.HorseHitShare() : _xml.CombatModSettings.HorseHitShare;
     internal static bool SimLeaderBonuses => _mcm != null ? _mcm.SimLeaderBonuses() : _xml.CombatModSettings.SimLeaderBonuses;
     #endregion

@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="僅記錄您參與的模擬戰鬥，不記錄 AI 部隊之間的戰鬥。[ 預設：停用 ]" />
 		<string id="FS_JQMWa2k" text="除錯日誌" />
 		<string id="FS_1psRmxV" text="將戰鬥摘要寫入本模組 logs 資料夾中的檔案（僅限英文）。[ 預設：停用 ]" />
-		<string id="FS_cH7gIOB" text="已關閉 {MOD}：修正模擬戰鬥會自行計算模擬戰鬥。" />
+		<string id="FS_cH7gIOB" text="已關閉 {MOD}：修正模擬戰鬥會自行計算模擬戰鬥。請移除 {MOD}。" />
 		<string id="FS_YafM43V" text="修正模擬戰鬥無法關閉 {MOD}。模擬戰鬥的結果將會出錯。請在其設定中將其關閉，或將其移除。" />
+		<string id="FS_Rk4vT2n" text="模擬戰鬥由修正模擬戰鬥計算，因此已關閉 RBM 的自動結算。RBM 的其他部分保持開啟。若要永久關閉：主選單 - {MENU} - {SETTING}。" />
+		<string id="FS_pW9sLe6" text="{MOD} 也會計算模擬戰鬥。請不要將其他自動結算模組與修正模擬戰鬥一起使用。" />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod 與 RBM 的 Combat 模組同時啟用，會互相覆蓋護甲和傷害。請在 RBM 設定中停用 Combat（RBM AI 不受影響）。在此之前，模擬戰鬥遵循 Realistic Combat Mod。" />
 	</strings>
 </base>

@@ -36,7 +36,7 @@ internal sealed class McmSettingsReader : McmBridge
 
     internal override bool RbmSimulationDamage() => MCMSettings.Instance?.RbmSimulationDamage ?? ModConfiguration.RbmSimulationDamageDefault;
 
-    internal override float RcmCalibration() => MCMSettings.Instance?.RcmCalibration ?? ModConfiguration.RcmCalibrationDefault;
+    internal override float DamageCalibration() => MCMSettings.Instance?.DamageCalibration ?? ModConfiguration.DamageCalibrationDefault;
 
     internal override int HorseHitShare() => MCMSettings.Instance?.HorseHitShare ?? ModConfiguration.HorseHitShareDefault;
 

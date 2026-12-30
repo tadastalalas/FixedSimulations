@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Journalise seulement les batailles simulées auxquelles vous participez, pas celles entre groupes de l'IA. [Par défaut : désactivé]" />
 		<string id="FS_JQMWa2k" text="Journalisation pour le débogage" />
 		<string id="FS_1psRmxV" text="Écrit des résumés de bataille dans un fichier du dossier logs de ce mod (anglais uniquement). [Par défaut : désactivé]" />
-		<string id="FS_cH7gIOB" text="{MOD} a été désactivé : Simulations corrigées calcule lui-même les batailles simulées." />
+		<string id="FS_cH7gIOB" text="{MOD} a été désactivé : Simulations corrigées calcule lui-même les batailles simulées. Veuillez retirer {MOD}." />
 		<string id="FS_YafM43V" text="Simulations corrigées n'a pas pu désactiver {MOD}. Les batailles simulées seront fausses. Veuillez le désactiver dans ses paramètres ou le retirer." />
+		<string id="FS_Rk4vT2n" text="Simulations corrigées calcule les batailles simulées, la résolution automatique de RBM est donc désactivée. Le reste de RBM reste actif. Pour la désactiver définitivement : menu principal, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} calcule aussi les batailles simulées. Veuillez ne pas utiliser d'autre mod de résolution automatique avec Simulations corrigées." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod et le module Combat de RBM sont tous deux activés et écrasent mutuellement leurs armures et leurs dégâts. Veuillez désactiver Combat dans les paramètres de RBM (RBM AI ne pose pas de problème). D'ici là, les batailles simulées suivent Realistic Combat Mod." />
 	</strings>
 </base>

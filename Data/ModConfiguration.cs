@@ -23,9 +23,9 @@ public class ModConfiguration
     public const bool CapNavalDefault = true;
     public const bool RcmSimulationDamageDefault = true;
     public const bool RbmSimulationDamageDefault = true;
-    public const float RcmCalibrationDefault = 1f;
-    public const float RcmCalibrationMin = 0.25f;
-    public const float RcmCalibrationMax = 10f;
+    public const float DamageCalibrationDefault = 1f;
+    public const float DamageCalibrationMin = 0.25f;
+    public const float DamageCalibrationMax = 10f;
     public const int HorseHitShareDefault = 25;
     public const int HorseHitShareMin = 0;
     public const int HorseHitShareMax = 60;
@@ -65,7 +65,7 @@ public class ModConfiguration
     {
         GeneralSettings.RefillThresholdPercent = Limit(GeneralSettings.RefillThresholdPercent, RefillThresholdPercentMin, RefillThresholdPercentMax);
         GeneralSettings.ManualTotalCap = Limit(GeneralSettings.ManualTotalCap, ManualTotalCapMin, ManualTotalCapMax);
-        CombatModSettings.RcmCalibration = Limit(CombatModSettings.RcmCalibration, RcmCalibrationMin, RcmCalibrationMax, RcmCalibrationDefault);
+        CombatModSettings.DamageCalibration = Limit(CombatModSettings.DamageCalibration, DamageCalibrationMin, DamageCalibrationMax, DamageCalibrationDefault);
         CombatModSettings.HorseHitShare = Limit(CombatModSettings.HorseHitShare, HorseHitShareMin, HorseHitShareMax);
         BattlePhaseSettings.ApproachRounds = Limit(BattlePhaseSettings.ApproachRounds, ApproachRoundsMin, ApproachRoundsMax);
         BattlePhaseSettings.ChargeBonus = Limit(BattlePhaseSettings.ChargeBonus, ChargeBonusMin, ChargeBonusMax, ChargeBonusDefault);
@@ -101,7 +101,7 @@ public class ModConfiguration
     {
         public bool RcmSimulationDamage { get; set; } = RcmSimulationDamageDefault;
         public bool RbmSimulationDamage { get; set; } = RbmSimulationDamageDefault;
-        public float RcmCalibration { get; set; } = RcmCalibrationDefault;
+        public float DamageCalibration { get; set; } = DamageCalibrationDefault;
         public int HorseHitShare { get; set; } = HorseHitShareDefault;
         public bool SimLeaderBonuses { get; set; } = SimLeaderBonusesDefault;
     }

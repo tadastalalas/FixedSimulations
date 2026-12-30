@@ -41,6 +41,7 @@ namespace FixedSimulations
             if (game.GameType is not Campaign) return;
             ModCompat.SwitchOffSimulationMods("game start"); // RBM patches again at every game start
             ModCompat.ShowSwitchedOff();
+            ModCompat.WarnAboutOtherSimulationMods();
             ModCompat.WarnIfConflicting();
         }
 

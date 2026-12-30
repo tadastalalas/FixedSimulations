@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using FixedSimulations.Compat;
 using FixedSimulations.Core;
 using FixedSimulations.Data;
@@ -6,6 +7,7 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
+using MathF = TaleWorlds.Library.MathF;
 
 namespace FixedSimulations.Simulation;
 
@@ -41,6 +43,7 @@ internal static class RcmSimulationModel
         internal RcmBridge.Material Mat;
         internal object BoxedMat;
         internal float Exposed;
+        internal bool OpenFace; // almost no face guard: missiles and thrusts find the gap
         internal bool IsHead;
     }
 
@@ -56,7 +59,9 @@ internal static class RcmSimulationModel
         internal WeaponClass Class;
         internal DamageTypes DamageType;
         internal float WeaponFactor;
+        internal bool Thrust;
         internal bool ThrustBoosted;
+        internal float? HelmetBlunt; // blunt melee weapons only: how well a rigid helmet stops them
         internal bool IsMissile;
         internal float MissileSpeed;
         internal float MissileMass;
@@ -75,17 +80,28 @@ internal static class RcmSimulationModel
         _practiceBlunt = null;
     }
 
-    internal static ZoneTable GetZoneTable(CharacterObject striker, CharacterObject struck)
+    // Null when RCM's code failed: the bridge is off then and the caller takes the next model.
+    internal static ZoneTable? GetZoneTable(CharacterObject striker, CharacterObject struck)
     {
         (CharacterObject, CharacterObject) key = (striker, struck);
         if (PairCache.TryGetValue(key, out ZoneTable? cached)) return cached;
-        ZoneTable table = BuildTable(GetOffense(striker), GetDefense(struck), VanillaSimulationModel.NakedDamage(striker));
-        PairCache[key] = table;
-        return table;
+        try
+        {
+            Offense offense = GetOffense(striker);
+            ZoneTable table = BuildTable(offense, GetDefense(struck), VanillaSimulationModel.NakedDamage(striker, offense.IsMissile));
+            PairCache[key] = table;
+            return table;
+        }
+        catch (Exception ex) // interop boundary: RCM's code
+        {
+            RcmBridge.SwitchOff(ex);
+            return null;
+        }
     }
 
     // RCM's pipeline runs at Balance.RcmReferenceMagnitude (it is linear in magnitude); its zone damages are rescaled so an unarmored
-    // hit equals vanilla's mission damage for this weapon and skill, times RCM's own skill scaling.
+    // hit equals vanilla's mission damage for this weapon, times RCM's own skill scaling. Vanilla's skill bonus counts for missiles only:
+    // RCM takes it out of melee hits.
     private static ZoneTable BuildTable(Offense off, Defense def, float vanillaNaked)
     {
         float reference = Balance.RcmReferenceMagnitude * off.NakedNorm;
@@ -101,8 +117,16 @@ internal static class RcmSimulationModel
         return ZoneTable.Build(damage, weights, horseShare > 0f ? ZoneDamage(off, in def.HorseZone) * scale : 0f, horseShare);
     }
 
-    private static float ZoneDamage(Offense off, in Zone z)
+    private static float ZoneDamage(Offense off, in Zone zone)
     {
+        Zone z = zone;
+        if (z.OpenFace && (off.IsMissile || off.Thrust))
+        {
+            z.Armor = 0f;
+            z.Mat = RcmBridge.Material.None;
+            z.BoxedMat = RcmBridge.BoxedNone;
+            z.Exposed = 1f;
+        }
         float weaponFactor = off.WeaponFactor;
         bool plate = z.Mat is RcmBridge.Material.PlateThin or RcmBridge.Material.PlateMedium or RcmBridge.Material.PlateThick;
         if (off.ThrustBoosted)
@@ -114,12 +138,13 @@ internal static class RcmSimulationModel
         if (off.IsMissile && z.Exposed > 0f) weaponFactor *= RcmBridge.RangedFaceBoost;
 
         float concussive = off.Concussive;
-        float bluntEffectiveness;
+        float bluntEffectiveness, bluntThrough = 1f;
         if (z.IsHead)
         {
             bool rigid = plate || z.Mat is RcmBridge.Material.Scale or RcmBridge.Material.Lamellar;
             bluntEffectiveness = rigid ? RcmBridge.BluntArmorEffectiveness : RcmBridge.BluntArmorEffectiveness * Balance.SoftHelmetBluntArmor;
             if (!rigid) concussive *= Balance.SoftHelmetConcussion;
+            if (off.HelmetBlunt is float helmet) bluntThrough = rigid ? helmet : helmet * Balance.SoftHelmetBluntArmor;
         }
         else
         {
@@ -138,7 +163,7 @@ internal static class RcmSimulationModel
         }
 
         float damage = RcmBridge.ComputeDamage(Balance.RcmReferenceMagnitude, z.Armor, off.DamageType, z.BoxedMat,
-            weaponFactor, concussive, penMult, z.Exposed, bluntEffectiveness, z.IsHead);
+            weaponFactor, concussive, penMult, z.Exposed, bluntEffectiveness, z.IsHead, bluntThrough);
         return damage * RcmBridge.BodyPartMultiplier(z.Part, off.DamageType);
     }
 
@@ -200,6 +225,9 @@ internal static class RcmSimulationModel
         offense.Class = weapon.WeaponClass;
         offense.DamageType = type == DamageTypes.Invalid ? DamageTypes.Blunt : type;
         offense.WeaponFactor = MathF.Sqrt(MathF.Max(rawFactor, Balance.MinDamageFactor));
+        offense.Thrust = thrust;
+        if (offense.DamageType == DamageTypes.Blunt)
+            offense.HelmetBlunt = weapon.WeaponClass is WeaponClass.TwoHandedMace or WeaponClass.TwoHandedPolearm ? RcmBridge.MaceTwoHandedVsHelmet : RcmBridge.MaceVsHelmet;
         offense.ThrustBoosted = thrust && RcmBridge.MeleeThrustBoost != 1f
             && weapon.WeaponClass is WeaponClass.OneHandedPolearm or WeaponClass.TwoHandedPolearm or WeaponClass.LowGripPolearm;
         offense.Concussive = RcmBridge.ConcussiveFactor(weapon, false, thrust ? 1 : 0);
@@ -283,75 +311,56 @@ internal static class RcmSimulationModel
     private static Defense BuildDefense(CharacterObject troop)
     {
         Equipment equipment = troop.Equipment;
-        RcmBridge.SlotProfile head = RcmBridge.Classify(equipment[EquipmentIndex.NumAllWeaponSlots]);
-        RcmBridge.SlotProfile body = RcmBridge.Classify(equipment[EquipmentIndex.Body]);
-        RcmBridge.SlotProfile legs = RcmBridge.Classify(equipment[EquipmentIndex.Leg]);
-        RcmBridge.SlotProfile hands = RcmBridge.Classify(equipment[EquipmentIndex.Gloves]);
-        RcmBridge.SlotProfile cape = RcmBridge.Classify(equipment[EquipmentIndex.Cape]);
-
-        // Mirrors RCM's GetArmorValueAtHitLocation / GetMaterialAtHitLocation zone mapping.
-        float neckHead = head.HasNeckProtection ? head.NeckArmor : 0f;
-        float neckBody = body.HasNeckProtection ? body.NeckArmor : 0f;
-        float neckCape = cape.HasNeckProtection ? cape.NeckArmor : 0f;
-        float neckArmor = neckHead + neckBody + neckCape;
-        RcmBridge.SlotProfile neckSource =
-            neckHead >= neckBody && neckHead >= neckCape && head.HasNeckProtection ? head
-            : neckBody >= neckCape && body.HasNeckProtection ? body
-            : cape.HasNeckProtection ? cape : default;
-        RcmBridge.Material neckMat = neckSource.Mat;
-        object neckBoxed = neckSource.BoxedMat ?? RcmBridge.BoxedNone;
-        if (neckArmor <= 0f && body.BodyArmor > 0f)
+        RcmBridge.ArmorSet armor = RcmBridge.ReadArmor(equipment);
+        Zone[] zones = new Zone[ZoneLayout.Length];
+        for (int i = 0; i < zones.Length; i++)
         {
-            neckArmor = body.BodyArmor * Balance.NeckArmorFromBody;
-            neckMat = body.Mat;
-            neckBoxed = body.BoxedMat;
+            (BoneBodyPartType part, float weight, float exposed, bool isHead) = ZoneLayout[i];
+            float coverage = 0f;
+            bool face = exposed > 0f;
+            RcmBridge.ZoneArmor zone = face ? armor.Face(out coverage) : part == BoneBodyPartType.Neck ? armor.Neck() : armor.At(part);
+            zones[i] = new Zone
+            {
+                Part = part, Weight = weight, Armor = zone.Armor, Mat = zone.Mat, BoxedMat = zone.BoxedMat, IsHead = isHead,
+                Exposed = face ? MathF.Pow(1f - coverage, RcmBridge.FaceExposureExponent) : 0f,
+                OpenFace = face && coverage <= Balance.OpenFaceCoverage,
+            };
         }
-
-        bool faceProtected = head.HasFaceProtection && head.FaceCoverage > 0f;
-        float faceExposed = faceProtected ? MathF.Pow(1f - head.FaceCoverage, RcmBridge.FaceExposureExponent) : 1f;
-
-        RcmBridge.Material armsMat = hands.Mat != RcmBridge.Material.None ? hands.Mat : body.Mat;
-        object armsBoxed = hands.Mat != RcmBridge.Material.None ? hands.BoxedMat : body.BoxedMat;
-        RcmBridge.Material legsMat = legs.Mat != RcmBridge.Material.None ? legs.Mat : body.Mat;
-        object legsBoxed = legs.Mat != RcmBridge.Material.None ? legs.BoxedMat : body.BoxedMat;
-
-        Zone[] zones =
-        [
-            new Zone { Part = BoneBodyPartType.Head, Weight = ZoneLayout[0].Weight, Armor = head.HeadArmor, Mat = head.Mat, BoxedMat = head.BoxedMat ?? RcmBridge.BoxedNone, Exposed = 0f, IsHead = true },
-            new Zone { Part = BoneBodyPartType.Head, Weight = ZoneLayout[1].Weight, Armor = faceProtected ? head.HeadArmor : 0f, Mat = faceProtected ? head.Mat : RcmBridge.Material.None, BoxedMat = faceProtected ? head.BoxedMat! : RcmBridge.BoxedNone, Exposed = faceExposed, IsHead = true },
-            new Zone { Part = BoneBodyPartType.Neck, Weight = ZoneLayout[2].Weight, Armor = neckArmor, Mat = neckMat, BoxedMat = neckBoxed },
-            new Zone { Part = BoneBodyPartType.Chest, Weight = ZoneLayout[3].Weight, Armor = body.BodyArmor, Mat = body.Mat, BoxedMat = body.BoxedMat ?? RcmBridge.BoxedNone },
-            new Zone { Part = BoneBodyPartType.Abdomen, Weight = ZoneLayout[4].Weight, Armor = body.BodyArmor * Balance.AbdomenArmorFromBody, Mat = body.Mat, BoxedMat = body.BoxedMat ?? RcmBridge.BoxedNone },
-            new Zone { Part = BoneBodyPartType.ShoulderLeft, Weight = ZoneLayout[5].Weight, Armor = body.ArmArmor + hands.ArmArmor * Balance.ShoulderArmorFromHands, Mat = body.Mat, BoxedMat = body.BoxedMat ?? RcmBridge.BoxedNone },
-            new Zone { Part = BoneBodyPartType.ArmLeft, Weight = ZoneLayout[6].Weight, Armor = hands.ArmArmor + body.ArmArmor * Balance.ArmArmorFromBody, Mat = armsMat, BoxedMat = armsBoxed ?? RcmBridge.BoxedNone },
-            new Zone { Part = BoneBodyPartType.Legs, Weight = ZoneLayout[7].Weight, Armor = legs.LegArmor + body.LegArmor, Mat = legsMat, BoxedMat = legsBoxed ?? RcmBridge.BoxedNone },
-        ];
 
         Defense defense = new() { Zones = zones, Mounted = troop.IsMounted };
         if (defense.Mounted)
         {
-            RcmBridge.SlotProfile harness = RcmBridge.Classify(equipment[EquipmentIndex.HorseHarness]);
-            defense.HorseZone = new Zone { Part = BoneBodyPartType.Chest, Weight = 1f, Armor = harness.BodyArmor, Mat = harness.Mat, BoxedMat = harness.BoxedMat ?? RcmBridge.BoxedNone };
+            RcmBridge.ZoneArmor harness = RcmBridge.HorseArmor(equipment[EquipmentIndex.HorseHarness], VanillaSimulationModel.HorseArmor(equipment));
+            defense.HorseZone = new Zone { Part = BoneBodyPartType.Chest, Weight = 1f, Armor = harness.Armor, Mat = harness.Mat, BoxedMat = harness.BoxedMat };
         }
         return defense;
     }
 
     // Tournament: blunt practice weapon vs the troop's own armor. Frontal EV, no horse share, uncompressed.
-    internal static float GetBluntDamageThrough(CharacterObject troop)
+    // Null when RCM's code failed, as in GetZoneTable.
+    internal static float? GetBluntDamageThrough(CharacterObject troop)
     {
         if (BluntThroughCache.TryGetValue(troop, out float cached)) return cached;
-        Offense off = _practiceBlunt ??= BuildPracticeBlunt();
-        Zone[] zones = GetDefense(troop).Zones;
-        float total = 0f;
-        for (int i = 0; i < zones.Length; i++) total += ZoneDamage(off, in zones[i]) * zones[i].Weight;
-        float through = MBMath.ClampFloat(total / (Balance.RcmReferenceMagnitude * off.NakedNorm), Balance.MinArmorThrough, 1f);
-        BluntThroughCache[troop] = through;
-        return through;
+        try
+        {
+            Offense off = _practiceBlunt ??= BuildPracticeBlunt();
+            Zone[] zones = GetDefense(troop).Zones;
+            float total = 0f;
+            for (int i = 0; i < zones.Length; i++) total += ZoneDamage(off, in zones[i]) * zones[i].Weight;
+            float through = MBMath.ClampFloat(total / (Balance.RcmReferenceMagnitude * off.NakedNorm), Balance.MinArmorThrough, 1f);
+            BluntThroughCache[troop] = through;
+            return through;
+        }
+        catch (Exception ex) // interop boundary: RCM's code
+        {
+            RcmBridge.SwitchOff(ex);
+            return null;
+        }
     }
 
     private static Offense BuildPracticeBlunt()
     {
-        Offense offense = new() { Class = WeaponClass.Mace, DamageType = DamageTypes.Blunt, WeaponFactor = 1f, Concussive = RcmBridge.ConcussiveFactor(null, false, 0) };
+        Offense offense = new() { Class = WeaponClass.Mace, DamageType = DamageTypes.Blunt, WeaponFactor = 1f, HelmetBlunt = RcmBridge.MaceVsHelmet, Concussive = RcmBridge.ConcussiveFactor(null, false, 0) };
         offense.NakedNorm = ComputeNakedNorm(offense);
         return offense;
     }

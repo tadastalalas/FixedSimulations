@@ -367,7 +367,7 @@ internal static class BattlePhases
             : "";
         return $"SUMMARY v=2 src=SIM key={BattleContext.Key(mapEvent)} id={state.Id} sim={Origin(state)} aiRounds={(state.PlayerSimRound < 0 ? state.TotalRounds : state.PlayerSimRound)}"
                + $" type={mapEvent.EventType} terrain={mapEvent.EventTerrainType} playerSide={mapEvent.PlayerSide} doctrine={(state.Rbm ? "RBM" : "Vanilla")}"
-               + $" dmg={SimulationHitRcmPatches.DamageModelName} calib={ModSettings.RcmCalibration:0.00} seed={state.Seed}"
+               + $" dmg={SimulationHitRcmPatches.DamageModelName} calib={ModSettings.DamageCalibration:0.00} seed={state.Seed}"
                + $" atkMaxHp={state.MaxHp[1]:0.0} defMaxHp={state.MaxHp[0]:0.0}"
                + $" atk0={state.StartTroops[1]} def0={state.StartTroops[0]} atkInitial={state.Initial[1]} defInitial={state.Initial[0]}"
                + $" atkFielded={fielded[1]} defFielded={fielded[0]} atkUnfielded={state.StartTroops[1] - fielded[1]} defUnfielded={state.StartTroops[0] - fielded[0]}"
@@ -687,7 +687,7 @@ internal static class BattlePhases
             for (int s = 0; s < 2; s++) state.MaxHp[s] = AverageMaxHp(mapEvent.GetMapEventSide((BattleSideEnum)s));
             FsLog.Debug($"SIM {Describe(mapEvent)}: start, doctrine={(state.Rbm ? "RBM" : "Vanilla")}, seed={state.Seed}, terrain={mapEvent.EventTerrainType}, approachRounds={state.ApproachRounds}, form atk={state.Form[1]:0.00} def={state.Form[0]:0.00}"
                           + $", morale atk={MoraleOf(mapEvent.AttackerSide)} def={MoraleOf(mapEvent.DefenderSide)}, reserve atk={ReserveOf(mapEvent.AttackerSide)} def={ReserveOf(mapEvent.DefenderSide)}"
-                          + $", dmg={SimulationHitRcmPatches.DamageModelName} calib={ModSettings.RcmCalibration:0.00} horseShare={ModSettings.HorseHitShare}% maxHp atk={state.MaxHp[1]:0.0} def={state.MaxHp[0]:0.0}");
+                          + $", dmg={SimulationHitRcmPatches.DamageModelName} calib={ModSettings.DamageCalibration:0.00} horseShare={ModSettings.HorseHitShare}% maxHp atk={state.MaxHp[1]:0.0} def={state.MaxHp[0]:0.0}");
             FsLog.Debug($"  ctx {BattleContext.Line(mapEvent)}");
             FsLog.Debug($"  {BattleContext.PatchOwnersLine()}"); // at battle time: the session header can predate late patchers (Mettle)
             if (state.Siege is SiegeData siege)

@@ -9,16 +9,19 @@ FS v1.5.7.0 :
 - Added translations into 12 languages.
 - Added a settings file for playing without Mod Configuration Menu: ModConfiguration.xml in the mod's folder.
 - Mod Configuration Menu is no longer required. Harmony still is.
-- Auto Resolve Rebalanced is no longer needed. If it is installed, this mod switches it off and tells you so in a red message. You can remove it.
+- Auto Resolve Rebalanced is no longer needed. Please remove it, and do not use any other auto resolve mod together with this one.
+   If it is still installed, this mod switches it off. Any other auto resolve mod it finds is named in a red message.
 - Auto Resolve of Realistic Battle Mod is switched off, too, because both calculate the same battles. Everything else of Realistic Battle Mod stays on.
+   You do not have to do anything. To turn it off for good: main menu, RBM Configuration, "Detailed Auto Resolve".
 - Every hit in a simulated battle now deals the damage of one hit in a real battle, and there are more hits per round.
-- "Damage Calibration" is now 1.0 by default and works with and without combat mods. Updating: the menu keeps your old value (1.5), so set it to 1.0 yourself.
+- "Damage Calibration" is now 1.0 by default and works with and without combat mods. An old value from the menu is not used any more, so there is nothing to change when you update.
 - Armies keep their morale longer, and beaten defenders fight nearly to the last man, as in real battles.
 - With Realistic Battle Mod, an army no longer leaves the field when it falls below 15% of its strength.
 - Spearmen hit harder in simulated field battles. Archers shoot as long as they have arrows and join the melee less often.
 - Bonuses that other mods add to simulated hits, for example the hero bonus of Better Attributes, now count.
 - "Debug Logs" is now called "Logging for debugging" (Technical settings). The files are in Modules\FixedSimulations\logs.
 - Fixed Realistic Battle Mod's armor and damage not being used with its newest version.
+- Updated the support for Realistic Combat Mod to its version 1.0.0: capes, collars, sleeves, face guards and helmets against maces now count like in its real battles.
 - Fixed the AI spawn order of Unit Spawn Prioritization For AI not being used with its newest version.
 
 FS v1.4.0 :

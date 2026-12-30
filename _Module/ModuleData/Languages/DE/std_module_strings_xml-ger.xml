@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Protokolliert nur simulierte Schlachten, an denen du teilnimmst, nicht die Schlachten zwischen KI-Trupps. [Standard: deaktiviert]" />
 		<string id="FS_JQMWa2k" text="Protokollierung für Debugging" />
 		<string id="FS_1psRmxV" text="Schreibt Schlachtberichte in eine Datei im Ordner logs dieser Mod (nur Englisch). [Standard: deaktiviert]" />
-		<string id="FS_cH7gIOB" text="{MOD} wurde abgeschaltet: Korrigierte Simulationen berechnet simulierte Schlachten selbst." />
+		<string id="FS_cH7gIOB" text="{MOD} wurde abgeschaltet: Korrigierte Simulationen berechnet simulierte Schlachten selbst. Bitte entferne {MOD}." />
 		<string id="FS_YafM43V" text="Korrigierte Simulationen konnte {MOD} nicht abschalten. Simulierte Schlachten werden falsch sein. Bitte schalte es in seinen Einstellungen ab oder entferne es." />
+		<string id="FS_Rk4vT2n" text="Korrigierte Simulationen berechnet die simulierten Schlachten, deshalb ist die automatische Schlachtberechnung von RBM abgeschaltet. Der Rest von RBM bleibt an. Dauerhaft abschalten: Hauptmenü, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} berechnet ebenfalls simulierte Schlachten. Bitte verwende keine andere Mod für automatische Schlachten zusammen mit Korrigierte Simulationen." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod und das Combat-Modul von RBM sind beide aktiviert und überschreiben gegenseitig ihre Rüstung und ihren Schaden. Bitte deaktiviere Combat in den RBM-Einstellungen (RBM AI ist in Ordnung). Bis dahin folgen simulierte Schlachten Realistic Combat Mod." />
 	</strings>
 </base>

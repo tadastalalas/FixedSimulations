@@ -233,9 +233,9 @@ internal static class Balance
     internal const float MinPenetrationResistance = 0.01f;
     internal const float FreeWeaponWeight = 1f;       // heavier weapons add concussion
     internal const float NeckArmorFromBody = 0.35f;
-    internal const float AbdomenArmorFromBody = 0.9f;
-    internal const float ShoulderArmorFromHands = 0.3f;
-    internal const float ArmArmorFromBody = 0.4f;
+    internal const float MaxFaceCoverage = 0.9f;
+    internal const float OpenFaceCoverage = 0.1f;     // up to this, missiles and thrusts ignore the face guard
+    internal const float HalfBardingBodyArmor = 10f; // most armor the body of a horse with half barding has
     internal const float ArrowMass = 0.1f;
     internal const float BoltMass = 0.15f;
     internal const float SlingStoneMass = 0.08f;

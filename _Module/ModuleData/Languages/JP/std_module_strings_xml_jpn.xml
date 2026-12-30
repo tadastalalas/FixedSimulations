@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="自分が参加したシミュレーション戦闘だけを記録し、AI 部隊同士の戦闘は記録しません。[デフォルト: 無効]" />
 		<string id="FS_JQMWa2k" text="デバッグ用ログ" />
 		<string id="FS_1psRmxV" text="戦闘の概要をこの Mod の logs フォルダー内のファイルに書き込みます（英語のみ）。[デフォルト: 無効]" />
-		<string id="FS_cH7gIOB" text="{MOD} をオフにしました。シミュレーション戦闘は「修正版シミュレーション」が計算します。" />
+		<string id="FS_cH7gIOB" text="{MOD} をオフにしました。シミュレーション戦闘は「修正版シミュレーション」が計算します。{MOD} を削除してください。" />
 		<string id="FS_YafM43V" text="「修正版シミュレーション」は {MOD} をオフにできませんでした。シミュレーション戦闘の結果が正しくなりません。その設定でオフにするか、削除してください。" />
+		<string id="FS_Rk4vT2n" text="シミュレーション戦闘は「修正版シミュレーション」が計算するため、RBM の自動戦闘をオフにしました。RBM のほかの機能はそのままです。完全にオフにするには、メインメニューの「{MENU}」で「{SETTING}」をオフにしてください。" />
+		<string id="FS_pW9sLe6" text="{MOD} もシミュレーション戦闘を計算します。「修正版シミュレーション」と一緒にほかの自動戦闘MODを使わないでください。" />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod と RBM の Combat モジュールが両方とも有効で、互いの防具とダメージを上書きしています。RBM の設定で Combat を無効にしてください（RBM AI は問題ありません）。それまで、シミュレーション戦闘は Realistic Combat Mod に従います。" />
 	</strings>
 </base>

@@ -21,6 +21,7 @@ internal static class VanillaSimulationModel
         internal DamageTypes DamageType;
         internal float Magnitude;
         internal bool IsMissile;
+        internal float SkillBonus = 1f;
         internal float NakedNorm = 1f;
     }
 
@@ -76,12 +77,14 @@ internal static class VanillaSimulationModel
         return table;
     }
 
-    // Unarmored, zone-weighted hit in HP (vanilla weapon damage × skill bonus); scales the RCM model. 0 if unavailable.
-    internal static float NakedDamage(CharacterObject striker)
+    // Unarmored, zone-weighted hit in HP (vanilla weapon damage, with or without its skill bonus); scales the RCM model. 0 if unavailable.
+    internal static float NakedDamage(CharacterObject striker, bool withSkillBonus)
     {
         try
         {
-            return MissionGameModels.Current is { } models ? GetOffense(models, striker).NakedNorm : 0f;
+            if (MissionGameModels.Current is not { } models) return 0f;
+            Offense offense = GetOffense(models, striker);
+            return withSkillBonus || offense.SkillBonus <= 0f ? offense.NakedNorm : offense.NakedNorm / offense.SkillBonus;
         }
         catch (System.Exception e) // interop boundary, as above
         {
@@ -148,8 +151,10 @@ internal static class VanillaSimulationModel
             ? Strike(models, weapon.ThrustDamageType, element.GetModifiedThrustDamageForUsage(0) * skill, false)
             : null;
         // AI mixes both; keep the strike that hurts an unarmored target more (NakedNorm is body-part weighted).
-        return swing is null ? thrust ?? Strike(models, DamageTypes.Blunt, 0f, false)
+        Offense best = swing is null ? thrust ?? Strike(models, DamageTypes.Blunt, 0f, false)
              : thrust is null || swing.NakedNorm >= thrust.NakedNorm ? swing : thrust;
+        best.SkillBonus = skill;
+        return best;
     }
 
     private static Offense? BuildRanged(MissionGameModels models, CharacterObject troop, Equipment equipment)
@@ -252,10 +257,17 @@ internal static class VanillaSimulationModel
         }
         Defense defense = new() { Zones = zones, Mounted = troop.IsMounted };
         if (!defense.Mounted) return defense;
-        // Mount armor as the mission's horse stats: mount body armor of every item after the first weapon slot.
-        for (int i = 1; i <= (int)EquipmentIndex.HorseHarness; i++)
-            if (e[i].Item is not null) defense.HorseArmor += e[i].GetModifiedMountBodyArmor();
+        defense.HorseArmor = HorseArmor(e);
         defense.HorseAbsorbed = e[EquipmentIndex.Horse].Item?.HorseComponent?.Monster?.AbsorbedDamageRatio ?? 1f;
         return defense;
+    }
+
+    // Mount armor as the mission's horse stats: mount body armor of every item after the first weapon slot.
+    internal static float HorseArmor(Equipment e)
+    {
+        float armor = 0f;
+        for (int i = 1; i <= (int)EquipmentIndex.HorseHarness; i++)
+            if (e[i].Item is not null) armor += e[i].GetModifiedMountBodyArmor();
+        return armor;
     }
 }

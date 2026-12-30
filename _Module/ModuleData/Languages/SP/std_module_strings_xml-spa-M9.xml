@@ -63,8 +63,10 @@
 		<string id="FS_HFzOLGR" text="Registra solo las batallas simuladas en las que participas, no las batallas entre grupos de la IA. [Predeterminado: desactivado]" />
 		<string id="FS_JQMWa2k" text="Registro para depuración" />
 		<string id="FS_1psRmxV" text="Escribe resúmenes de batalla en un archivo de la carpeta logs de este mod (solo en inglés). [Predeterminado: desactivado]" />
-		<string id="FS_cH7gIOB" text="Se ha desactivado {MOD}: Simulaciones corregidas calcula por sí mismo las batallas simuladas." />
+		<string id="FS_cH7gIOB" text="Se ha desactivado {MOD}: Simulaciones corregidas calcula por sí mismo las batallas simuladas. Quita {MOD}." />
 		<string id="FS_YafM43V" text="Simulaciones corregidas no ha podido desactivar {MOD}. Las batallas simuladas serán incorrectas. Desactívalo en su configuración o quítalo." />
+		<string id="FS_Rk4vT2n" text="Simulaciones corregidas calcula las batallas simuladas, por eso la resolución automática de RBM está desactivada. El resto de RBM sigue activo. Para desactivarla del todo: menú principal, {MENU}, {SETTING}." />
+		<string id="FS_pW9sLe6" text="{MOD} también calcula batallas simuladas. No uses otro mod de resolución automática junto con Simulaciones corregidas." />
 		<string id="FS_w1NtLTn" text="Realistic Combat Mod y el módulo Combat de RBM están activados a la vez y se sobrescriben mutuamente la armadura y el daño. Desactiva Combat en la configuración de RBM (RBM AI no causa problemas). Hasta entonces, las batallas simuladas siguen Realistic Combat Mod." />
 	</strings>
 </base>
