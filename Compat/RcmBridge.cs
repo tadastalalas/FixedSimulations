@@ -84,6 +84,9 @@ internal static class RcmBridge
         FsLog.Error("Realistic Combat Mod's damage rules failed, simulated hits use the next damage model.", ex);
     }
 
+    // Which build of RCM is installed (CombatSetup).
+    internal static string Build { get; private set; } = "";
+
     private static void Initialize()
     {
         _initialized = true;
@@ -92,6 +95,7 @@ internal static class RcmBridge
         Type? classifier = AccessTools.TypeByName("RCM.MaterialClassifier");
 #pragma warning restore BHA0003
         if (classifier is null) return;
+        Build = classifier.Module.ModuleVersionId.ToString();
         try // interop boundary: another version of RCM may look different inside
         {
             Bind(classifier.Assembly, classifier);

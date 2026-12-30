@@ -6,6 +6,8 @@ FS v1.5.7.0 :
    Hit points include the perks of the party leader, as in real battles.
 - Added shields against missiles: an arrow or javelin that meets a shield is blocked, as often as in real battles.
 - Added the setting "Leader Bonuses in Simulations" (Combat Mods), off by default. The game gives simulated hits a bonus from the leader's Tactics and power that real battles do not have. Turn it on to have it back.
+- Added "Learn From My Battles" (Combat Mods), on by default: every battle you fight yourself moves the simulated battles a little towards what really happened.
+   This also works with other mods that change real battles. Who wins does not matter. Nothing is written into your save.
 - Added translations into 12 languages.
 - Added a settings file for playing without Mod Configuration Menu: ModConfiguration.xml in the mod's folder.
 - Mod Configuration Menu is no longer required. Harmony still is.

@@ -33,6 +33,7 @@ namespace FixedSimulations
         {
             base.OnGameStart(game, gameStarterObject);
             ModSettings.Reload();
+            BattleLearning.Load();
         }
 
         public override void OnGameInitializationFinished(Game game)
@@ -48,9 +49,9 @@ namespace FixedSimulations
         public override void OnMissionBehaviorInitialize(Mission mission)
         {
             base.OnMissionBehaviorInitialize(mission);
-            if (FsLog.Enabled && Campaign.Current is not null && MapEvent.PlayerMapEvent is not null
-                && mission.CombatType == Mission.MissionCombatType.Combat)
-                mission.AddMissionBehavior(new RealBattleLog());
+            if (Campaign.Current is null || MapEvent.PlayerMapEvent is not { } mapEvent || mission.CombatType != Mission.MissionCombatType.Combat) return;
+            if (FsLog.Enabled) mission.AddMissionBehavior(new RealBattleLog());
+            if (ModSettings.LearnFromBattles && !mapEvent.IsNavalMapEvent) mission.AddMissionBehavior(new BattleRecorder(mapEvent));
         }
 
         protected override void OnSubModuleUnloaded()

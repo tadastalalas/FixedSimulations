@@ -26,11 +26,19 @@ internal static class SimulationHitRcmPatches
     private static float _vanillaResult;
     private static float _vanillaFactors;
 
-    // Diagnostics: mirrors the model selection in ZoneTableFor.
-    internal static string DamageModelName =>
-        ModSettings.RcmSimulationDamage && RcmBridge.IsActive ? "RCM"
-        : ModSettings.RbmSimulationDamage && RbmBridge.IsCombatActive ? "RBM"
-        : "Vanilla";
+    // Diagnostics.
+    internal static string DamageModelName => ActiveModel switch
+    {
+        DamageModel.Rcm => "RCM",
+        DamageModel.Rbm => "RBM",
+        _ => "Vanilla",
+    };
+
+    // The model ZoneTableFor asks first.
+    internal static DamageModel ActiveModel =>
+        ModSettings.RcmSimulationDamage && RcmBridge.IsActive ? DamageModel.Rcm
+        : ModSettings.RbmSimulationDamage && RbmBridge.IsCombatActive ? DamageModel.Rbm
+        : DamageModel.Vanilla;
 
     // The active damage model's table for this pair; null when the Vanilla model failed (vanilla's number stands).
     internal static ZoneTable? ZoneTableFor(CharacterObject striker, CharacterObject struck)
@@ -65,7 +73,7 @@ internal static class SimulationHitRcmPatches
         }
         float phaseFactor = SimulationPhasePatches.PendingFactor;
         ZoneTable? table = ZoneTableFor(strikerTroop, struckTroop);
-        float hit = table is not null ? table.Sample(MBRandom.RandomFloat) * Balance.HitQuality : _vanillaResult; // failed model: vanilla's own number
+        float hit = table is not null ? table.Sample(MBRandom.RandomFloat) * BattleLearning.HitFactor(table) : _vanillaResult; // failed model: vanilla's own number
         float leader = table is not null && ModSettings.SimLeaderBonuses
             ? LeaderBonus(strikerParty, struckParty, strikerAdvantage, strikerSideMorale, struckSideMorale)
             : 1f;

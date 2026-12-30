@@ -274,7 +274,7 @@ internal static class BattlePhases
 
     // One strike = one landed hit (D3): a missile that meets a shield is blocked instead of landing a reduced hit (TUNING #10).
     internal static bool IsMissileBlocked(TroopClass struckClass, bool hasShield) =>
-        hasShield && MBRandom.RandomFloat < (TroopClassifier.IsCavalryClass(struckClass) ? Balance.MountedMissileBlock : Balance.FootMissileBlock);
+        hasShield && MBRandom.RandomFloat < (TroopClassifier.IsCavalryClass(struckClass) ? BattleLearning.MountedMissileBlock : BattleLearning.FootMissileBlock);
 
     internal static float StrikeFactor(PhaseState state, MapEventSide strikerSide, TroopClass strikerClass, bool strikeIsMissile, TroopClass struckClass)
     {
@@ -489,7 +489,7 @@ internal static class BattlePhases
         return $"roster({parties.Count} parties)[{TierTally(counts, tierSums)}]";
     }
 
-    // Diagnostic: mean damage of one landed hit per engaged troop pair (active model × HitQuality; before leader bonus, other mods,
+    // Diagnostic: mean damage of one landed hit per engaged troop pair (active model × hit factor; before leader bonus, other mods,
     // phase and pacing): engaged-weighted mean plus the extreme matchups; averages hide the pairs that break pacing.
     private static string HitDamageStats(MapEvent mapEvent, BattleSideEnum strikerSide)
     {
@@ -502,7 +502,7 @@ internal static class BattlePhases
         foreach (KeyValuePair<CharacterObject, int> s in strikers)
         foreach (KeyValuePair<CharacterObject, int> t in targets)
         {
-            float f = SimulationHitRcmPatches.ZoneTableFor(s.Key, t.Key)?.Mean * Balance.HitQuality ?? 0f;
+            float f = SimulationHitRcmPatches.ZoneTableFor(s.Key, t.Key) is { } table ? table.Mean * BattleLearning.HitFactor(table) : 0f;
             sum += f * (s.Value * t.Value);
             weight += (long)s.Value * t.Value;
             if (f < min) { min = f; minS = s.Key; minT = t.Key; }

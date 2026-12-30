@@ -684,7 +684,7 @@ internal sealed class RealBattleLog : MissionBehavior
         if (!friendly) _engineKillsSide[side]++;
     }
 
-    private static bool IsSiegeAmmo(WeaponClass weaponClass) =>
+    internal static bool IsSiegeAmmo(WeaponClass weaponClass) =>
         weaponClass is WeaponClass.Boulder or WeaponClass.BallistaBoulder or WeaponClass.BallistaStone;
 
     // Mission objects spawn after behavior init, so the census runs lazily on the first battle tick.

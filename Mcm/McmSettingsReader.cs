@@ -42,6 +42,8 @@ internal sealed class McmSettingsReader : McmBridge
 
     internal override bool SimLeaderBonuses() => MCMSettings.Instance?.SimLeaderBonuses ?? ModConfiguration.SimLeaderBonusesDefault;
 
+    internal override bool LearnFromBattles() => MCMSettings.Instance?.LearnFromBattles ?? ModConfiguration.LearnFromBattlesDefault;
+
     internal override bool PhasesEnabled() => MCMSettings.Instance?.PhasesEnabled ?? ModConfiguration.PhasesEnabledDefault;
 
     internal override BattleDoctrine Doctrine() => (BattleDoctrine)(MCMSettings.Instance?.Doctrine.SelectedIndex ?? (int)ModConfiguration.DoctrineDefault);

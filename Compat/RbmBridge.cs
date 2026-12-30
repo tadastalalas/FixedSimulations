@@ -27,6 +27,9 @@ internal static class RbmBridge
     private static readonly object?[] _two = new object?[2];
     private static readonly object?[] _one = new object?[1];
 
+    // Which build of RBM Combat is installed (CombatSetup).
+    internal static string Build { get; private set; } = "";
+
     internal static bool IsCombatActive
     {
         get
@@ -49,6 +52,7 @@ internal static class RbmBridge
             Type? magnitude = AccessTools.TypeByName("RBMCombat.MagnitudeChanges");
 #pragma warning restore BHA0003
             if (armor is null || utils is null || damage is null || magnitude is null || !ArmorPrefixApplied()) return;
+            Build = damage.Module.ModuleVersionId.ToString();
             Type byRefFloat = typeof(float).MakeByRefType();
 
             _zoneArmor = AccessTools.Method(armor, "GetBaseArmorEffectivenessForBodyPartRBMHuman", [typeof(Equipment), typeof(BoneBodyPartType)]);

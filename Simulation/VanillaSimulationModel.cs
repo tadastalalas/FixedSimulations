@@ -111,7 +111,7 @@ internal static class VanillaSimulationModel
         }
         float horseShare = def.Mounted ? ModSettings.HorseHitShare * Balance.PercentToShare : 0f;
         float horse = horseShare > 0f ? ZoneDamage(models, off, BoneBodyPartType.Chest, def.HorseArmor, def.HorseAbsorbed, false) : 0f;
-        return ZoneTable.Build(damage, weights, horse, horseShare);
+        return ZoneTable.Build(DamageModel.Vanilla, off.IsMissile, damage, weights, horse, horseShare);
     }
 
     // One landed hit on one zone, as MissionCombatMechanicsHelper.ComputeBlowDamage (no perks, shield or sneak attack).

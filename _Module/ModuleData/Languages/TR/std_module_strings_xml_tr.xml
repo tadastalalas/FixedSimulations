@@ -40,6 +40,8 @@
 		<string id="FS_UozZ5ZT" text="Atlı birliklere yapılan vuruşların, binici yerine ata ve zırhına gelen payı. Yeni hesaplanan eşleşmelere uygulanır. [Varsayılan: 25]" />
 		<string id="FS_RHE2RtV" text="Simülasyonlarda komutan bonusları" />
 		<string id="FS_vOmdRGs" text="Oyun, simüle edilen vuruşlara ordu komutanının Taktik becerisinden, simülasyon yeteneklerinden (ör. Savaş Öncesi Manevraları) ve gücünden bir bonus verir. Bu bonus her vuruşu üç katına çıkarabilir. Gerçek savaşlarda böyle bir bonus yoktur. [Varsayılan: devre dışı]" />
+		<string id="FS_Lb3xQ9e" text="Savaşlarımdan öğren" />
+		<string id="FS_h7RzVn2" text="Bizzat savaştığınız her savaştan sonra simüle edilen vuruşlar, kalkanlar ve can puanları gerçekte olana biraz yaklaşır; diğer savaş modlarıyla da böyledir. Kimin kazandığı önemli değildir. Kayıtlarınızın dışında saklanır. Kapalı = modun değerleri. [Varsayılan: etkin]" />
 		<string id="FS_NmNj6Rw" text="Savaş aşamaları" />
 		<string id="FS_g1GhrNA" text="Savaş aşamalarını etkinleştir" />
 		<string id="FS_4uC2WB4" text="Simüle edilen savaşlar aşamalarla ilerler: atış altında yaklaşma, süvari hücumu, sonra yakın dövüş. Atlı okçular okları bitene kadar çatışır ve takviyeler dövüşmeden önce toplanır. [Varsayılan: etkin]" />

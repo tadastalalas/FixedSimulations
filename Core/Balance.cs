@@ -87,6 +87,26 @@ internal static class Balance
     internal const float MountedMissileBlock = 0.18f;
     #endregion
 
+    #region Learning from real battles (#15)
+    // HitQuality and the two block shares above are the start values.
+    internal const float LearningStartHealth = 1f;
+
+    // The start value weighs as much as this many hits; a big battle has about 1000 to 2000.
+    internal const int LearningStartHits = 2000;
+    internal const int LearningMinHits = 50;            // fewer hits in a battle say nothing
+    internal const int LearningMaxHitsPerBattle = 1000;
+    internal const int LearningMaxHits = 8000;          // old battles fade
+    internal const float LearningMaxStep = 0.05f;       // one battle moves a value by 5 % of its start value at most
+
+    // Hard limits: no setup and no fault can push a simulation further than this.
+    internal const float LearningMinHitFactor = 0.25f;
+    internal const float LearningMaxHitFactor = 1f;
+    internal const float LearningMinBlock = 0.05f;
+    internal const float LearningMaxBlock = 0.7f;
+    internal const float LearningMinHealth = 0.5f;
+    internal const float LearningMaxHealth = 2f;
+    #endregion
+
     #region Battle phases: who strikes
     // RBM melee strike shares: the shield wall holds and blocks while javelins/archers
     // do the killing; rejected picks re-roll onto another striker (total strikes unchanged).

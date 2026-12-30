@@ -56,6 +56,8 @@ internal abstract class McmBridge
 
     internal abstract bool SimLeaderBonuses();
 
+    internal abstract bool LearnFromBattles();
+
     internal abstract bool PhasesEnabled();
 
     internal abstract BattleDoctrine Doctrine();

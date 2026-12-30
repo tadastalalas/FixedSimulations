@@ -40,6 +40,8 @@
 		<string id="FS_UozZ5ZT" text="Parcela dos golpes contra tropas montadas que atingem o cavalo e sua armadura em vez do cavaleiro. Vale para novos cálculos. [Padrão: 25]" />
 		<string id="FS_RHE2RtV" text="Bônus do líder nas simulações" />
 		<string id="FS_vOmdRGs" text="O jogo dá aos golpes simulados um bônus pela habilidade Tática do líder do exército, pelas vantagens de simulação (ex.: Manobras Antes da Batalha) e pelo seu poder. Ele pode triplicar cada golpe. As batalhas reais não têm esse bônus. [Padrão: desabilitado]" />
+		<string id="FS_Lb3xQ9e" text="Aprender com as minhas batalhas" />
+		<string id="FS_h7RzVn2" text="Depois de cada batalha que você mesmo luta, os golpes, escudos e pontos de vida simulados se aproximam um pouco do que realmente aconteceu, também com outros mods de combate. Quem vence não importa. Guardado fora dos seus jogos salvos. Desativado = os valores do mod. [Padrão: habilitado]" />
 		<string id="FS_NmNj6Rw" text="Fases da batalha" />
 		<string id="FS_g1GhrNA" text="Ativar as fases da batalha" />
 		<string id="FS_4uC2WB4" text="As batalhas simuladas acontecem em fases: aproximação sob projéteis, carga de cavalaria e depois combate corpo a corpo. Os arqueiros montados fustigam enquanto têm flechas, e os reforços se reagrupam antes de lutar. [Padrão: habilitado]" />

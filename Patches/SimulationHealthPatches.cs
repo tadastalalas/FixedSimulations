@@ -2,6 +2,7 @@
 using FixedSimulations.Compat;
 using FixedSimulations.Core;
 using FixedSimulations.Data;
+using FixedSimulations.Simulation;
 using HarmonyLib;
 using Helpers;
 using TaleWorlds.CampaignSystem;
@@ -41,7 +42,8 @@ internal static class SimulationHealthPatches
         if (taken >= maxHp)
         {
             health.Taken.Remove(____selectedSimulationTroopDescriptor);
-            damage = maxHp; // ≥ the base max HP vanilla's test rolls against: a sure down
+            // Vanilla's test rolls against the base max HP, and a learned max HP can be lower: at least the base makes it a sure down.
+            damage = System.Math.Max(maxHp, ____selectedSimulationTroop.MaxHitPoints());
             return;
         }
         health.Taken[____selectedSimulationTroopDescriptor] = taken;
@@ -107,14 +109,14 @@ internal static class SimulationHealthPatches
         }
     }
 
-    // Mission max HP, cached per side for the battle (the party leader's perks don't change mid-battle).
+    // Mission max HP × the learned factor, cached per side for the battle (the party leader's perks don't change mid-battle).
     internal static int MaxHpOf(MapEventSide side, CharacterObject troop, PartyBase? party)
     {
         if (party is null || troop.IsHero) return troop.MaxHitPoints();
         SimulationHealth health = HealthOf(side);
         (PartyBase, CharacterObject) key = (party, troop);
         if (health.MaxHp.TryGetValue(key, out int maxHp)) return maxHp;
-        maxHp = MissionMaxHitPoints(troop, party.MobileParty, side.MapEvent?.IsSiegeAssault ?? false);
+        maxHp = System.Math.Max((int)(MissionMaxHitPoints(troop, party.MobileParty, side.MapEvent?.IsSiegeAssault ?? false) * BattleLearning.TroopHealth), 1);
         health.MaxHp[key] = maxHp;
         return maxHp;
     }

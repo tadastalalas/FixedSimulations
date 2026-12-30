@@ -40,6 +40,7 @@ internal static class ModSettings
     internal static float DamageCalibration => _mcm != null ? _mcm.DamageCalibration() : _xml.CombatModSettings.DamageCalibration;
     internal static int HorseHitShare => _mcm != null ? _mcm.HorseHitShare() : _xml.CombatModSettings.HorseHitShare;
     internal static bool SimLeaderBonuses => _mcm != null ? _mcm.SimLeaderBonuses() : _xml.CombatModSettings.SimLeaderBonuses;
+    internal static bool LearnFromBattles => _mcm != null ? _mcm.LearnFromBattles() : _xml.CombatModSettings.LearnFromBattles;
     #endregion
 
     #region BattlePhaseSettings

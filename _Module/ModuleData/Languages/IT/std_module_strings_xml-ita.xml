@@ -40,6 +40,8 @@
 		<string id="FS_UozZ5ZT" text="Quota dei colpi contro truppe a cavallo che colpiscono il cavallo e la sua armatura invece del cavaliere. Vale per i nuovi calcoli. [Predefinito: 25]" />
 		<string id="FS_RHE2RtV" text="Bonus del comandante nelle simulazioni" />
 		<string id="FS_vOmdRGs" text="Il gioco dà ai colpi simulati un bonus in base all'abilità Tattica del comandante dell'armata, ai vantaggi di simulazione (ad es. Manovre pre-battaglia) e alla sua potenza. Può triplicare ogni colpo. Le battaglie vere non hanno questo bonus. [Predefinito: disabilitato]" />
+		<string id="FS_Lb3xQ9e" text="Impara dalle mie battaglie" />
+		<string id="FS_h7RzVn2" text="Dopo ogni battaglia che combatti di persona, i colpi, gli scudi e i punti ferita simulati si avvicinano un po' a ciò che è successo davvero, anche con altre mod di combattimento. Chi vince non conta. Conservato fuori dai salvataggi. Disattivato = i valori della mod. [Predefinito: abilitato]" />
 		<string id="FS_NmNj6Rw" text="Fasi della battaglia" />
 		<string id="FS_g1GhrNA" text="Attiva le fasi della battaglia" />
 		<string id="FS_4uC2WB4" text="Le battaglie simulate si svolgono in fasi: avvicinamento sotto il tiro, carica della cavalleria, poi mischia. Gli arcieri a cavallo schermagliano finché hanno frecce e i rinforzi si radunano prima di combattere. [Predefinito: abilitato]" />

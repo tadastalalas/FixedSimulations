@@ -40,6 +40,8 @@
 		<string id="FS_UozZ5ZT" text="Anteil der Treffer gegen berittene Truppen, die das Pferd und seine Rüstung statt den Reiter treffen. Gilt für neu berechnete Paarungen. [Standard: 25]" />
 		<string id="FS_RHE2RtV" text="Anführerboni in Simulationen" />
 		<string id="FS_vOmdRGs" text="Das Spiel gibt simulierten Treffern einen Bonus aus der Fähigkeit Taktik des Armeeführers, Simulationsvorteilen (z. B. Manöver vor der Schlacht) und seiner Stärke. Er kann jeden Treffer verdreifachen. In echten Schlachten gibt es diesen Bonus nicht. [Standard: deaktiviert]" />
+		<string id="FS_Lb3xQ9e" text="Aus meinen Schlachten lernen" />
+		<string id="FS_h7RzVn2" text="Nach jeder Schlacht, die Ihr selbst kämpft, nähern sich die simulierten Treffer, Schilde und Trefferpunkte ein wenig dem an, was wirklich geschah, auch mit anderen Kampf-Mods. Wer gewinnt, spielt keine Rolle. Wird außerhalb der Spielstände gespeichert. Aus = die Werte der Mod. [Standard: aktiviert]" />
 		<string id="FS_NmNj6Rw" text="Schlachtphasen" />
 		<string id="FS_g1GhrNA" text="Schlachtphasen aktivieren" />
 		<string id="FS_4uC2WB4" text="Simulierte Schlachten laufen in Phasen ab: Annäherung unter Beschuss, Kavallerieangriff, dann Nahkampf. Berittene Bogenschützen plänkeln, solange ihre Pfeile reichen, und Verstärkungen sammeln sich, bevor sie kämpfen. [Standard: aktiviert]" />

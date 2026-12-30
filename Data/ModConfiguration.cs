@@ -30,6 +30,7 @@ public class ModConfiguration
     public const int HorseHitShareMin = 0;
     public const int HorseHitShareMax = 60;
     public const bool SimLeaderBonusesDefault = false;
+    public const bool LearnFromBattlesDefault = true;
     public const bool PhasesEnabledDefault = true;
     public const BattleDoctrine DoctrineDefault = BattleDoctrine.Auto;
     public const int ApproachRoundsDefault = 4;
@@ -104,6 +105,7 @@ public class ModConfiguration
         public float DamageCalibration { get; set; } = DamageCalibrationDefault;
         public int HorseHitShare { get; set; } = HorseHitShareDefault;
         public bool SimLeaderBonuses { get; set; } = SimLeaderBonusesDefault;
+        public bool LearnFromBattles { get; set; } = LearnFromBattlesDefault;
     }
 
     public class BattlePhaseSettingsSection

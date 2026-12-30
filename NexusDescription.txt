@@ -33,6 +33,7 @@
 [color=#93c47d]   Troops keep their wounds for the whole battle and fall when their hit points are used up.[/color]
 [color=#ffd966]   Shields block arrows and javelins as often as in real battles.[/color]
 [color=#93c47d]   Armies keep their morale longer, and beaten defenders fight nearly to the last man.[/color]
+[color=#ffd966]   The mod learns from the battles you fight yourself, so simulated battles also fit your other combat mods.[/color]
 [color=#93c47d]   "Damage Calibration" is now 1.0 by default, also when you update. You don't have to change anything.[/color]
 [color=#ffd966]   Fixed the armor and damage of Realistic Battle Mod not being used with its newest version.[/color]
 [color=#93c47d]   12 languages, and a settings file for playing without Mod Configuration Menu.[/color]
@@ -80,6 +81,12 @@
 [color=#ffd966]   AI tournaments are fought in rounds: groups of four, the best two advance, then a final duel.[/color]
 [color=#93c47d]   Skills, armor and equipment decide who wins more often.[/color]
 
+[color=#ffff00][size=4]It learns from your battles[/size][/color]
+[color=#ffd966]   After every battle you fight yourself, the simulated hits, shields and hit points move a little towards what really happened.[/color]
+[color=#93c47d]   So simulated battles slowly fit your game, also when other mods change the real battles.[/color]
+[color=#ffd966]   It takes several big battles, and there are firm limits. Who wins does not matter.[/color]
+[color=#93c47d]   You can turn it off anytime. What it learned is kept in a small file outside your saves:[/color] Documents\Mount and Blade II Bannerlord\Configs\[color=#ffd966]FixedSimulations_Learned.xml[/color]. Delete it to start from the beginning.
+
 [color=#ffff00][size=4]With Realistic Battle Mod[/size][/color]
 [color=#ffd966]   Simulated hits use the armor values, materials and damage formula of [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url][color=#ffd966], when its Combat part is on.[/color]
 [color=#93c47d]   Both sides get the same number of fighting troops.[/color]
@@ -104,6 +111,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffd966]   Damage Calibration[/color] - 0.25 to 10.00, default [color=#93c47d]1.00[/color] (higher = shorter battles)
 [color=#ffd966]   Horse Hit Share (%)[/color] - 0 to 60, default [color=#93c47d]25[/color]
 [color=#ffd966]   Leader Bonuses in Simulations[/color] - default [color=#e06666]off[/color] (the game's own bonus from the leader's Tactics and power, which real battles do not have)
+[color=#ffd966]   Learn From My Battles[/color] - default [color=#6aa84f]on[/color] (off = simulated battles use the fixed values of the mod)
 [color=#6fa8dc]Battle Phases[/color]
 [color=#ffd966]   Doctrine[/color] - Auto (RBM aware) / Vanilla / RBM, default [color=#93c47d]Auto (RBM aware)[/color]
 [color=#ffd966]   Approach Duration (rounds)[/color] - 1 to 8, default [color=#93c47d]4[/color]

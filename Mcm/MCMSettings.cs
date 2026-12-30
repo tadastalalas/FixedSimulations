@@ -96,6 +96,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyBool(Texts.Ids.SimLeaderBonuses, Order = 4, RequireRestart = false, HintText = Texts.Ids.SimLeaderBonusesHint)]
     [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
     public bool SimLeaderBonuses { get; set; } = ModConfiguration.SimLeaderBonusesDefault;
+
+    [SettingPropertyBool(Texts.Ids.LearnFromBattles, Order = 5, RequireRestart = false, HintText = Texts.Ids.LearnFromBattlesHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
+    public bool LearnFromBattles { get; set; } = ModConfiguration.LearnFromBattlesDefault;
     #endregion
 
     #region Phases

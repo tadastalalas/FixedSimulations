@@ -22,6 +22,7 @@
     DamageCalibration        0.25 to 10. Multiplies the damage of simulated hits, with or without these mods. Default: 1.0.
     HorseHitShare            0 to 60. Percent of the hits against mounted troops that strike the horse. Default: 25.
     SimLeaderBonuses         true  - keep the game's bonus from the army leader's Tactics skill and perks. Default: false.
+    LearnFromBattles         true  - the battles you fight yourself slowly correct the simulated ones. Default: true.
 
   BattlePhaseSettings
     PhasesEnabled            true  - simulated battles run in phases: approach, contact, melee. Default: true.
@@ -64,6 +65,7 @@
         <DamageCalibration>1.0</DamageCalibration>
         <HorseHitShare>25</HorseHitShare>
         <SimLeaderBonuses>false</SimLeaderBonuses>
+        <LearnFromBattles>true</LearnFromBattles>
     </CombatModSettings>
     <BattlePhaseSettings>
         <PhasesEnabled>true</PhasesEnabled>

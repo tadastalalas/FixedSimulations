@@ -114,7 +114,7 @@ internal static class RcmSimulationModel
             weights[i] = zones[i].Weight;
         }
         float horseShare = def.Mounted ? ModSettings.HorseHitShare * Balance.PercentToShare : 0f;
-        return ZoneTable.Build(damage, weights, horseShare > 0f ? ZoneDamage(off, in def.HorseZone) * scale : 0f, horseShare);
+        return ZoneTable.Build(DamageModel.Rcm, off.IsMissile, damage, weights, horseShare > 0f ? ZoneDamage(off, in def.HorseZone) * scale : 0f, horseShare);
     }
 
     private static float ZoneDamage(Offense off, in Zone zone)

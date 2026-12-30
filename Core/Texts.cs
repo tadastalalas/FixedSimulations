@@ -65,6 +65,8 @@ internal static class Texts
         public const string HorseHitShareHint = "{=FS_UozZ5ZT}Share of the hits against mounted troops that strike the horse and its armor instead of the rider. Applies to newly computed matchups. [Default: 25]";
         public const string SimLeaderBonuses = "{=FS_RHE2RtV}Leader Bonuses in Simulations";
         public const string SimLeaderBonusesHint = "{=FS_vOmdRGs}The game gives simulated hits a bonus from the army leader's Tactics skill, simulation perks (e.g. Pre-Battle Maneuvers) and power. It can triple every hit. Real battles have no such bonus. [Default: disabled]";
+        public const string LearnFromBattles = "{=FS_Lb3xQ9e}Learn From My Battles";
+        public const string LearnFromBattlesHint = "{=FS_h7RzVn2}After every battle you fight yourself, the simulated hits, shields and hit points move a little towards what really happened, also with other combat mods. Who wins does not matter. Kept outside your saves. Off = the values of the mod. [Default: enabled]";
         public const string GroupPhases = "{=FS_NmNj6Rw}Battle Phases";
         public const string PhasesEnabled = "{=FS_g1GhrNA}Enable Battle Phasing";
         public const string PhasesEnabledHint = "{=FS_4uC2WB4}Simulated battles run in phases: approach under missile fire, cavalry charge, then melee. Horse archers skirmish while their arrows last, and reinforcements regroup before they fight. [Default: enabled]";

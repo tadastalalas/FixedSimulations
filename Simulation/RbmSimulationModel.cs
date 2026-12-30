@@ -18,6 +18,7 @@ internal static class RbmSimulationModel
         internal string Type = "otherDamage";
         internal DamageTypes DamageType;
         internal float Magnitude;
+        internal bool IsMissile;
         internal float WeaponFactor = 1f;
         internal float NakedNorm = 1f;
     }
@@ -75,7 +76,7 @@ internal static class RbmSimulationModel
             weights[i] = zones[i].Weight;
         }
         float horseShare = def.Mounted ? ModSettings.HorseHitShare * Balance.PercentToShare : 0f;
-        return ZoneTable.Build(damage, weights, horseShare > 0f ? ZoneDamage(off, in def.HorseZone) : 0f, horseShare);
+        return ZoneTable.Build(DamageModel.Rbm, off.IsMissile, damage, weights, horseShare > 0f ? ZoneDamage(off, in def.HorseZone) : 0f, horseShare);
     }
 
     private static float ZoneDamage(Offense off, in Zone z) =>
@@ -191,7 +192,9 @@ internal static class RbmSimulationModel
 
         float weaponFactor = MathF.Sqrt(MathF.Max(RbmBridge.DamageFactor(projectile, projectile.WeaponClass != WeaponClass.ThrowingAxe), Balance.MinDamageFactor));
         if (projectile.WeaponClass == WeaponClass.Javelin && (projectile.WeaponFlags & WeaponFlags.BonusAgainstShield) != 0) weaponFactor *= Balance.PilumFactor;
-        return Strike(projectile.WeaponClass.ToString(), type, RbmBridge.MissileMagnitude(projectile.WeaponClass, mass, speed, totalDamage, type), weaponFactor);
+        Offense offense = Strike(projectile.WeaponClass.ToString(), type, RbmBridge.MissileMagnitude(projectile.WeaponClass, mass, speed, totalDamage, type), weaponFactor);
+        offense.IsMissile = true;
+        return offense;
     }
 
     private static Offense Strike(string type, DamageTypes damageType, float magnitude, float weaponFactor)
