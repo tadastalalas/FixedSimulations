@@ -36,7 +36,7 @@
 [color=#ffd966]   Heroes fight with their own damage perks.[/color]
 [color=#93c47d]   The captains of Battle Boosts, the banners of Banner Effects Actually Work and the damage bonuses of Skill Mastery Redux count, too.[/color]
 [color=#ffd966]   What the mod learned from your battles starts over once.[/color]
-[color=#93c47d]   Improved the Traditional and Simplified Chinese translations: they now use the game's own words.[/color]
+[color=#93c47d]   Improved the Traditional and Simplified Chinese translations: they now use the game's own words. Thanks to Cartoonist57.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -106,7 +106,8 @@
 [color=#93c47d]   The numbers come from the mod itself, so your changes in rcm_config.xml count in simulations, too.[/color]
 
 [center][color=#6fa8dc][size=4]Additional languages included (using AI translation)[/size][/color]
-Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe
+简体中文 and 繁體中文 made with the help of the translation tool by [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url].[/center]
 
 [color=#ffff00][size=4]Settings[/size][/color]
    Most settings just turn a part of the mod on or off, and those are [color=#6aa84f]on[/color] by default. Only these need a word more:
@@ -166,6 +167,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]FixedSimulations[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
 
 [color=#a4c2f4]General Credits:[/color]
+   Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for his translation tool, which helped to make the Simplified and Traditional Chinese translations.
    Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
    Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].

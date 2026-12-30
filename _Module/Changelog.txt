@@ -11,7 +11,7 @@ FS v1.5.8.0 :
 - With Skill Mastery Redux, the damage bonuses of heroes count in simulated battles.
 - What the mod learned from your battles starts over once, because it now leaves out the bonuses of captains and banners.
 - Added the setting "Captains And War Banners", on by default.
-- Improved the Traditional and Simplified Chinese translations: they now use the game's own words.
+- Improved the Traditional and Simplified Chinese translations: they now use the game's own words. Thanks to Cartoonist57.
 
 FS v1.5.7.1 :
 
