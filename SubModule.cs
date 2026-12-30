@@ -2,6 +2,7 @@
 using FixedSimulations.Core;
 using FixedSimulations.Diagnostics;
 using FixedSimulations.Missions;
+using FixedSimulations.Models;
 using FixedSimulations.Simulation;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
@@ -34,6 +35,7 @@ namespace FixedSimulations
             base.OnGameStart(game, gameStarterObject);
             ModSettings.Reload();
             BattleLearning.Load();
+            if (gameStarterObject is CampaignGameStarter campaignStarter) campaignStarter.AddModel(new FsCombatSimulationModel());
         }
 
         public override void OnGameInitializationFinished(Game game)

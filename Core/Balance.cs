@@ -18,6 +18,9 @@ internal static class Balance
     // Strikes per vanilla tick: one strike is one landed hit (#8).
     internal const float StrikesPerTick = 2.2f;
 
+    // Share of simulated hits that can only wound: the game's number for battles without the player, now for all battles (#17).
+    internal const float SimulatedWoundChance = 0.1f;
+
     // Real landed hits average about half the model's ideal hit (sweet spot, full swing, launch speed):
     // Rhagaea REAL dmg/hit 30.4 / 32.2 vs model hit 57.6–58.3 / 64.7–66.2 (F23, #6).
     internal const float HitQuality = 0.51f;

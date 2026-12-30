@@ -225,6 +225,7 @@ internal static class SiegeAssault
                     ? strikerSide.GetAllocatedTroopParty(strikers[MBRandom.RandomInt(strikers.Count)])
                     : strikerSide.LeaderParty;
                 int damage = victim.MaxHitPoints() * (victim.IsHero ? 1 : Balance.EngineKillHitPointFactor);
+                // TODO-FS: Blunt never kills; decide with the siege check whether engines should.
                 bool down = Globals.ApplySimulationDamage(victimSide, damage, DamageTypes.Blunt, strikerParty);
                 if (!down) continue;
                 applied++;

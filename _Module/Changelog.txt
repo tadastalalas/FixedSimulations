@@ -6,6 +6,7 @@ FS v1.5.7.1 :
 - With Balanced Tournament Armor, the fighters in AI tournaments wear the armor that mod gives them.
 - With the tournaments of Realistic Battle Mod, AI tournaments are fought with sharp weapons, too.
 - With Arena Overhaul Redux, its Grand and Kingdom Tournaments are duels only in AI tournaments, too.
+- Changed Send Troops to the same rule as AI battles: 10% of the hits can only wound. Before, it was 30% in your battles, so expect a few more dead on both sides.
 
 FS v1.5.7.0 :
 
