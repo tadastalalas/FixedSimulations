@@ -28,13 +28,12 @@
 [color=#6fa8dc]   Do I still need Auto Resolve Rebalanced? [/color][color=#93c47d]No.[/color] Older versions needed it, now the two don't belong together. [color=#e06666]Please remove it.[/color]
 [color=#6fa8dc]   Does it slow the game down? [/color][color=#93c47d]No.[/color] The damage of every pair of troops is worked out once and then remembered.
 
-[color=#ffff00][size=4]What's new in v1.5.7.1 (since v1.5.7.0)[/size][/color]
-[color=#ffd966]   AI tournaments follow the rules of the tournaments you join: duels and team fights in several rounds, then a final duel.[/color]
-[color=#93c47d]   Bows, crossbows, throwing weapons, shields and horses count in AI tournaments now.[/color]
-[color=#ffd966]   Matches you skip use the same strength of the fighters, with some luck.[/color]
-[color=#93c47d]   AI tournaments use the armor of Balanced Tournament Armor and the sharp weapons of Realistic Battle Mod's tournaments.[/color]
-[color=#ffd966]   The Grand and Kingdom Tournaments of Arena Overhaul Redux are duels only in AI tournaments, too.[/color]
-[color=#93c47d]   Troops are wounded instead of killed equally often in every simulated battle. Before, it happened more often in your own.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.2 (since v1.5.7.1)[/size][/color]
+[color=#ffd966]   Lords and companions lead the formations in simulated battles, too. Their captain perks help their troops as in a real battle.[/color]
+[color=#93c47d]   War banners count in simulated battles: damage dealt and taken, and morale.[/color]
+[color=#ffd966]   Heroes fight with their own damage perks.[/color]
+[color=#93c47d]   The captains of Battle Boosts, the banners of Banner Effects Actually Work and the damage bonuses of Skill Mastery Redux count, too.[/color]
+[color=#ffd966]   What the mod learned from your battles starts over once.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -53,6 +52,12 @@
 [color=#93c47d]   The weapon, the skill and the kind of damage count. Riders share the hits with their horse and its armor.[/color]
 [color=#ffd966]   A troop keeps its wounds for the whole battle. It has the same hit points as in a real battle, with the perks of the party leader.[/color]
 [color=#93c47d]   A shield stops part of the arrows and javelins.[/color]
+
+[color=#6fa8dc][size=3]Captains and war banners[/size][/color]
+[color=#ffd966]   Lords and companions lead the infantry, archers, cavalry and horse archers, chosen as in real battles: riders lead riders. Without a fitting hero, a formation has no captain.[/color]
+[color=#93c47d]   The perks of a captain change the damage the troops deal and take, and the morale. When the captain falls, that help is gone.[/color]
+[color=#ffd966]   The war banner of a formation helps its troops for the part of the battle in which somebody carries it.[/color]
+[color=#93c47d]   Heroes hit with their own perks. All of this works the same for you and for the AI.[/color]
 
 [color=#6fa8dc][size=3]Battle phases[/size][/color]
 [color=#ffd966]   Approach: the armies march at each other, and only archers, horse archers and javelin riders fight. Open land makes the march longer, forests and much cavalry make it shorter.[/color]
@@ -111,6 +116,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffd966]   Horse Hit Share (%)[/color] - 0 to 60, default [color=#93c47d]25[/color]
 [color=#ffd966]   Leader Bonuses in Simulations[/color] - default [color=#e06666]off[/color] (the game's own bonus from the leader's Tactics and power, which real battles do not have)
 [color=#ffd966]   Learn From My Battles[/color] - default [color=#6aa84f]on[/color] (off = simulated battles use the fixed values of the mod)
+[color=#ffd966]   Captains And War Banners[/color] - default [color=#6aa84f]on[/color] (captains, war banners and the perks of heroes count in simulated battles)
 [color=#6fa8dc]Battle Phases[/color]
 [color=#ffd966]   Doctrine[/color] - Auto (RBM aware) / Vanilla / RBM, default [color=#93c47d]Auto (RBM aware)[/color]
 [color=#ffd966]   Approach Duration (rounds)[/color] - 1 to 8, default [color=#93c47d]4[/color]
@@ -134,6 +140,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Uses Harmony patches in the simulation of battles and tournaments. Real battles are not changed.
 [color=#93c47d]   Works with [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9153]Unit Spawn Prioritization For AI[/url]. It finds them by itself.
 [color=#93c47d]   Works with[/color] mods that add a bonus to simulated hits, for example Better Attributes and Mettle.
+[color=#93c47d]   Works with [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/15834]Battle Boosts[/url] (its captains), [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/12218]Banner Effects Actually Work[/url] (its banners) and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/14129]Skill Mastery Redux[/url] (damage of heroes). It follows their rules by itself.
 [color=#93c47d]   Works with[/color] tournament mods: Balanced Tournament Armor, Tournaments XPanded and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11459]Arena Overhaul Redux[/url].
 [color=#e06666]   Do not use any other auto resolve mod[/color] together with this one, also not [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3453]Auto Resolve Rebalanced[/url]. If one is installed, a red message tells you its name.
 [color=#93c47d]   Handled by itself:[/color] the Auto Resolve of Realistic Battle Mod is switched off while you play with this mod.

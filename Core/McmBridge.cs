@@ -58,6 +58,8 @@ internal abstract class McmBridge
 
     internal abstract bool LearnFromBattles();
 
+    internal abstract bool CaptainBonuses();
+
     internal abstract bool PhasesEnabled();
 
     internal abstract BattleDoctrine Doctrine();

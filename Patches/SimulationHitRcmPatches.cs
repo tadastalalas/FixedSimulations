@@ -60,7 +60,7 @@ internal static class SimulationHitRcmPatches
     [HarmonyPostfix]
     [HarmonyPriority(Priority.Last)]
     private static void ApplyRcm(ref ExplainedNumber __result, CharacterObject strikerTroop, CharacterObject struckTroop,
-        PartyBase strikerParty, PartyBase struckParty, float strikerAdvantage, float strikerSideMorale, float struckSideMorale)
+        PartyBase strikerParty, PartyBase struckParty, float strikerAdvantage, BattleEnvironment battleEnvironment, float strikerSideMorale, float struckSideMorale)
     {
         if (strikerTroop is null || struckTroop is null) return;
         if (SimulationPhasePatches.StrikeBlocked)
@@ -77,15 +77,19 @@ internal static class SimulationHitRcmPatches
         float leader = table is not null && ModSettings.SimLeaderBonuses
             ? LeaderBonus(strikerParty, struckParty, strikerAdvantage, strikerSideMorale, struckSideMorale)
             : 1f;
+        // Perks of the captains and of heroes, war banners (D11).
+        bool missile = SimulationPhasePatches.State is not null ? SimulationPhasePatches.StrikeIsMissile : table?.IsMissile ?? strikerTroop.IsRanged;
+        float captain = StrikeBonuses.DamageFactor(strikerParty, struckParty, strikerTroop, struckTroop, missile, battleEnvironment,
+            table is not null ? table.RiderMean * Balance.HitQuality : _vanillaResult);
         float calibration = ModSettings.DamageCalibration;
         // Bonuses other mods added after the stash (BetterAttributes' hero bonus) carry over as a multiplier.
         float foreign = _vanillaResult > 0f ? __result.ResultNumber / _vanillaResult : 1f;
-        float raw = hit * leader * foreign * calibration * phaseFactor;
+        float raw = hit * leader * captain * foreign * calibration * phaseFactor;
         __result = new ExplainedNumber(MathF.Max(raw, 1f)); // no cap: HP memory decides downs (D8)
         if (FsLog.Enabled && SimulationPhasePatches.State is PhaseState ps && SimulationPhasePatches.StruckSide is MapEventSide ss
             && SimulationPhasePatches.TryGetStrikeClasses(out _, out TroopClass struck))
             BattlePhases.OnHit(ps, ss, __result.ResultNumber, struck, SimulationPhasePatches.StrikeIsMissile,
-                hit, leader, foreign, phaseFactor, raw >= SimulationHealthPatches.MaxHpOf(ss, struckTroop, struckParty) * Balance.HeavyHitFraction, raw < 1f);
+                hit, leader, captain, foreign, phaseFactor, raw >= SimulationHealthPatches.MaxHpOf(ss, struckTroop, struckParty) * Balance.HeavyHitFraction, raw < 1f);
     }
 
     // Vanilla's simulation-only leader bonus: battle advantage (Tactics, Pre-Battle Maneuvers, ...), simulation perk

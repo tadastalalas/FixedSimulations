@@ -44,7 +44,11 @@ internal static class SimulationPhasePatches
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(MapEvent), "SimulateBattleRound")]
-    private static void RoundPrefix(MapEvent __instance) => BattlePhases.BeginRound(__instance);
+    private static void RoundPrefix(MapEvent __instance)
+    {
+        BattlePhases.BeginRound(__instance);
+        BattleCaptains.BeginRound(__instance);
+    }
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MapEvent), "SimulateBattleRound")]
@@ -80,6 +84,7 @@ internal static class SimulationPhasePatches
         _struckSide = null;
         PendingFactor = 1f;
         _strikeBlocked = false;
+        StrikeBonuses.Clear();
     }
 
     [HarmonyPostfix]

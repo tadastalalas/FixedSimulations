@@ -1,6 +1,6 @@
 # Fixed Simulations
 
-A mod for Mount & Blade II: Bannerlord. Simulated battles, AI against AI and your own Send Troops, are fought like real battles: a limited number of troops at once, reserves and reinforcement waves, battle phases, morale, and hits that count weapons and armor.
+A mod for Mount & Blade II: Bannerlord. Simulated battles, AI against AI and your own Send Troops, are fought like real battles: a limited number of troops at once, reserves and reinforcement waves, battle phases, captains and war banners, morale, and hits that count weapons and armor.
 
 The mod learns from the battles the player fights: they slowly correct the simulated ones. It writes nothing into saves, so it can be added or removed anytime.
 

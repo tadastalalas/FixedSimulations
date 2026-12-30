@@ -56,6 +56,24 @@ internal static class Balance
     internal const float SiegeMoraleFloor = 30f;
     #endregion
 
+    #region Captains and war banners (#18)
+    // Rules of the game (GeneralsAndCaptainsAssignmentLogic, 1.5.7): the general of so many troops leads a bodyguard instead of a formation,
+    // when at least so many troops ride or walk as he does.
+    internal const int GeneralTeamSize = 50;
+    internal const int BodyguardCandidates = 10;
+
+    // Rules of Battle Boosts and Banner Effects Actually Work: smaller formations get no new captain and no lord's banner.
+    internal const int MinCaptainFormation = 10;
+    internal const int MinBannerFormation = 10;
+
+    // Share of a battle in which somebody carries the banner of a formation: with Banner Effects Actually Work (men pick it up again), and without.
+    internal const float BannerCarriedShareWithMod = 0.5f;
+    internal const float BannerCarriedShare = 0.25f;
+
+    // Health of both fighters when the game is asked for the perks: some only count above 90 % or below 50 %.
+    internal const float PerkHitPointRate = 0.7f;
+    #endregion
+
     #region Battle phases: length
     internal const int ContactRounds = 1;
     internal const int SiegeContactRounds = 4;

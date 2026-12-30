@@ -67,6 +67,8 @@ internal static class Texts
         public const string SimLeaderBonusesHint = "{=FS_vOmdRGs}The game gives simulated hits a bonus from the army leader's Tactics skill, simulation perks (e.g. Pre-Battle Maneuvers) and power. It can triple every hit. Real battles have no such bonus. [Default: disabled]";
         public const string LearnFromBattles = "{=FS_Lb3xQ9e}Learn From My Battles";
         public const string LearnFromBattlesHint = "{=FS_h7RzVn2}After every battle you fight yourself, the simulated hits, shields and hit points move a little towards what really happened, also with other combat mods. Who wins does not matter. Kept outside your saves. Off = the values of the mod. [Default: enabled]";
+        public const string CaptainBonuses = "{=FS_Cp7tN2k}Captains And War Banners";
+        public const string CaptainBonusesHint = "{=FS_Qe4wBn8}The captain of a formation and the war banner above it help its troops in simulated battles as they do in real ones: damage dealt and taken, and morale. Heroes hit with their own perks. The same rules for you and for the AI. [Default: enabled]";
         public const string GroupPhases = "{=FS_NmNj6Rw}Battle Phases";
         public const string PhasesEnabled = "{=FS_g1GhrNA}Enable Battle Phasing";
         public const string PhasesEnabledHint = "{=FS_4uC2WB4}Simulated battles run in phases: approach under missile fire, cavalry charge, then melee. Horse archers skirmish while their arrows last, and reinforcements regroup before they fight. [Default: enabled]";

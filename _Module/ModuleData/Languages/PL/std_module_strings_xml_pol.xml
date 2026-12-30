@@ -42,6 +42,8 @@
 		<string id="FS_vOmdRGs" text="Gra daje symulowanym trafieniom premię za umiejętność Taktyka dowódcy armii, atuty symulacji (np. Manewry przed bitwą) i jego siłę. Może ona potroić każde trafienie. W prawdziwych bitwach takiej premii nie ma. [Domyślnie: wyłączone]" />
 		<string id="FS_Lb3xQ9e" text="Ucz się z moich bitew" />
 		<string id="FS_h7RzVn2" text="Po każdej bitwie, którą toczysz osobiście, symulowane trafienia, tarcze i punkty zdrowia zbliżają się nieco do tego, co naprawdę się wydarzyło, także z innymi modami walki. To, kto wygrywa, nie ma znaczenia. Przechowywane poza zapisami gry. Wyłączone = wartości moda. [Domyślnie: włączone]" />
+		<string id="FS_Cp7tN2k" text="Kapitanowie i sztandary wojenne" />
+		<string id="FS_Qe4wBn8" text="Kapitan formacji i sztandar wojenny nad nią pomagają jej oddziałom w symulowanych bitwach tak jak w prawdziwych: obrażenia zadawane i otrzymywane oraz morale. Bohaterowie walczą z własnymi atutami. Te same zasady dla ciebie i dla SI. [Domyślnie: włączone]" />
 		<string id="FS_NmNj6Rw" text="Fazy bitwy" />
 		<string id="FS_g1GhrNA" text="Włącz fazy bitwy" />
 		<string id="FS_4uC2WB4" text="Symulowane bitwy przebiegają w fazach: podejście pod ostrzałem, szarża jazdy, potem walka wręcz. Konni łucznicy nękają wroga, dopóki mają strzały, a posiłki zbierają się przed walką. [Domyślnie: włączone]" />

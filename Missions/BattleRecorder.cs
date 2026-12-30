@@ -23,6 +23,7 @@ internal sealed class BattleRecorder : MissionBehavior
     private readonly BattleTally _tally = new();
     private readonly Dictionary<(CharacterObject Striker, CharacterObject Struck), PairHits> _pairs = new();
     private readonly Dictionary<(PartyBase Party, CharacterObject Troop), int> _maxHp = new();
+    private readonly Dictionary<(CharacterObject?, CharacterObject, CharacterObject, StrikeKind), float> _bonuses = new();
     private DamageModel _model;
     private bool _started;
 
@@ -63,17 +64,26 @@ internal sealed class BattleRecorder : MissionBehavior
         float difficulty = Mission.GetDamageMultiplierOfCombatDifficulty(affectedAgent, affectorAgent);
         if (difficulty <= 0f) return;
 
+        // Simulated hits get the bonuses of their own captains and banners, so the ones of this battle come out of the real hits.
+        float damage = blow.InflictedDamage / difficulty;
+        if (ModSettings.CaptainBonuses)
+        {
+            float bonus = StrikeBonuses.RealDamageFactor(_bonuses, affectorAgent, affectedAgent, striker, struck, blow.IsMissile, damage);
+            if (bonus <= 0f) return;
+            damage /= bonus;
+        }
+
         (CharacterObject, CharacterObject) key = (striker, struck);
         if (!_pairs.TryGetValue(key, out PairHits? pair)) _pairs[key] = pair = new PairHits();
         if (blow.IsMissile)
         {
             pair.MissileHits++;
-            pair.MissileDamage += blow.InflictedDamage / difficulty;
+            pair.MissileDamage += damage;
         }
         else
         {
             pair.MeleeHits++;
-            pair.MeleeDamage += blow.InflictedDamage / difficulty;
+            pair.MeleeDamage += damage;
         }
         CountHealth(affectedAgent, struck, struckParty);
     }

@@ -70,8 +70,11 @@ namespace FixedSimulations
             VanillaSimulationModel.Clear();
             TournamentArmor.Clear();
             TroopClassifier.Clear();
+            WarBanners.Clear();
+            PerkDamage.Clear();
             Globals.Phases.Clear();
             Globals.Health.Clear();
+            Globals.Leaders.Clear();
             // TODO-FS: Globals.Reserves and Globals.Morale are not cleared here; battles still running at game end keep the old campaign in memory.
         }
     }

@@ -63,6 +63,7 @@ internal sealed class PhaseState
     internal readonly float[] Base = new float[2];       // sums per strike: one landed hit from the damage model (HP),
     internal readonly float[] Foreign = new float[2];    //   other mods' bonus ratio,
     internal readonly float[] Leader = new float[2];     //   leader bonus (1 unless SimLeaderBonuses),
+    internal readonly float[] Captain = new float[2];    //   captains, war banners and the perks of heroes,
     internal readonly float[] PhaseF = new float[2];     //   phase factor
     internal readonly int[] Heavy = new int[2];          // raw FS damage ≥ HeavyHitFraction × max HP
     internal readonly int[] Floor = new int[2];          // raw FS damage < 1 (lifted to 1)

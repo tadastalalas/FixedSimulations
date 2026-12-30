@@ -42,6 +42,8 @@
 		<string id="FS_vOmdRGs" text="Le jeu donne aux coups simulés un bonus selon la compétence Tactique du chef d'armée, les atouts de simulation (par ex. Manœuvres de pré-bataille) et sa puissance. Il peut tripler chaque coup. Les vraies batailles n'ont pas ce bonus. [Par défaut : désactivé]" />
 		<string id="FS_Lb3xQ9e" text="Apprendre de mes batailles" />
 		<string id="FS_h7RzVn2" text="Après chaque bataille que vous livrez vous-même, les coups, boucliers et points de vie simulés se rapprochent un peu de ce qui s'est vraiment passé, même avec d'autres mods de combat. Le vainqueur ne compte pas. Conservé hors de vos sauvegardes. Désactivé = les valeurs du mod. [Par défaut : activé]" />
+		<string id="FS_Cp7tN2k" text="Capitaines et bannières de guerre" />
+		<string id="FS_Qe4wBn8" text="Le capitaine d'une formation et la bannière de guerre qui la surmonte aident ses troupes dans les batailles simulées comme dans les vraies : dégâts infligés et subis, et moral. Les héros frappent avec leurs propres avantages. Les mêmes règles pour vous et pour l'IA. [Par défaut : activé]" />
 		<string id="FS_NmNj6Rw" text="Phases de bataille" />
 		<string id="FS_g1GhrNA" text="Activer les phases de bataille" />
 		<string id="FS_4uC2WB4" text="Les batailles simulées se déroulent en phases : approche sous les tirs, charge de cavalerie, puis mêlée. Les archers montés harcèlent tant qu'ils ont des flèches, et les renforts se regroupent avant de combattre. [Par défaut : activé]" />

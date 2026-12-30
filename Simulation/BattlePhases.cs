@@ -384,6 +384,7 @@ internal static class BattlePhases
                + $" atkBase={Ratio(state.Base[1], state.Hits[1]):0.0} defBase={Ratio(state.Base[0], state.Hits[0]):0.0}"
                + $" atkForeign={Ratio(state.Foreign[1], state.Hits[1]):0.000} defForeign={Ratio(state.Foreign[0], state.Hits[0]):0.000}"
                + $" atkLeader={Ratio(state.Leader[1], state.Hits[1]):0.000} defLeader={Ratio(state.Leader[0], state.Hits[0]):0.000}"
+               + $" atkCaptain={Ratio(state.Captain[1], state.Hits[1]):0.000} defCaptain={Ratio(state.Captain[0], state.Hits[0]):0.000}"
                + $" atkPhaseF={Ratio(state.PhaseF[1], state.Hits[1]):0.000} defPhaseF={Ratio(state.PhaseF[0], state.Hits[0]):0.000}"
                + $" atkDownHits={DownHitKey(state.DownHits[1])} defDownHits={DownHitKey(state.DownHits[0])}"
                + $" atkKillsMissile={KillsOfType(state.Xtab[1], true)} defKillsMissile={KillsOfType(state.Xtab[0], true)}"
@@ -850,7 +851,7 @@ internal static class BattlePhases
 
     // FS side of a strike (SimulateHit Last postfix): final FS damage and its parts (raw = before the 1 … cap clamp).
     internal static void OnHit(PhaseState state, MapEventSide struckSide, float damage, TroopClass struckClass, bool missile,
-        float hit, float leader, float foreign, float phase, bool heavy, bool floor)
+        float hit, float leader, float captain, float foreign, float phase, bool heavy, bool floor)
     {
         int s = (int)struckSide.MissionSide, m = missile ? 1 : 0;
         state.Hits[s]++;
@@ -859,6 +860,7 @@ internal static class BattlePhases
         state.HitsByClass[m][s][(int)struckClass]++;
         state.Base[s] += hit;
         state.Leader[s] += leader;
+        state.Captain[s] += captain;
         state.Foreign[s] += foreign;
         state.PhaseF[s] += phase;
         if (heavy)

@@ -15,7 +15,7 @@ namespace FixedSimulations.Compat;
 internal static class CombatSetup
 {
     // Raise it when the meaning or the start of a learned value changes: everybody starts from the beginning then.
-    private const string Format = "1";
+    private const string Format = "2"; // 2: hits without the bonuses of captains and banners (1.5.7.2)
 
     private static readonly string[] DamageMethods = ["GetAttackCollisionResults", "ComputeBlowDamage", "ComputeBlowMagnitude"];
 

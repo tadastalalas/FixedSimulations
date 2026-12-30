@@ -100,6 +100,10 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyBool(Texts.Ids.LearnFromBattles, Order = 5, RequireRestart = false, HintText = Texts.Ids.LearnFromBattlesHint)]
     [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
     public bool LearnFromBattles { get; set; } = ModConfiguration.LearnFromBattlesDefault;
+
+    [SettingPropertyBool(Texts.Ids.CaptainBonuses, Order = 6, RequireRestart = false, HintText = Texts.Ids.CaptainBonusesHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupCombatMods, GroupOrder = 2)]
+    public bool CaptainBonuses { get; set; } = ModConfiguration.CaptainBonusesDefault;
     #endregion
 
     #region Phases

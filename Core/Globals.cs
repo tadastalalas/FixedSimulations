@@ -19,6 +19,9 @@ internal static class Globals
     // Per-side HP memory (D8): damage taken by non-hero troops. Lives for the whole map event (carried across AI sim sessions); cleared on FinishBattle.
     internal static readonly Dictionary<MapEventSide, SimulationHealth> Health = new();
 
+    // Captains and war banners per side. Lives for the whole map event; cleared on FinishBattle.
+    internal static readonly Dictionary<MapEventSide, SideLeaders> Leaders = new();
+
     // True while sampling vanilla GetSideMorale for state init, so our override postfix steps aside.
     internal static bool BypassMoraleOverride;
 

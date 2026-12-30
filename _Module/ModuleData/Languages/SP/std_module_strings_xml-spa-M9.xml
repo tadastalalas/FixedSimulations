@@ -42,6 +42,8 @@
 		<string id="FS_vOmdRGs" text="El juego da a los golpes simulados una bonificación por la habilidad Tácticas del líder del ejército, las ventajas de simulación (p. ej. Maniobras previas a la batalla) y su poder. Puede triplicar cada golpe. Las batallas reales no tienen esa bonificación. [Predeterminado: desactivado]" />
 		<string id="FS_Lb3xQ9e" text="Aprender de mis batallas" />
 		<string id="FS_h7RzVn2" text="Después de cada batalla que luchas en persona, los golpes, escudos y puntos de vida simulados se acercan un poco a lo que ocurrió de verdad, también con otros mods de combate. Quién gana no importa. Se guarda fuera de tus partidas. Desactivado = los valores del mod. [Predeterminado: activado]" />
+		<string id="FS_Cp7tN2k" text="Capitanes y estandartes de guerra" />
+		<string id="FS_Qe4wBn8" text="El capitán de una formación y el estandarte de guerra que ondea sobre ella ayudan a sus tropas en las batallas simuladas como en las reales: daño causado y recibido, y moral. Los héroes golpean con sus propias ventajas. Las mismas reglas para ti y para la IA. [Predeterminado: activado]" />
 		<string id="FS_NmNj6Rw" text="Fases de batalla" />
 		<string id="FS_g1GhrNA" text="Activar las fases de batalla" />
 		<string id="FS_4uC2WB4" text="Las batallas simuladas se desarrollan en fases: avance bajo los proyectiles, carga de caballería y luego cuerpo a cuerpo. Los arqueros a caballo hostigan mientras les quedan flechas, y los refuerzos se reagrupan antes de luchar. [Predeterminado: activado]" />

@@ -25,5 +25,6 @@ internal static class SimulationCleanupPatches
         Globals.Morale.Remove(__instance.DefenderSide);
         Globals.Health.Remove(__instance.AttackerSide);
         Globals.Health.Remove(__instance.DefenderSide);
+        BattleCaptains.Remove(__instance);
     }
 }

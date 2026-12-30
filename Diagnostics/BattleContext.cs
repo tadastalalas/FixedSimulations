@@ -38,7 +38,7 @@ internal static class BattleContext
         $"settings: cap={ModSettings.Enabled} types={B(ModSettings.CapField)}{B(ModSettings.CapSiege)}{B(ModSettings.CapSallyOut)}{B(ModSettings.CapRaid)}{B(ModSettings.CapHideout)}{B(ModSettings.CapNaval)}"
         + $" refill={ModSettings.RefillThresholdPercent}% manualCap={ModSettings.ManualTotalCap} split={ModSettings.SplitMode} spawnPrio={ModSettings.UseSpawnPrioritization} morale={ModSettings.ReplicateMorale}"
         + $" phases={ModSettings.PhasesEnabled} doctrine={ModSettings.Doctrine} approach={ModSettings.ApproachRounds} charge={ModSettings.ChargeBonus:0.00}"
-        + $" rcm={ModSettings.RcmSimulationDamage} rbmDmg={ModSettings.RbmSimulationDamage} calib={ModSettings.DamageCalibration:0.00} horseShare={ModSettings.HorseHitShare}% leaderBonus={ModSettings.SimLeaderBonuses} {BattleLearning.Line()} | mods: RBM={Globals.IsRbmLoaded}";
+        + $" rcm={ModSettings.RcmSimulationDamage} rbmDmg={ModSettings.RbmSimulationDamage} calib={ModSettings.DamageCalibration:0.00} horseShare={ModSettings.HorseHitShare}% leaderBonus={ModSettings.SimLeaderBonuses} captains={ModSettings.CaptainBonuses} {BattleLearning.Line()} | mods: RBM={Globals.IsRbmLoaded}";
 
     private static char B(bool on) => on ? '1' : '0';
 

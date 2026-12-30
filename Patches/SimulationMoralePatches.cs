@@ -67,13 +67,14 @@ internal static class SimulationMoralePatches
 
         // Mission casualty factor: 1 + 2 * removedRatio; reinforcements grow the denominator.
         float removedRatio = (float)__instance.TroopCasualties / (__instance.TroopCasualties + engaged);
-        struck.Current = MathF.Max(0f, struck.Current - Balance.ShockPerCasualty * (1f + Balance.ShockPerShareGone * removedRatio) / engaged);
+        // Captains and banners of the strike that did it (D11).
+        struck.Current = MathF.Max(0f, struck.Current - Balance.ShockPerCasualty * (1f + Balance.ShockPerShareGone * removedRatio) * StrikeBonuses.ShockFactor() / engaged);
 
         if (Globals.Morale.TryGetValue(__instance.OtherSide, out SimulationMorale? striker))
         {
             int strikerEngaged = __instance.OtherSide.NumRemainingSimulationTroops;
             if (strikerEngaged > 0)
-                striker.Current = MathF.Min(Balance.MaxMorale, striker.Current + Balance.GainPerKill / strikerEngaged);
+                striker.Current = MathF.Min(Balance.MaxMorale, striker.Current + Balance.GainPerKill * StrikeBonuses.GainFactor() / strikerEngaged);
         }
 
         // Low morale: individual troops flee (per-agent panic analogue; heroes hold the line).

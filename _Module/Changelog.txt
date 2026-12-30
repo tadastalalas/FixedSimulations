@@ -1,3 +1,15 @@
+FS v1.5.7.2 :
+
+- Added captains to simulated battles: lords and companions lead the infantry, archers, cavalry and horse archers, chosen as in real battles.
+   The perks of a captain change the damage the troops deal and take, and the morale. The same rules for you and for the AI.
+- Added war banners to simulated battles: the banner of a formation helps its troops there, too.
+- Heroes now use their own damage perks in simulated battles.
+- With Battle Boosts, a fallen captain is replaced, as in your real battles.
+- With Banner Effects Actually Work, a formation carries the banner of the lord with the most men in it.
+- With Skill Mastery Redux, the damage bonuses of heroes count in simulated battles.
+- What the mod learned from your battles starts over once, because it now leaves out the bonuses of captains and banners.
+- Added the setting "Captains And War Banners", on by default.
+
 FS v1.5.7.1 :
 
 - Changed AI tournaments to follow the same rules as the tournaments you join: duels and team fights in the same rounds, and a duel at the end.

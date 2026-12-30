@@ -23,6 +23,7 @@
     HorseHitShare            0 to 60. Percent of the hits against mounted troops that strike the horse. Default: 25.
     SimLeaderBonuses         true  - keep the game's bonus from the army leader's Tactics skill and perks. Default: false.
     LearnFromBattles         true  - the battles you fight yourself slowly correct the simulated ones. Default: true.
+    CaptainBonuses           true  - captains, war banners and the perks of heroes count in simulated battles. Default: true.
 
   BattlePhaseSettings
     PhasesEnabled            true  - simulated battles run in phases: approach, contact, melee. Default: true.
@@ -66,6 +67,7 @@
         <HorseHitShare>25</HorseHitShare>
         <SimLeaderBonuses>false</SimLeaderBonuses>
         <LearnFromBattles>true</LearnFromBattles>
+        <CaptainBonuses>true</CaptainBonuses>
     </CombatModSettings>
     <BattlePhaseSettings>
         <PhasesEnabled>true</PhasesEnabled>
