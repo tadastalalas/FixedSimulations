@@ -9,9 +9,6 @@ on:
 jobs:
   release:
     uses: tadastalalas/BannerlordModRelease/.github/workflows/release.yml@main
-    with:
-      archive-old: false   # only for the first latest-only release, then delete the whole block
-      file-id: '7779666'   # the only file on the page; it is already under Old files, so it is not found by itself
     permissions:
       contents: write
     secrets:
