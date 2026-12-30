@@ -1,7 +1,9 @@
 [center][size=4]Simulated battles are [color=#93c47d]fought like real battles[/color]: with reserves, waves, morale, arrows and armor.[/size]
 [size=3]Works for all [color=#93c47d]AI battles[/color] on the world map and for your own [color=#93c47d]Send Troops[/color].[/size]
 
-[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color][/center]
+[color=#93c47d][size=3]Supported game versions: 1.5.7. And legacy 1.4.8.[/size][/color]
+
+[img]https://i.ibb.co/cKSqLW3z/Nexus-Description-Logo.png[/img][/center]
 
 [color=#ffff00][size=4]Why this mod exists[/size][/color]
    In the unmodded game, a simulated battle has little in common with the battle you would fight yourself.
