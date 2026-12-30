@@ -6,71 +6,71 @@
 	<strings>
 		<string id="FS_SfJ68h3" text="修正模拟战斗" />
 		<string id="FS_JKtr4Xc" text="常规" />
-		<string id="FS_ZuPp74v" text="启用参战部队上限" />
-		<string id="FS_QcyH9EA" text="模拟战斗中同时参战的部队数量与真实战斗相同，援军从预备队中调入。[ 预设：启用 ]" />
+		<string id="FS_ZuPp74v" text="启用参战士兵上限" />
+		<string id="FS_QcyH9EA" text="模拟战斗中同时参战的士兵数量与真实战斗相同，援军从预备队中调入。[ 默认：启用 ]" />
 		<string id="FS_iJHmmGl" text="低于此比例时增援 (%)" />
-		<string id="FS_4vVbxwX" text="当一方的参战部队低于其上限份额的这一百分比时，便会调入援军。[ 预设：50 ]" />
+		<string id="FS_4vVbxwX" text="当一方的参战士兵低于其上限份额的这一百分比时，便会调入援军。[ 默认：50 ]" />
 		<string id="FS_lLlup5J" text="手动总上限" />
-		<string id="FS_ECzSJ4s" text="0 = 上限遵循游戏的战斗规模选项（野战、攻城战、出城突袭和海战各有自己的数值）。其他任何数值都是所有战斗类型的总上限。[ 预设：0 ]" />
-		<string id="FS_ohpoxna" text="部队分配规则" />
-		<string id="FS_puDQv1m" text="自动：载入 RBM 时按 50/50 平均分配（RBM 会使真实战斗双方人数相等），否则按游戏的比例分配（一方最多 75%）。也可以指定一种规则。[ 预设：自动 ]" />
+		<string id="FS_ECzSJ4s" text="0 = 上限遵循游戏的战斗规模选项（野战、围城战、出城突袭和海战各有自己的数值）。其他任何数值都是所有战斗类型的总上限。[ 默认：0 ]" />
+		<string id="FS_ohpoxna" text="兵力分配规则" />
+		<string id="FS_puDQv1m" text="自动：加载 RBM 时按 50/50 平均分配（RBM 会使真实战斗双方人数相等），否则按游戏的比例分配（一方最多 75%）。也可以指定一种规则。[ 默认：自动 ]" />
 		<string id="FS_lDVcz0P" text="自动（识别 RBM）" />
-		<string id="FS_DBeq0tO" text="按游戏比例" />
+		<string id="FS_DBeq0tO" text="原版比例" />
 		<string id="FS_720KYdy" text="平均 50/50" />
-		<string id="FS_nQeTkyF" text="使用部队出场顺序" />
-		<string id="FS_MLyjUQD" text="按真实战斗的出场顺序选择参战部队：先是英雄，然后按游戏的部队出场优先级选项。启用 Unit Spawn Prioritization For AI 模组时，AI 一方遵循该模组。[ 预设：启用 ]" />
+		<string id="FS_nQeTkyF" text="使用单位生成优先级" />
+		<string id="FS_MLyjUQD" text="按真实战斗的出场顺序选择参战士兵：英雄优先，其余依照游戏的“单位生成优先级”选项。启用 Unit Spawn Prioritization For AI 模组时，AI 一方遵循该模组。[ 默认：启用 ]" />
 		<string id="FS_RZxBdcW" text="重现真实战斗的士气" />
-		<string id="FS_IrLd4WG" text="模拟战斗使用真实战斗的士气：随伤亡下降，援军到达时回升，士气低落时个别士兵会逃跑。部队不再因每个失利的模拟回合损失 3 点士气。[ 预设：启用 ]" />
+		<string id="FS_IrLd4WG" text="模拟战斗使用真实战斗的士气：随伤亡下降，援军到达时回升，士气低落时个别士兵会逃跑。部队不再因每个失利的模拟回合损失 3 点士气。[ 默认：启用 ]" />
 		<string id="FS_y9DfYSd" text="战斗类型" />
 		<string id="FS_P8VhZtJ" text="野战" />
-		<string id="FS_es8YrZ6" text="攻城战" />
+		<string id="FS_es8YrZ6" text="围城战" />
 		<string id="FS_yf2ogSa" text="出城突袭" />
-		<string id="FS_85MXe1S" text="劫掠" />
+		<string id="FS_85MXe1S" text="掠夺" />
 		<string id="FS_uawOTPP" text="藏身处" />
-		<string id="FS_NvQXDoL" text="进攻方人数以真实藏身处任务的部队数量为上限；所有匪徒都参与防守。[ 预设：启用 ]" />
+		<string id="FS_NvQXDoL" text="进攻方人数以真实藏身处任务的士兵数量为上限；所有强盗都参与防守。[ 默认：启用 ]" />
 		<string id="FS_XTLfglr" text="海战" />
 		<string id="FS_tTZshpx" text="战斗模组 (RCM / RBM)" />
 		<string id="FS_aq5FJYq" text="使用 RCM 伤害模型" />
-		<string id="FS_KJB6c9w" text="载入 Realistic Combat Mod (RCM) 时，模拟命中使用其护甲和武器规则（锁甲抵挡砍击、板甲抵挡穿刺、钝击创伤、投射物穿透）。没有 RCM 时无效。[ 预设：启用 ]" />
+		<string id="FS_KJB6c9w" text="加载 Realistic Combat Mod (RCM) 时，模拟命中使用其护甲和武器规则（锁甲抵挡挥砍、板甲抵挡穿刺、冲击伤害、投射物穿透）。没有 RCM 时无效。[ 默认：启用 ]" />
 		<string id="FS_WUE1K30" text="使用 RBM 伤害模型" />
-		<string id="FS_Mjsd6oz" text="启用 RBM 的 Combat 模块（且未载入 RCM）时，模拟命中使用 RBM 的护甲数值、材质和伤害公式。没有 RBM Combat 时无效。[ 预设：启用 ]" />
+		<string id="FS_Mjsd6oz" text="启用 RBM 的 Combat 模组（且未加载 RCM）时，模拟命中使用 RBM 的护甲数值、材质和伤害公式。没有 RBM Combat 时无效。[ 默认：启用 ]" />
 		<string id="FS_vft7dFI" text="伤害校准" />
-		<string id="FS_1uqSPI4" text="模拟命中伤害的倍数，无论是否使用 RCM 或 RBM。1.0 = 每次命中造成真实战斗中一次命中的伤害。调高可缩短战斗。[ 预设：1.0 ]" />
+		<string id="FS_1uqSPI4" text="模拟命中伤害的倍数，无论是否使用 RCM 或 RBM。1.0 = 每次命中造成真实战斗中一次命中的伤害。调高可缩短战斗。[ 默认：1.0 ]" />
 		<string id="FS_goT1C9i" text="命中马匹的比例 (%)" />
-		<string id="FS_UozZ5ZT" text="对骑乘部队的命中中，击中马匹及其马甲而非骑手的比例。适用于新计算的对阵。[ 预设：25 ]" />
+		<string id="FS_UozZ5ZT" text="命中骑乘士兵时，击中马匹及其护甲而非骑手的比例。适用于新计算的对阵。[ 默认：25 ]" />
 		<string id="FS_RHE2RtV" text="模拟中的统帅加成" />
-		<string id="FS_vOmdRGs" text="游戏会根据军团统帅的战术技能、模拟类技能特长（例如战前机动）及其实力为模拟命中提供加成，可使每次命中的伤害变为三倍。真实战斗中没有这种加成。[ 预设：停用 ]" />
+		<string id="FS_vOmdRGs" text="游戏会根据军团统帅的战术技能、模拟战斗特长（例如战前演练）及其实力为模拟命中提供加成，可使每次命中的伤害变为三倍。真实战斗中没有这种加成。[ 默认：禁用 ]" />
 		<string id="FS_Lb3xQ9e" text="从我的战斗中学习" />
-		<string id="FS_h7RzVn2" text="每次亲自作战之后，模拟战斗的命中、盾牌和生命值会向真实情况靠近一点，使用其他战斗模组时也一样。胜负不影响结果。数据保存在存档之外。关闭 = 使用模组自带的数值。[ 预设：启用 ]" />
+		<string id="FS_h7RzVn2" text="每次亲自作战之后，模拟战斗的命中、盾牌和生命值会向真实情况靠近一点，使用其他战斗模组时也一样。胜负不影响结果。数据保存在存档之外。关闭 = 使用模组自带的数值。[ 默认：启用 ]" />
 		<string id="FS_Cp7tN2k" text="队长与战旗" />
-		<string id="FS_Qe4wBn8" text="编队的队长和编队上方的战旗在模拟战斗中也会像真实战斗一样帮助部队：造成和受到的伤害，以及士气。英雄使用自己的技能特长作战。你和 AI 遵循同样的规则。[ 预设：启用 ]" />
+		<string id="FS_Qe4wBn8" text="编队的队长和编队上方的战旗在模拟战斗中也会像真实战斗一样帮助麾下士兵：影响造成和受到的伤害，以及士气。英雄作战时使用自己的特长。你和 AI 遵循同样的规则。[ 默认：启用 ]" />
 		<string id="FS_NmNj6Rw" text="战斗阶段" />
 		<string id="FS_g1GhrNA" text="启用战斗阶段" />
-		<string id="FS_4uC2WB4" text="模拟战斗分阶段进行：在远程火力下接近、骑兵冲锋，然后近战。骑射手在箭矢用完前进行游击，援军会先集结再参战。[ 预设：启用 ]" />
+		<string id="FS_4uC2WB4" text="模拟战斗分阶段进行：在远程火力下接近、骑兵冲锋，然后近战。骑射手在箭矢用完前进行游击，援军会先集结再参战。[ 默认：启用 ]" />
 		<string id="FS_qrVqFiP" text="战法" />
-		<string id="FS_Xd57aL2" text="自动：载入 RBM 时使用 RBM 战术（更长的接近阶段、反复的骑兵冲锋），否则使用游戏 AI 的简单冲锋，取决于统帅的战术技能。[ 预设：自动 ]" />
-		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_Xd57aL2" text="自动：加载 RBM 时使用 RBM 战术（更长的接近阶段、反复的骑兵冲锋），否则使用游戏 AI 的简单冲锋，取决于统帅的战术技能。[ 默认：自动 ]" />
+		<string id="FS_gTF9wn5" text="原版" />
 		<string id="FS_w53Y0Zb" text="RBM" />
 		<string id="FS_xM681Zt" text="接近阶段时长（回合）" />
-		<string id="FS_ShsKtP9" text="双方战线接触前的远程射击回合数。骑兵、地形以及（Vanilla 战法下）统帅的战术技能会改变它。[ 预设：4 ]" />
+		<string id="FS_ShsKtP9" text="双方战线接触前的远程射击回合数。骑兵、地形以及（原版战法下）统帅的战术技能会改变它。[ 默认：4 ]" />
 		<string id="FS_5LeEfCt" text="骑兵冲锋加成" />
-		<string id="FS_QNFglNJ" text="骑兵首次接敌时的额外伤害。敌方长矛会将其降低。使用 RBM 战法时，其中四分之一在近战中保留。[ 预设：0.30 ]" />
-		<string id="FS_O9Rk6SD" text="竞技大会" />
-		<string id="FS_O36kjE8" text="模拟竞技大会赛程" />
-		<string id="FS_uq2IxpC" text="AI 的竞技大会分轮进行，单人或组队，使用该城镇的武器，与你参加的竞技大会一样。你跳过的比赛也使用相同的选手实力。[ 预设：启用 ]" />
+		<string id="FS_QNFglNJ" text="骑兵首次接敌时的额外伤害。敌方长矛会将其降低。使用 RBM 战法时，其中四分之一在近战中保留。[ 默认：0.30 ]" />
+		<string id="FS_O9Rk6SD" text="竞技大赛" />
+		<string id="FS_O36kjE8" text="模拟竞技大赛赛程" />
+		<string id="FS_uq2IxpC" text="AI 的竞技大赛分轮进行，单人或组队，使用该城镇的武器，与你参加的竞技大赛一样。你跳过的比赛也使用相同的选手实力。[ 默认：启用 ]" />
 		<string id="FS_PGJ4sdb" text="技能的决定性" />
-		<string id="FS_dUrPIK9" text="数值越高，实力更强的选手获胜越多。1.0 = 与实力成正比。[ 预设：2.0 ]" />
+		<string id="FS_dUrPIK9" text="数值越高，实力更强的选手获胜越多。1.0 = 与实力成正比。[ 默认：2.0 ]" />
 		<string id="FS_6gjFwg2" text="士兵实力 (%)" />
-		<string id="FS_6uZRJMW" text="非英雄参赛者的伤害。用来代表只有英雄才拥有的战斗特长。[ 预设：85 ]" />
-		<string id="FS_8THh7zF" text="技术设定" />
+		<string id="FS_6uZRJMW" text="非英雄参赛者的伤害。用来代表只有英雄才拥有的战斗特长。[ 默认：85 ]" />
+		<string id="FS_8THh7zF" text="技术设置" />
 		<string id="FS_sTIzZ3J" text="仅记录玩家的战斗" />
-		<string id="FS_HFzOLGR" text="仅记录您参与的模拟战斗，不记录 AI 部队之间的战斗。[ 预设：停用 ]" />
-		<string id="FS_JQMWa2k" text="除错日志" />
-		<string id="FS_1psRmxV" text="将战斗摘要写入本模组 logs 文件夹中的文件（仅限英文）。[ 预设：停用 ]" />
+		<string id="FS_HFzOLGR" text="仅记录你参与的模拟战斗，不记录 AI 部队之间的战斗。[ 默认：禁用 ]" />
+		<string id="FS_JQMWa2k" text="调试日志" />
+		<string id="FS_1psRmxV" text="将战斗摘要写入本模组 logs 文件夹中的文件（仅限英文）。[ 默认：禁用 ]" />
 		<string id="FS_cH7gIOB" text="已关闭 {MOD}：修正模拟战斗会自行计算模拟战斗。请移除 {MOD}。" />
 		<string id="FS_YafM43V" text="修正模拟战斗无法关闭 {MOD}。模拟战斗的结果将会出错。请在其设置中将其关闭，或将其移除。" />
 		<string id="FS_Rk4vT2n" text="模拟战斗由修正模拟战斗计算，因此已关闭 RBM 的自动结算。RBM 的其他部分保持开启。若要永久关闭：主菜单 - {MENU} - {SETTING}。" />
 		<string id="FS_pW9sLe6" text="{MOD} 也会计算模拟战斗。请不要将其他自动结算模组与修正模拟战斗一起使用。" />
-		<string id="FS_w1NtLTn" text="Realistic Combat Mod 与 RBM 的 Combat 模块同时启用，会互相覆盖护甲和伤害。请在 RBM 设置中停用 Combat（RBM AI 不受影响）。在此之前，模拟战斗遵循 Realistic Combat Mod。" />
+		<string id="FS_w1NtLTn" text="Realistic Combat Mod 与 RBM 的 Combat 模组同时启用，会互相覆盖护甲和伤害。请在 RBM 设置中禁用 Combat（RBM AI 不受影响）。在此之前，模拟战斗遵循 Realistic Combat Mod。" />
 	</strings>
 </base>

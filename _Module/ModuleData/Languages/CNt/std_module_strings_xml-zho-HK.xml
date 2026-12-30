@@ -6,65 +6,65 @@
 	<strings>
 		<string id="FS_SfJ68h3" text="修正模擬戰鬥" />
 		<string id="FS_JKtr4Xc" text="一般" />
-		<string id="FS_ZuPp74v" text="啟用參戰部隊上限" />
-		<string id="FS_QcyH9EA" text="模擬戰鬥中同時參戰的部隊數量與真實戰鬥相同，援軍從預備隊中調入。[ 預設：啟用 ]" />
+		<string id="FS_ZuPp74v" text="啟用參戰士兵上限" />
+		<string id="FS_QcyH9EA" text="模擬戰鬥中同時參戰的士兵數量與真實戰鬥相同，援軍從預備隊中調入。[ 預設：啟用 ]" />
 		<string id="FS_iJHmmGl" text="低於此比例時增援 (%)" />
-		<string id="FS_4vVbxwX" text="當一方的參戰部隊低於其上限份額的這一百分比時，便會調入援軍。[ 預設：50 ]" />
+		<string id="FS_4vVbxwX" text="當一方的參戰士兵低於其上限份額的這一百分比時，便會調入援軍。[ 預設：50 ]" />
 		<string id="FS_lLlup5J" text="手動總上限" />
-		<string id="FS_ECzSJ4s" text="0 = 上限遵循遊戲的戰鬥規模選項（野戰、攻城戰、出城突襲和海戰各有自己的數值）。其他任何數值都是所有戰鬥類型的總上限。[ 預設：0 ]" />
-		<string id="FS_ohpoxna" text="部隊分配規則" />
+		<string id="FS_ECzSJ4s" text="0 = 上限遵循遊戲的戰鬥規模選項（野戰、圍城戰、出城突襲和海戰各有自己的數值）。其他任何數值都是所有戰鬥類型的總上限。[ 預設：0 ]" />
+		<string id="FS_ohpoxna" text="兵力分配規則" />
 		<string id="FS_puDQv1m" text="自動：載入 RBM 時按 50/50 平均分配（RBM 會使真實戰鬥雙方人數相等），否則按遊戲的比例分配（一方最多 75%）。也可以指定一種規則。[ 預設：自動 ]" />
 		<string id="FS_lDVcz0P" text="自動（識別 RBM）" />
-		<string id="FS_DBeq0tO" text="按遊戲比例" />
+		<string id="FS_DBeq0tO" text="原版比例" />
 		<string id="FS_720KYdy" text="平均 50/50" />
-		<string id="FS_nQeTkyF" text="使用部隊出場順序" />
-		<string id="FS_MLyjUQD" text="按真實戰鬥的出場順序選擇參戰部隊：先是英雄，然後按遊戲的部隊出場優先順序選項。啟用 Unit Spawn Prioritization For AI 模組時，AI 一方遵循該模組。[ 預設：啟用 ]" />
+		<string id="FS_nQeTkyF" text="使用重生單位優先級" />
+		<string id="FS_MLyjUQD" text="按真實戰鬥的出場順序選擇參戰士兵：英雄優先，其餘依照遊戲的「重生單位優先級」選項。啟用 Unit Spawn Prioritization For AI 模組時，AI 一方遵循該模組。[ 預設：啟用 ]" />
 		<string id="FS_RZxBdcW" text="重現真實戰鬥的士氣" />
 		<string id="FS_IrLd4WG" text="模擬戰鬥使用真實戰鬥的士氣：隨傷亡下降，援軍到達時回升，士氣低落時個別士兵會逃跑。部隊不再因每個失利的模擬回合損失 3 點士氣。[ 預設：啟用 ]" />
 		<string id="FS_y9DfYSd" text="戰鬥類型" />
 		<string id="FS_P8VhZtJ" text="野戰" />
-		<string id="FS_es8YrZ6" text="攻城戰" />
+		<string id="FS_es8YrZ6" text="圍城戰" />
 		<string id="FS_yf2ogSa" text="出城突襲" />
-		<string id="FS_85MXe1S" text="劫掠" />
+		<string id="FS_85MXe1S" text="掠奪" />
 		<string id="FS_uawOTPP" text="藏身處" />
-		<string id="FS_NvQXDoL" text="進攻方人數以真實藏身處任務的部隊數量為上限；所有匪徒都參與防守。[ 預設：啟用 ]" />
+		<string id="FS_NvQXDoL" text="進攻方人數以真實藏身處任務的士兵數量為上限；所有強盜都參與防守。[ 預設：啟用 ]" />
 		<string id="FS_XTLfglr" text="海戰" />
 		<string id="FS_tTZshpx" text="戰鬥模組 (RCM / RBM)" />
 		<string id="FS_aq5FJYq" text="使用 RCM 傷害模型" />
-		<string id="FS_KJB6c9w" text="載入 Realistic Combat Mod (RCM) 時，模擬命中使用其護甲和武器規則（鎖甲抵擋砍擊、板甲抵擋穿刺、鈍擊創傷、投射物穿透）。沒有 RCM 時無效。[ 預設：啟用 ]" />
+		<string id="FS_KJB6c9w" text="載入 Realistic Combat Mod (RCM) 時，模擬命中使用其護甲和武器規則（鎖甲抵擋揮砍、板甲抵擋穿刺、衝擊傷害、投射物穿透）。沒有 RCM 時無效。[ 預設：啟用 ]" />
 		<string id="FS_WUE1K30" text="使用 RBM 傷害模型" />
 		<string id="FS_Mjsd6oz" text="啟用 RBM 的 Combat 模組（且未載入 RCM）時，模擬命中使用 RBM 的護甲數值、材質和傷害公式。沒有 RBM Combat 時無效。[ 預設：啟用 ]" />
 		<string id="FS_vft7dFI" text="傷害校準" />
 		<string id="FS_1uqSPI4" text="模擬命中傷害的倍數，無論是否使用 RCM 或 RBM。1.0 = 每次命中造成真實戰鬥中一次命中的傷害。調高可縮短戰鬥。[ 預設：1.0 ]" />
 		<string id="FS_goT1C9i" text="命中馬匹的比例 (%)" />
-		<string id="FS_UozZ5ZT" text="對騎乘部隊的命中中，擊中馬匹及其馬甲而非騎手的比例。適用於新計算的對陣。[ 預設：25 ]" />
+		<string id="FS_UozZ5ZT" text="命中騎乘士兵時，擊中馬匹及其護甲而非騎手的比例。適用於新計算的對陣。[ 預設：25 ]" />
 		<string id="FS_RHE2RtV" text="模擬中的統帥加成" />
-		<string id="FS_vOmdRGs" text="遊戲會根據軍團統帥的戰術技能、模擬類技能特長（例如戰前機動）及其實力為模擬命中提供加成，可使每次命中的傷害變為三倍。真實戰鬥中沒有這種加成。[ 預設：停用 ]" />
+		<string id="FS_vOmdRGs" text="遊戲會根據軍團統帥的戰術技能、模擬戰鬥專精（例如戰前操演）及其實力為模擬命中提供加成，可使每次命中的傷害變為三倍。真實戰鬥中沒有這種加成。[ 預設：停用 ]" />
 		<string id="FS_Lb3xQ9e" text="從我的戰鬥中學習" />
-		<string id="FS_h7RzVn2" text="每次親自作戰之後，模擬戰鬥的命中、盾牌和生命值會向真實情況靠近一點，使用其他戰鬥模組時也一樣。勝負不影響結果。資料保存在存檔之外。關閉 = 使用模組自帶的數值。[ 預設：啟用 ]" />
+		<string id="FS_h7RzVn2" text="每次親自作戰之後，模擬戰鬥的命中、盾牌和血量會向真實情況靠近一點，使用其他戰鬥模組時也一樣。勝負不影響結果。資料保存在存檔之外。關閉 = 使用模組自帶的數值。[ 預設：啟用 ]" />
 		<string id="FS_Cp7tN2k" text="隊長與戰旗" />
-		<string id="FS_Qe4wBn8" text="編隊的隊長和編隊上方的戰旗在模擬戰鬥中也會像真實戰鬥一樣幫助部隊：造成和受到的傷害，以及士氣。英雄使用自己的技能特長作戰。你和 AI 遵循同樣的規則。[ 預設：啟用 ]" />
+		<string id="FS_Qe4wBn8" text="編隊的隊長和編隊上方的戰旗在模擬戰鬥中也會像真實戰鬥一樣幫助麾下士兵：影響造成和受到的傷害，以及士氣。英雄作戰時使用自己的專精。你和 AI 遵循同樣的規則。[ 預設：啟用 ]" />
 		<string id="FS_NmNj6Rw" text="戰鬥階段" />
 		<string id="FS_g1GhrNA" text="啟用戰鬥階段" />
 		<string id="FS_4uC2WB4" text="模擬戰鬥分階段進行：在遠程火力下接近、騎兵衝鋒，然後近戰。騎射手在箭矢用完前進行游擊，援軍會先集結再參戰。[ 預設：啟用 ]" />
 		<string id="FS_qrVqFiP" text="戰法" />
 		<string id="FS_Xd57aL2" text="自動：載入 RBM 時使用 RBM 戰術（更長的接近階段、反覆的騎兵衝鋒），否則使用遊戲 AI 的簡單衝鋒，取決於統帥的戰術技能。[ 預設：自動 ]" />
-		<string id="FS_gTF9wn5" text="Vanilla" />
+		<string id="FS_gTF9wn5" text="原版" />
 		<string id="FS_w53Y0Zb" text="RBM" />
 		<string id="FS_xM681Zt" text="接近階段時長（回合）" />
-		<string id="FS_ShsKtP9" text="雙方戰線接觸前的遠程射擊回合數。騎兵、地形以及（Vanilla 戰法下）統帥的戰術技能會改變它。[ 預設：4 ]" />
+		<string id="FS_ShsKtP9" text="雙方戰線接觸前的遠程射擊回合數。騎兵、地形以及（原版戰法下）統帥的戰術技能會改變它。[ 預設：4 ]" />
 		<string id="FS_5LeEfCt" text="騎兵衝鋒加成" />
 		<string id="FS_QNFglNJ" text="騎兵首次接敵時的額外傷害。敵方長矛會將其降低。使用 RBM 戰法時，其中四分之一在近戰中保留。[ 預設：0.30 ]" />
-		<string id="FS_O9Rk6SD" text="競技大會" />
-		<string id="FS_O36kjE8" text="模擬競技大會賽程" />
-		<string id="FS_uq2IxpC" text="AI 的競技大會分輪進行，單人或組隊，使用該城鎮的武器，與你參加的競技大會一樣。你跳過的比賽也使用相同的選手實力。[ 預設：啟用 ]" />
+		<string id="FS_O9Rk6SD" text="競技大賽" />
+		<string id="FS_O36kjE8" text="模擬競技大賽賽程" />
+		<string id="FS_uq2IxpC" text="AI 的競技大賽分輪進行，單人或組隊，使用該城鎮的武器，與你參加的競技大賽一樣。你跳過的比賽也使用相同的選手實力。[ 預設：啟用 ]" />
 		<string id="FS_PGJ4sdb" text="技能的決定性" />
 		<string id="FS_dUrPIK9" text="數值越高，實力更強的選手獲勝越多。1.0 = 與實力成正比。[ 預設：2.0 ]" />
 		<string id="FS_6gjFwg2" text="士兵實力 (%)" />
-		<string id="FS_6uZRJMW" text="非英雄參賽者的傷害。用來代表只有英雄才擁有的戰鬥特長。[ 預設：85 ]" />
+		<string id="FS_6uZRJMW" text="非英雄參賽者的傷害。用來代表只有英雄才擁有的戰鬥專精。[ 預設：85 ]" />
 		<string id="FS_8THh7zF" text="技術設定" />
 		<string id="FS_sTIzZ3J" text="僅記錄玩家的戰鬥" />
-		<string id="FS_HFzOLGR" text="僅記錄您參與的模擬戰鬥，不記錄 AI 部隊之間的戰鬥。[ 預設：停用 ]" />
+		<string id="FS_HFzOLGR" text="僅記錄你參與的模擬戰鬥，不記錄 AI 部隊之間的戰鬥。[ 預設：停用 ]" />
 		<string id="FS_JQMWa2k" text="除錯日誌" />
 		<string id="FS_1psRmxV" text="將戰鬥摘要寫入本模組 logs 資料夾中的檔案（僅限英文）。[ 預設：停用 ]" />
 		<string id="FS_cH7gIOB" text="已關閉 {MOD}：修正模擬戰鬥會自行計算模擬戰鬥。請移除 {MOD}。" />
