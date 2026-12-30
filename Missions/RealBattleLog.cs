@@ -16,7 +16,7 @@ using TaleWorlds.MountAndBlade;
 
 namespace FixedSimulations.Missions;
 
-// FS-FEATURE: REAL battle calibration log (SUMMARY v=2 src=REAL, schema in docs/CALIBRATION.md) | gate: setting:LoggingEnabled
+// FS-FEATURE: REAL battle calibration log (SUMMARY v=2 src=REAL, schema in Docs/CALIBRATION.md) | gate: setting:LoggingEnabled
 // Records player map-event combat missions in the SIM log's vocabulary. Clock = battle time only (deployment
 // reported separately). Every human is tagged when it enters: Roster = troop of a map-event party present at
 // mission start, within that side's healthy start roster; Joined = party absent at start; Extra = anything else

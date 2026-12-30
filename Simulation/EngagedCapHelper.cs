@@ -41,7 +41,7 @@ internal static class EngagedCapHelper
         return Math.Min(allocatedCount, Math.Max(share, 1));
     }
 
-    // TODO-FS: REAL F1: under RBM AI, field battles split by RBM's FieldShare (square-root share, smaller side whole when ≤ size/2; docs/CALIBRATION.md "Mission spawn split"); 50/50 is right only for siege assaults.
+    // TODO-FS: REAL F1: under RBM AI, field battles split by RBM's FieldShare (square-root share, smaller side whole when ≤ size/2; Docs/CALIBRATION.md "Mission spawn split"); 50/50 is right only for siege assaults.
     private static bool UseEqualSplit => ModSettings.SplitMode switch
     {
         TroopSplitRule.VanillaProportional => false,

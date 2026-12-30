@@ -14,7 +14,7 @@ using TaleWorlds.Core;
 namespace FixedSimulations.Patches;
 
 // FS-FEATURE: HP memory: troops keep their damage for the whole battle and go down at their mission max HP | gate: always | Prefix: rewrites the damage argument so vanilla's down test uses HP memory
-// D8 (docs/SIM_MODEL.md): vanilla downs a troop with chance damage ÷ max HP per strike, which pins damage per down at max HP
+// D8 (Docs/SIM_MODEL.md): vanilla downs a troop with chance damage ÷ max HP per strike, which pins damage per down at max HP
 // (F24: SIM 98–103, REAL 148–220). Non-heroes accumulate damage; heroes keep vanilla's hit points. AI battles rebuild troop
 // descriptors every sim session, so survivors' damage is carried by (party, troop) into the next session.
 [HarmonyPatch]

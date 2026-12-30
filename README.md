@@ -11,7 +11,7 @@ The mod saves nothing, so it can be added or removed anytime.
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md). How the simulation works is described in [docs/SIM_MODEL.md](docs/SIM_MODEL.md).
+All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md). How the simulation works is described in [Docs/SIM_MODEL.md](Docs/SIM_MODEL.md).
 
 ## Building
 
