@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Dodatkowe obrażenia jazdy przy pierwszym starciu. Zmniejszają je włócznie wroga. W doktrynie RBM jedna czwarta zostaje na czas walki wręcz. [Domyślnie: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Turnieje" />
 		<string id="FS_O36kjE8" text="Symuluj rundy turniejów" />
-		<string id="FS_uq2IxpC" text="Turnieje SI są rozgrywane w rundach (grupy po czterech, przechodzi dwóch najlepszych, na koniec pojedynek finałowy) zamiast jednego losowania z gry. [Domyślnie: włączone]" />
+		<string id="FS_uq2IxpC" text="Turnieje SI są rozgrywane w rundach, pojedynczo lub w drużynach, bronią danego miasta, tak jak turnieje, w których bierzesz udział. Pominięte walki używają tej samej siły zawodników. [Domyślnie: włączone]" />
 		<string id="FS_PGJ4sdb" text="Waga umiejętności" />
 		<string id="FS_dUrPIK9" text="Wyżej = lepszy zawodnik wygrywa częściej. 1.0 = proporcjonalnie do siły. [Domyślnie: 2.0]" />
 		<string id="FS_6gjFwg2" text="Siła jednostek (%)" />

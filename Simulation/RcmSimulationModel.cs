@@ -19,9 +19,6 @@ internal static class RcmSimulationModel
     private static readonly Dictionary<CharacterObject, Defense> DefenseCache = new();
     private static readonly Dictionary<(CharacterObject Striker, CharacterObject Struck), ZoneTable> PairCache = new();
 
-    private static readonly Dictionary<CharacterObject, float> BluntThroughCache = new();
-    private static Offense? _practiceBlunt;
-
     // Hit distribution: head-top 6%, face 4%, neck 5%, chest 20%, abdomen 15%, shoulders 15%, arms 15%, legs 20%.
     private static readonly (BoneBodyPartType Part, float Weight, float Exposed, bool IsHead)[] ZoneLayout =
     [
@@ -76,8 +73,6 @@ internal static class RcmSimulationModel
         OffenseCache.Clear();
         DefenseCache.Clear();
         PairCache.Clear();
-        BluntThroughCache.Clear();
-        _practiceBlunt = null;
     }
 
     // Null when RCM's code failed: the bridge is off then and the caller takes the next model.
@@ -96,6 +91,36 @@ internal static class RcmSimulationModel
         {
             RcmBridge.SwitchOff(ex);
             return null;
+        }
+    }
+
+    // Hits of tournament fighters in the gear of one match; nothing is cached. False when RCM's code failed, as in GetZoneTable.
+    internal static bool BuildTables(List<TournamentFighter> fighters, ZoneTable?[,] melee, ZoneTable?[,] missile)
+    {
+        try
+        {
+            Defense[] defenses = new Defense[fighters.Count];
+            for (int i = 0; i < defenses.Length; i++) defenses[i] = BuildDefense(fighters[i].Gear, fighters[i].IsMounted);
+            for (int i = 0; i < defenses.Length; i++)
+            {
+                TournamentFighter fighter = fighters[i];
+                Offense strike = BuildMelee(fighter.Character, fighter.Gear);
+                Offense? shot = fighter.Missiles > 0 ? BuildRanged(fighter.Character, fighter.Gear) : null;
+                float strikeNaked = VanillaSimulationModel.NakedDamage(fighter.Character, fighter.Gear, false);
+                float shotNaked = shot is null ? 0f : VanillaSimulationModel.NakedDamage(fighter.Character, fighter.Gear, true);
+                for (int j = 0; j < defenses.Length; j++)
+                {
+                    if (fighters[j].Team == fighter.Team) continue;
+                    melee[i, j] = BuildTable(strike, defenses[j], strikeNaked);
+                    missile[i, j] = shot is null ? null : BuildTable(shot, defenses[j], shotNaked);
+                }
+            }
+            return true;
+        }
+        catch (Exception ex) // interop boundary: RCM's code
+        {
+            RcmBridge.SwitchOff(ex);
+            return false;
         }
     }
 
@@ -303,14 +328,13 @@ internal static class RcmSimulationModel
     private static Defense GetDefense(CharacterObject troop)
     {
         if (DefenseCache.TryGetValue(troop, out Defense? cached)) return cached;
-        Defense built = BuildDefense(troop);
+        Defense built = BuildDefense(troop.Equipment, troop.IsMounted);
         DefenseCache[troop] = built;
         return built;
     }
 
-    private static Defense BuildDefense(CharacterObject troop)
+    private static Defense BuildDefense(Equipment equipment, bool mounted)
     {
-        Equipment equipment = troop.Equipment;
         RcmBridge.ArmorSet armor = RcmBridge.ReadArmor(equipment);
         Zone[] zones = new Zone[ZoneLayout.Length];
         for (int i = 0; i < zones.Length; i++)
@@ -327,41 +351,12 @@ internal static class RcmSimulationModel
             };
         }
 
-        Defense defense = new() { Zones = zones, Mounted = troop.IsMounted };
+        Defense defense = new() { Zones = zones, Mounted = mounted };
         if (defense.Mounted)
         {
             RcmBridge.ZoneArmor harness = RcmBridge.HorseArmor(equipment[EquipmentIndex.HorseHarness], VanillaSimulationModel.HorseArmor(equipment));
             defense.HorseZone = new Zone { Part = BoneBodyPartType.Chest, Weight = 1f, Armor = harness.Armor, Mat = harness.Mat, BoxedMat = harness.BoxedMat };
         }
         return defense;
-    }
-
-    // Tournament: blunt practice weapon vs the troop's own armor. Frontal EV, no horse share, uncompressed.
-    // Null when RCM's code failed, as in GetZoneTable.
-    internal static float? GetBluntDamageThrough(CharacterObject troop)
-    {
-        if (BluntThroughCache.TryGetValue(troop, out float cached)) return cached;
-        try
-        {
-            Offense off = _practiceBlunt ??= BuildPracticeBlunt();
-            Zone[] zones = GetDefense(troop).Zones;
-            float total = 0f;
-            for (int i = 0; i < zones.Length; i++) total += ZoneDamage(off, in zones[i]) * zones[i].Weight;
-            float through = MBMath.ClampFloat(total / (Balance.RcmReferenceMagnitude * off.NakedNorm), Balance.MinArmorThrough, 1f);
-            BluntThroughCache[troop] = through;
-            return through;
-        }
-        catch (Exception ex) // interop boundary: RCM's code
-        {
-            RcmBridge.SwitchOff(ex);
-            return null;
-        }
-    }
-
-    private static Offense BuildPracticeBlunt()
-    {
-        Offense offense = new() { Class = WeaponClass.Mace, DamageType = DamageTypes.Blunt, WeaponFactor = 1f, HelmetBlunt = RcmBridge.MaceVsHelmet, Concussive = RcmBridge.ConcussiveFactor(null, false, 0) };
-        offense.NakedNorm = ComputeNakedNorm(offense);
-        return offense;
     }
 }

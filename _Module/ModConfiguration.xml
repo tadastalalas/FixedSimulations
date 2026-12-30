@@ -31,7 +31,7 @@
     ChargeBonus              0 to 1. Extra cavalry damage on first contact. Default: 0.30.
 
   TournamentSettings
-    TournamentBrackets       true  - AI tournaments are fought in rounds. Default: true.
+    TournamentBrackets       true  - AI tournaments are fought in rounds, with teams and the weapons of the town. Skipped matches use the same strength. Default: true.
     TournamentDecisiveness   0.5 to 4. Higher = the better fighter wins more often. Default: 2.0.
     TournamentTroopStrength  25 to 100. Percent of damage of participants who are not heroes. Default: 85.
 

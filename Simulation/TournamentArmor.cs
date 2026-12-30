@@ -1,61 +1,60 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using FixedSimulations.Compat;
 using FixedSimulations.Core;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
-using TaleWorlds.Library;
-using TaleWorlds.MountAndBlade;
 
 namespace FixedSimulations.Simulation;
 
-// Fraction of a blunt practice-weapon hit reaching the body (1 = unarmored), zone-weighted like
-// RcmSimulationModel. Priority: RCM pipeline > RBM Combat pipeline > vanilla curve.
+// What the fighters of a simulated tournament wear: their own battle armor, as DefaultTournamentModel.GetParticipantArmor gives it in a
+// tournament, or with Balanced Tournament Armor the armor of a soldier of the town's (or their own) culture.
 internal static class TournamentArmor
 {
-    private const string PracticeType = "Mace";
+    private static readonly Dictionary<BasicCultureObject, List<Equipment>> Shared = new();
+    private static bool _isShared, _ownCulture;
+    private static int _tier;
 
-    private static readonly (BoneBodyPartType Part, float Weight, bool Face)[] Zones =
-    [
-        (BoneBodyPartType.Head, Balance.HeadHitShare, false), (BoneBodyPartType.Head, Balance.FaceHitShare, true), (BoneBodyPartType.Neck, Balance.NeckHitShare, false),
-        (BoneBodyPartType.Chest, Balance.ChestHitShare, false), (BoneBodyPartType.Abdomen, Balance.AbdomenHitShare, false), (BoneBodyPartType.ShoulderLeft, Balance.ShoulderHitShare, false),
-        (BoneBodyPartType.ArmLeft, Balance.ArmHitShare, false), (BoneBodyPartType.Legs, Balance.LegHitShare, false),
-    ];
+    internal static bool IsShared => _isShared;
 
-    private static readonly Dictionary<CharacterObject, float> Cache = new();
-
-    internal static void Clear() => Cache.Clear();
-
-    internal static float BluntThrough(CharacterObject c)
+    // Once per tournament, before the first ArmorOf.
+    internal static void Prepare()
     {
-        if (Cache.TryGetValue(c, out float cached)) return cached;
-        float? rcm = RcmBridge.IsActive ? RcmSimulationModel.GetBluntDamageThrough(c) : null;
-        float through = rcm ?? (RbmBridge.IsCombatActive ? RbmThrough(c.Equipment) : VanillaThrough(c.Equipment));
-        Cache[c] = through;
-        return through;
+        Shared.Clear();
+        _isShared = BalancedTournamentArmorBridge.TryRead(out _tier, out _ownCulture);
     }
 
-    private static float RbmThrough(Equipment e)
+    internal static void Clear() => Shared.Clear();
+
+    internal static Equipment ArmorOf(CharacterObject fighter, CultureObject town)
     {
-        float magnitude = RbmBridge.SkillMagnitude(Balance.PracticeMagnitude, PracticeType, DamageTypes.Blunt, Balance.PracticeSkill, StrikeType.Swing, Balance.PracticeWeight);
-        float armored = 0f, naked = 0f;
-        for (int i = 0; i < Zones.Length; i++)
+        if (_isShared)
         {
-            (BoneBodyPartType part, float weight, bool face) = Zones[i];
-            float share = weight * RbmBridge.BodyPartMultiplier(part, DamageTypes.Blunt);
-            float armor = face ? RbmBridge.FaceArmor(e) : RbmBridge.ZoneArmor(e, part);
-            armored += share * RbmBridge.ComputeDamage(PracticeType, DamageTypes.Blunt, magnitude, armor, 1f, RbmBridge.ZoneMaterial(e, part));
-            naked += share * RbmBridge.ComputeDamage(PracticeType, DamageTypes.Blunt, magnitude, 0f, 1f, ArmorComponent.ArmorMaterialTypes.None);
+            List<Equipment> sets = SharedSets(_ownCulture ? fighter.Culture : town);
+            if (sets.Count > 0) return sets[MBRandom.RandomInt(sets.Count)];
         }
-        return MBMath.ClampFloat(armored / MathF.Max(naked, Balance.MinPracticeHit), Balance.MinArmorThrough, 1f);
+        return fighter.RandomBattleEquipment ?? fighter.Equipment;
     }
 
-    // Vanilla blunt: magnitude * 100 / (100 + armor).
-    private static float VanillaThrough(Equipment e)
+    // BalancedTournamentArmorModel.GetParticipantArmor (1.2.1), drawn once per tournament instead of once per fighter.
+    private static List<Equipment> SharedSets(CultureObject culture)
     {
-        float body = e.GetHumanBodyArmorSum();
-        return Balance.HeadAndFaceHitShare * Curve(e.GetHeadArmorSum()) + Balance.NeckHitShare * Curve(body * Balance.NeckArmorFromBody) + Balance.TorsoHitShare * Curve(body)
-             + Balance.ShoulderAndArmHitShare * Curve(e.GetArmArmorSum()) + Balance.LegHitShare * Curve(e.GetLegArmorSum());
+        if (Shared.TryGetValue(culture, out List<Equipment>? sets)) return sets;
+        sets = [];
+        float weakest = float.MaxValue;
+        foreach (CharacterObject soldier in CharacterObject.All)
+        {
+            if (soldier.Culture != culture || soldier.Tier != _tier || !soldier.IsSoldier || soldier.HiddenInEncyclopedia || soldier.IsFemale
+                || soldier.StringId.IndexOf("tutorial", StringComparison.Ordinal) >= 0 || soldier.StringId.IndexOf("conspiracy", StringComparison.Ordinal) >= 0
+                || soldier.RandomBattleEquipment is not { } set) continue;
+            sets.Add(set);
+            weakest = Math.Min(weakest, ArmorSum(set));
+        }
+        for (int i = sets.Count - 1; i >= 0; i--)
+            if (ArmorSum(sets[i]) >= weakest * Balance.SharedArmorMaxRatio) sets.RemoveAt(i);
+        Shared[culture] = sets;
+        return sets;
     }
 
-    private static float Curve(float armor) => Balance.VanillaBluntArmorBase / (Balance.VanillaBluntArmorBase + armor);
+    private static float ArmorSum(Equipment e) => e.GetHeadArmorSum() + e.GetHumanBodyArmorSum() + e.GetLegArmorSum() + e.GetArmArmorSum();
 }

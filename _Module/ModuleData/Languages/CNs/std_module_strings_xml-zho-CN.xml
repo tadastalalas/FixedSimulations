@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="骑兵首次接敌时的额外伤害。敌方长矛会将其降低。使用 RBM 战法时，其中四分之一在近战中保留。[ 预设：0.30 ]" />
 		<string id="FS_O9Rk6SD" text="竞技大会" />
 		<string id="FS_O36kjE8" text="模拟竞技大会赛程" />
-		<string id="FS_uq2IxpC" text="AI 的竞技大会分轮进行（四人一组，前两名晋级，最后进行决赛对决），而不是游戏的一次性抽签。[ 预设：启用 ]" />
+		<string id="FS_uq2IxpC" text="AI 的竞技大会分轮进行，单人或组队，使用该城镇的武器，与你参加的竞技大会一样。你跳过的比赛也使用相同的选手实力。[ 预设：启用 ]" />
 		<string id="FS_PGJ4sdb" text="技能的决定性" />
 		<string id="FS_dUrPIK9" text="数值越高，实力更强的选手获胜越多。1.0 = 与实力成正比。[ 预设：2.0 ]" />
 		<string id="FS_6gjFwg2" text="士兵实力 (%)" />

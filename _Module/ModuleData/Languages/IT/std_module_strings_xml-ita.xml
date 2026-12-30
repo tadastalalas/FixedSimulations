@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Danno extra della cavalleria al primo contatto. Le lance nemiche lo riducono. Con la dottrina RBM un quarto resta durante la mischia. [Predefinito: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Tornei" />
 		<string id="FS_O36kjE8" text="Simula i turni dei tornei" />
-		<string id="FS_uq2IxpC" text="I tornei dell'IA si svolgono a turni (gruppi di quattro, i migliori due avanzano, poi un duello finale) invece del sorteggio unico del gioco. [Predefinito: abilitato]" />
+		<string id="FS_uq2IxpC" text="I tornei dell'IA si svolgono a turni, da soli o a squadre, con le armi della città, come nei tornei a cui partecipi. Gli incontri che salti usano la stessa forza dei combattenti. [Predefinito: abilitato]" />
 		<string id="FS_PGJ4sdb" text="Peso delle abilità" />
 		<string id="FS_dUrPIK9" text="Più alto = il combattente migliore vince più spesso. 1.0 = in proporzione alla forza. [Predefinito: 2.0]" />
 		<string id="FS_6gjFwg2" text="Forza delle truppe (%)" />

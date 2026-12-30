@@ -1,3 +1,12 @@
+FS v1.5.7.1 :
+
+- Changed AI tournaments to follow the same rules as the tournaments you join: duels and team fights in the same rounds, and a duel at the end.
+- Bows, crossbows, throwing weapons, shields and horses count in AI tournaments now. The fighters get the weapons of the town.
+- Matches you skip in a tournament use the same strength of the fighters, with some luck. Before, the winner of a skipped duel was fixed.
+- With Balanced Tournament Armor, the fighters in AI tournaments wear the armor that mod gives them.
+- With the tournaments of Realistic Battle Mod, AI tournaments are fought with sharp weapons, too.
+- With Arena Overhaul Redux, its Grand and Kingdom Tournaments are duels only in AI tournaments, too.
+
 FS v1.5.7.0 :
 
 - This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.

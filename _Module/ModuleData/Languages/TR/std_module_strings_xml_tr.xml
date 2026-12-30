@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="İlk temasta ek süvari hasarı. Düşman mızrakları bunu azaltır. RBM doktrininde dörtte biri yakın dövüş boyunca kalır. [Varsayılan: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Turnuvalar" />
 		<string id="FS_O36kjE8" text="Turnuva turlarını simüle et" />
-		<string id="FS_uq2IxpC" text="Yapay zekâ turnuvaları, oyunun tek çekilişi yerine turlar hâlinde yapılır (dörtlü gruplar, en iyi iki kişi ilerler, sonunda final düellosu). [Varsayılan: etkin]" />
+		<string id="FS_uq2IxpC" text="Yapay zekâ turnuvaları, katıldığın turnuvalardaki gibi tek başına veya takım hâlinde, şehrin silahlarıyla turlar hâlinde yapılır. Atladığın maçlarda da dövüşçülerin aynı gücü kullanılır. [Varsayılan: etkin]" />
 		<string id="FS_PGJ4sdb" text="Becerinin ağırlığı" />
 		<string id="FS_dUrPIK9" text="Yüksek = iyi dövüşçü daha sık kazanır. 1.0 = güçle orantılı. [Varsayılan: 2.0]" />
 		<string id="FS_6gjFwg2" text="Birlik gücü (%)" />

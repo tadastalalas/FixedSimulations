@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Daño adicional de la caballería en el primer contacto. Las lanzas enemigas lo reducen. Con la doctrina RBM, una cuarta parte se mantiene durante el cuerpo a cuerpo. [Predeterminado: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Torneos" />
 		<string id="FS_O36kjE8" text="Simular las rondas de los torneos" />
-		<string id="FS_uq2IxpC" text="Los torneos de la IA se disputan por rondas (grupos de cuatro, pasan los dos mejores y al final un duelo) en lugar del sorteo único del juego. [Predeterminado: activado]" />
+		<string id="FS_uq2IxpC" text="Los torneos de la IA se disputan por rondas, en solitario o por equipos, con las armas de la ciudad, como en los torneos en los que participas. Los combates que omites usan la misma fuerza de los luchadores. [Predeterminado: activado]" />
 		<string id="FS_PGJ4sdb" text="Peso de las habilidades" />
 		<string id="FS_dUrPIK9" text="Más alto = el mejor luchador gana más a menudo. 1.0 = en proporción a la fuerza. [Predeterminado: 2.0]" />
 		<string id="FS_6gjFwg2" text="Fuerza de las tropas (%)" />

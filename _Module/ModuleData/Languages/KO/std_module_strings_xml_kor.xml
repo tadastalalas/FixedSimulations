@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="첫 접촉 때 기병의 추가 피해입니다. 적의 창병이 많을수록 줄어듭니다. RBM 교리에서는 4분의 1이 근접전 동안 유지됩니다. [기본값: 0.30]" />
 		<string id="FS_O9Rk6SD" text="토너먼트" />
 		<string id="FS_O36kjE8" text="토너먼트 대진 시뮬레이션" />
-		<string id="FS_uq2IxpC" text="AI 토너먼트를 게임의 한 번 추첨 대신 여러 라운드(4인 1조, 상위 2명 진출, 마지막에 결승 대결)로 진행합니다. [기본값: 활성화]" />
+		<string id="FS_uq2IxpC" text="AI 토너먼트를 플레이어가 참가하는 토너먼트처럼 개인전 또는 팀전으로, 그 도시의 무기를 사용해 여러 라운드로 진행합니다. 건너뛴 경기에도 같은 참가자 전투력을 사용합니다. [기본값: 활성화]" />
 		<string id="FS_PGJ4sdb" text="스킬의 영향력" />
 		<string id="FS_dUrPIK9" text="높을수록 더 강한 참가자가 자주 이깁니다. 1.0 = 힘에 비례. [기본값: 2.0]" />
 		<string id="FS_6gjFwg2" text="병사 힘 (%)" />

@@ -28,18 +28,12 @@
 [color=#6fa8dc]   Do I still need Auto Resolve Rebalanced? [/color][color=#93c47d]No.[/color] Older versions needed it, now the two don't belong together. [color=#e06666]Please remove it.[/color]
 [color=#6fa8dc]   Does it slow the game down? [/color][color=#93c47d]No.[/color] The damage of every pair of troops is worked out once and then remembered.
 
-[color=#ffff00][size=4]What's new in v1.5.7.0 (since v1.4.0)[/size][/color]
-[color=#ffd966]   This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files".[/color]
-[color=#93c47d]   Mod Configuration Menu and Auto Resolve Rebalanced are no longer required.[/color]
-[color=#ffd966]   Hits use the real weapons, skills and armor of the troops, also without combat mods.[/color]
-[color=#93c47d]   Troops keep their wounds for the whole battle and fall when their hit points are used up.[/color]
-[color=#ffd966]   Shields block arrows and javelins as often as in real battles.[/color]
-[color=#93c47d]   Armies keep their morale longer, and beaten defenders fight nearly to the last man.[/color]
-[color=#ffd966]   The mod learns from the battles you fight yourself, so simulated battles also fit your other combat mods.[/color]
-[color=#93c47d]   "Damage Calibration" is now 1.0 by default, also when you update. You don't have to change anything.[/color]
-[color=#ffd966]   Fixed the armor and damage of Realistic Battle Mod not being used with its newest version.[/color]
-[color=#93c47d]   12 languages, and a settings file for playing without Mod Configuration Menu.[/color]
-[color=#93c47d]   More fixes - see the Changelog tab.[/color]
+[color=#ffff00][size=4]What's new in v1.5.7.1 (since v1.5.7.0)[/size][/color]
+[color=#ffd966]   AI tournaments follow the rules of the tournaments you join: duels and team fights in several rounds, then a final duel.[/color]
+[color=#93c47d]   Bows, crossbows, throwing weapons, shields and horses count in AI tournaments now.[/color]
+[color=#ffd966]   Matches you skip use the same strength of the fighters, with some luck.[/color]
+[color=#93c47d]   AI tournaments use the armor of Balanced Tournament Armor and the sharp weapons of Realistic Battle Mod's tournaments.[/color]
+[color=#ffd966]   The Grand and Kingdom Tournaments of Arena Overhaul Redux are duels only in AI tournaments, too.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
    Every feature is [color=#6aa84f]on[/color] by default, so you can turn off what you don't like.
@@ -80,8 +74,10 @@
 [color=#ffd966]   Parties no longer lose morale for every lost round of the simulation.[/color]
 
 [color=#6fa8dc][size=3]Tournaments[/size][/color]
-[color=#ffd966]   AI tournaments are fought in rounds: groups of four, the best two advance, then a final duel.[/color]
-[color=#93c47d]   Skills, armor and equipment decide who wins more often.[/color]
+[color=#ffd966]   AI tournaments follow the rules of the tournaments you join: duels and team fights in several rounds, then a final duel.[/color]
+[color=#93c47d]   The fighters get the weapons of the town. Skills, armor, shields and horses decide who wins more often.[/color]
+[color=#ffd966]   Matches you skip use the same strength of the fighters, with some luck.[/color]
+[color=#93c47d]   Balanced Tournament Armor, the tournaments of Realistic Battle Mod and the duels of Arena Overhaul Redux count, too.[/color]
 
 [color=#ffff00][size=4]It learns from your battles[/size][/color]
 [color=#ffd966]   After every battle you fight yourself, the simulated hits, shields and hit points move a little towards what really happened.[/color]
@@ -137,6 +133,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
    Uses Harmony patches in the simulation of battles and tournaments. Real battles are not changed.
 [color=#93c47d]   Works with [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/791]Realistic Battle Mod[/url], [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11507]Realistic Combat Mod[/url] and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/9153]Unit Spawn Prioritization For AI[/url]. It finds them by itself.
 [color=#93c47d]   Works with[/color] mods that add a bonus to simulated hits, for example Better Attributes and Mettle.
+[color=#93c47d]   Works with[/color] tournament mods: Balanced Tournament Armor, Tournaments XPanded and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11459]Arena Overhaul Redux[/url].
 [color=#e06666]   Do not use any other auto resolve mod[/color] together with this one, also not [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3453]Auto Resolve Rebalanced[/url]. If one is installed, a red message tells you its name.
 [color=#93c47d]   Handled by itself:[/color] the Auto Resolve of Realistic Battle Mod is switched off while you play with this mod.
 [color=#e06666]   Use only one of the two:[/color] Realistic Combat Mod or the Combat part of Realistic Battle Mod. Both change armor and damage, and this mod warns you when both are on.

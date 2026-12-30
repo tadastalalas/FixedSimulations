@@ -268,33 +268,33 @@ internal static class Balance
     #endregion
 
     #region Tournaments
-    internal const int TournamentHeatSize = 4;
+    // Skill of a fighter: weapon skill + half of his footwork (athletics, or riding on a horse), 1 = 300 points (#16).
     internal const float TournamentSkillCap = 300f;
     internal const float FootworkShare = 0.5f;
-    internal const float MountedPolearmShare = 0.6f;
-    internal const float MountedOneHandedShare = 0.4f;
     internal const float MinCompetence = 0.05f;
-    internal const float MinDamageTaken = 0.0001f;
 
-    // Draw of the weapon set: 40 % one-handed, 20 % each two-handed, polearm, mounted (upper bounds of the roll).
-    internal const float OneHandedDraw = 0.4f;
-    internal const float TwoHandedDraw = 0.6f;
-    internal const float PolearmDraw = 0.8f;
+    // A shot hits with skill ÷ (skill + this): 33 % at 150 points, 50 % at 300, before shields.
+    internal const float TournamentMissileEvasion = 1f;
 
-    // Damage by skill without a combat mod: 0.75 at skill 0 to 1.25 at the cap.
-    internal const float UnskilledDamage = 0.75f;
-    internal const float SkilledDamageGain = 0.5f;
+    // Turns in which only missiles fly, until the fighters meet.
+    internal const int TournamentApproachTurns = 3;
 
-    // Practice weapon the armor is measured with.
-    internal const float PracticeMagnitude = 50f;
-    internal const int PracticeSkill = 150;
-    internal const float PracticeWeight = 2f;
-    internal const float MinArmorThrough = 0.05f;
-    internal const float MinPracticeHit = 0.01f;
+    // A match without a decision ends here: the teams with more health left go on.
+    internal const int TournamentMaxTurns = 1000;
 
-    // Vanilla blunt damage: magnitude × 100 / (100 + armor), weighted by zone.
-    internal const float VanillaBluntArmorBase = 100f;
-    internal const float TorsoHitShare = 0.35f;
-    internal const float ShoulderAndArmHitShare = 0.30f;
+    // Keeps the draw of a fighter's form away from 0 and 1, where it has no end.
+    internal const float MinFormRoll = 0.0001f;
+
+    // The game's bracket (TournamentBehavior.CreateTournamentTree): 2 or 4 teams per match, half of them go on.
+    internal const int TournamentTeamBitsLimit = 3;
+    internal const int TournamentTeamSizeDefault = 4;
+    internal const int TournamentTeamsPerMatchDefault = 4;
+
+    // RBM Tournament takes the shields away in half of the matches with teams of up to 2.
+    internal const float RbmNoShieldChance = 0.5f;
+    internal const int RbmNoShieldTeamSize = 2;
+
+    // Balanced Tournament Armor leaves out sets with this many times the armor of the weakest one.
+    internal const float SharedArmorMaxRatio = 2f;
     #endregion
 }

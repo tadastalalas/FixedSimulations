@@ -77,14 +77,61 @@ internal static class VanillaSimulationModel
         return table;
     }
 
+    // Hits of tournament fighters in the gear of one match; nothing is cached. False when the mission models are missing or failed.
+    internal static bool BuildTables(List<TournamentFighter> fighters, ZoneTable?[,] melee, ZoneTable?[,] missile)
+    {
+        try
+        {
+            if (MissionGameModels.Current is not { } models) return false;
+            Defense[] defenses = new Defense[fighters.Count];
+            for (int i = 0; i < defenses.Length; i++) defenses[i] = BuildDefense(fighters[i].Gear, fighters[i].IsMounted);
+            for (int i = 0; i < defenses.Length; i++)
+            {
+                TournamentFighter fighter = fighters[i];
+                Offense strike = BuildMelee(models, fighter.Character, fighter.Gear);
+                Offense? shot = fighter.Missiles > 0 ? BuildRanged(models, fighter.Character, fighter.Gear) : null;
+                for (int j = 0; j < defenses.Length; j++)
+                {
+                    if (fighters[j].Team == fighter.Team) continue;
+                    melee[i, j] = BuildTable(models, strike, defenses[j]);
+                    missile[i, j] = shot is null ? null : BuildTable(models, shot, defenses[j]);
+                }
+            }
+            return true;
+        }
+        catch (System.Exception e) // interop boundary, as above
+        {
+            Report(e);
+            return false;
+        }
+    }
+
+    // As NakedDamage below, for a fighter in other gear than his own.
+    internal static float NakedDamage(CharacterObject striker, Equipment gear, bool missile)
+    {
+        try
+        {
+            if (MissionGameModels.Current is not { } models) return 0f;
+            Offense? shot = missile ? BuildRanged(models, striker, gear) : null;
+            return NakedDamage(shot ?? BuildMelee(models, striker, gear), missile);
+        }
+        catch (System.Exception e) // interop boundary, as above
+        {
+            Report(e);
+            return 0f;
+        }
+    }
+
+    private static float NakedDamage(Offense offense, bool withSkillBonus) =>
+        withSkillBonus || offense.SkillBonus <= 0f ? offense.NakedNorm : offense.NakedNorm / offense.SkillBonus;
+
     // Unarmored, zone-weighted hit in HP (vanilla weapon damage, with or without its skill bonus); scales the RCM model. 0 if unavailable.
     internal static float NakedDamage(CharacterObject striker, bool withSkillBonus)
     {
         try
         {
             if (MissionGameModels.Current is not { } models) return 0f;
-            Offense offense = GetOffense(models, striker);
-            return withSkillBonus || offense.SkillBonus <= 0f ? offense.NakedNorm : offense.NakedNorm / offense.SkillBonus;
+            return NakedDamage(GetOffense(models, striker), withSkillBonus);
         }
         catch (System.Exception e) // interop boundary, as above
         {
@@ -228,15 +275,14 @@ internal static class VanillaSimulationModel
     private static Defense GetDefense(CharacterObject troop)
     {
         if (DefenseCache.TryGetValue(troop, out Defense? cached)) return cached;
-        Defense built = BuildDefense(troop);
+        Defense built = BuildDefense(troop.Equipment, troop.IsMounted);
         DefenseCache[troop] = built;
         return built;
     }
 
     // Armor per zone as Agent.GetBaseArmorEffectivenessForBodyPart with SandboxAgentStatCalculateModel's sums (no perks).
-    private static Defense BuildDefense(CharacterObject troop)
+    private static Defense BuildDefense(Equipment e, bool mounted)
     {
-        Equipment e = troop.Equipment;
         float head = e.GetHeadArmorSum(), body = e.GetHumanBodyArmorSum(), arms = e.GetArmArmorSum(), legs = e.GetLegArmorSum();
         Zone[] zones = new Zone[ZoneLayout.Length];
         for (int i = 0; i < zones.Length; i++)
@@ -255,7 +301,7 @@ internal static class VanillaSimulationModel
                 },
             };
         }
-        Defense defense = new() { Zones = zones, Mounted = troop.IsMounted };
+        Defense defense = new() { Zones = zones, Mounted = mounted };
         if (!defense.Mounted) return defense;
         defense.HorseArmor = HorseArmor(e);
         defense.HorseAbsorbed = e[EquipmentIndex.Horse].Item?.HorseComponent?.Monster?.AbsorbedDamageRatio ?? 1f;

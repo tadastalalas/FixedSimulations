@@ -65,6 +65,26 @@ internal static class RbmSimulationModel
         return table;
     }
 
+    // Hits of tournament fighters in the gear of one match; nothing is cached.
+    internal static bool BuildTables(List<TournamentFighter> fighters, ZoneTable?[,] melee, ZoneTable?[,] missile)
+    {
+        Defense[] defenses = new Defense[fighters.Count];
+        for (int i = 0; i < defenses.Length; i++) defenses[i] = BuildDefense(fighters[i].Gear, fighters[i].IsMounted);
+        for (int i = 0; i < defenses.Length; i++)
+        {
+            TournamentFighter fighter = fighters[i];
+            Offense strike = BuildMelee(fighter.Character, fighter.Gear);
+            Offense? shot = fighter.Missiles > 0 ? BuildRanged(fighter.Character, fighter.Gear) : null;
+            for (int j = 0; j < defenses.Length; j++)
+            {
+                if (fighters[j].Team == fighter.Team) continue;
+                melee[i, j] = BuildTable(strike, defenses[j]);
+                missile[i, j] = shot is null ? null : BuildTable(shot, defenses[j]);
+            }
+        }
+        return true;
+    }
+
     // RBM's own damage per zone (its magnitudes, armor rework and body-part multipliers), in HP.
     private static ZoneTable BuildTable(Offense off, Defense def)
     {
@@ -207,14 +227,13 @@ internal static class RbmSimulationModel
     private static Defense GetDefense(CharacterObject troop)
     {
         if (DefenseCache.TryGetValue(troop, out Defense? cached)) return cached;
-        Defense built = BuildDefense(troop);
+        Defense built = BuildDefense(troop.Equipment, troop.IsMounted);
         DefenseCache[troop] = built;
         return built;
     }
 
-    private static Defense BuildDefense(CharacterObject troop)
+    private static Defense BuildDefense(Equipment e, bool mounted)
     {
-        Equipment e = troop.Equipment;
         Zone[] zones = new Zone[ZoneLayout.Length];
         for (int i = 0; i < zones.Length; i++)
         {
@@ -227,7 +246,7 @@ internal static class RbmSimulationModel
                 Mat = RbmBridge.ZoneMaterial(e, part),
             };
         }
-        Defense defense = new() { Zones = zones, Mounted = troop.IsMounted };
+        Defense defense = new() { Zones = zones, Mounted = mounted };
         if (defense.Mounted)
             defense.HorseZone = new Zone { Part = BoneBodyPartType.Chest, Weight = 1f, Armor = RbmBridge.HorseBodyArmor(e), Mat = RbmBridge.HorseMaterial(e) };
         return defense;

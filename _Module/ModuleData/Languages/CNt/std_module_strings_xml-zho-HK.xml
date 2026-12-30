@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="騎兵首次接敵時的額外傷害。敵方長矛會將其降低。使用 RBM 戰法時，其中四分之一在近戰中保留。[ 預設：0.30 ]" />
 		<string id="FS_O9Rk6SD" text="競技大會" />
 		<string id="FS_O36kjE8" text="模擬競技大會賽程" />
-		<string id="FS_uq2IxpC" text="AI 的競技大會分輪進行（四人一組，前兩名晉級，最後進行決賽對決），而不是遊戲的一次性抽籤。[ 預設：啟用 ]" />
+		<string id="FS_uq2IxpC" text="AI 的競技大會分輪進行，單人或組隊，使用該城鎮的武器，與你參加的競技大會一樣。你跳過的比賽也使用相同的選手實力。[ 預設：啟用 ]" />
 		<string id="FS_PGJ4sdb" text="技能的決定性" />
 		<string id="FS_dUrPIK9" text="數值越高，實力更強的選手獲勝越多。1.0 = 與實力成正比。[ 預設：2.0 ]" />
 		<string id="FS_6gjFwg2" text="士兵實力 (%)" />

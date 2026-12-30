@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Extra cavalry damage on first contact. Enemy spears reduce it. With the RBM doctrine a quarter of it stays through the melee. [Default: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Tournaments" />
 		<string id="FS_O36kjE8" text="Simulate Tournament Brackets" />
-		<string id="FS_uq2IxpC" text="AI tournaments are fought in rounds (groups of four, the best two advance, then a final duel) instead of the game's single draw. [Default: enabled]" />
+		<string id="FS_uq2IxpC" text="AI tournaments are fought in rounds, alone or in teams, with the weapons of the town, as in the tournaments you join. Matches you skip use the same strength of the fighters. [Default: enabled]" />
 		<string id="FS_PGJ4sdb" text="Skill Decisiveness" />
 		<string id="FS_dUrPIK9" text="Higher = the better fighter wins more often. 1.0 = in proportion to strength. [Default: 2.0]" />
 		<string id="FS_6gjFwg2" text="Troop Strength (%)" />

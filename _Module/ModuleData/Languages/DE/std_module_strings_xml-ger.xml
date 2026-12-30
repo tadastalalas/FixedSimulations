@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Zusätzlicher Kavallerieschaden beim ersten Kontakt. Feindliche Speere verringern ihn. Mit der RBM-Doktrin bleibt ein Viertel davon im Nahkampf erhalten. [Standard: 0.30]" />
 		<string id="FS_O9Rk6SD" text="Turniere" />
 		<string id="FS_O36kjE8" text="Turnierrunden simulieren" />
-		<string id="FS_uq2IxpC" text="KI-Turniere werden in Runden ausgetragen (Vierergruppen, die besten zwei kommen weiter, am Ende ein Finalduell) statt mit der einzelnen Auslosung des Spiels. [Standard: aktiviert]" />
+		<string id="FS_uq2IxpC" text="KI-Turniere werden in Runden ausgetragen, einzeln oder in Teams, mit den Waffen der Stadt, wie in den Turnieren, an denen du teilnimmst. Kämpfe, die du überspringst, nutzen dieselbe Stärke der Kämpfer. [Standard: aktiviert]" />
 		<string id="FS_PGJ4sdb" text="Gewicht der Fähigkeiten" />
 		<string id="FS_dUrPIK9" text="Höher = der bessere Kämpfer gewinnt öfter. 1.0 = im Verhältnis zur Stärke. [Standard: 2.0]" />
 		<string id="FS_6gjFwg2" text="Truppenstärke (%)" />

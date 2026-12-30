@@ -55,7 +55,7 @@
 		<string id="FS_QNFglNJ" text="Dégâts supplémentaires de la cavalerie au premier contact. Les lances ennemies les réduisent. Avec la doctrine RBM, un quart reste pendant la mêlée. [Par défaut : 0.30]" />
 		<string id="FS_O9Rk6SD" text="Tournois" />
 		<string id="FS_O36kjE8" text="Simuler les tours de tournoi" />
-		<string id="FS_uq2IxpC" text="Les tournois de l'IA se jouent en plusieurs tours (groupes de quatre, les deux meilleurs avancent, puis un duel final) au lieu du tirage unique du jeu. [Par défaut : activé]" />
+		<string id="FS_uq2IxpC" text="Les tournois de l'IA se jouent en plusieurs tours, seul ou en équipe, avec les armes de la ville, comme dans les tournois auxquels vous participez. Les combats que vous passez utilisent la même force des combattants. [Par défaut : activé]" />
 		<string id="FS_PGJ4sdb" text="Poids des compétences" />
 		<string id="FS_dUrPIK9" text="Plus haut = le meilleur combattant gagne plus souvent. 1.0 = en proportion de la force. [Par défaut : 2.0]" />
 		<string id="FS_6gjFwg2" text="Force des troupes (%)" />

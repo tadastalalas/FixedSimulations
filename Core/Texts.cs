@@ -80,7 +80,7 @@ internal static class Texts
         public const string ChargeBonusHint = "{=FS_QNFglNJ}Extra cavalry damage on first contact. Enemy spears reduce it. With the RBM doctrine a quarter of it stays through the melee. [Default: 0.30]";
         public const string GroupTournaments = "{=FS_O9Rk6SD}Tournaments";
         public const string TournamentBrackets = "{=FS_O36kjE8}Simulate Tournament Brackets";
-        public const string TournamentBracketsHint = "{=FS_uq2IxpC}AI tournaments are fought in rounds (groups of four, the best two advance, then a final duel) instead of the game's single draw. [Default: enabled]";
+        public const string TournamentBracketsHint = "{=FS_uq2IxpC}AI tournaments are fought in rounds, alone or in teams, with the weapons of the town, as in the tournaments you join. Matches you skip use the same strength of the fighters. [Default: enabled]";
         public const string TournamentDecisiveness = "{=FS_PGJ4sdb}Skill Decisiveness";
         public const string TournamentDecisivenessHint = "{=FS_dUrPIK9}Higher = the better fighter wins more often. 1.0 = in proportion to strength. [Default: 2.0]";
         public const string TournamentTroopStrength = "{=FS_6gjFwg2}Troop Strength (%)";
