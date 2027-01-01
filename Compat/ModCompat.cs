@@ -21,7 +21,7 @@ namespace FixedSimulations.Compat;
 // FS-FEATURE: warning about any other mod that calculates simulated hits itself | gate: always
 internal static class ModCompat
 {
-    // Policy (Docs/SIM_MODEL.md): a mod that replaces the simulation is switched off, a mod that adds a bonus stays.
+    // Policy (notes: SIM_MODEL): a mod that replaces the simulation is switched off, a mod that adds a bonus stays.
     // RBM: only its Auto Resolve DLL (simulated damage, morale, its battle panel); Combat, AI and the rest of RBM stay.
     private static readonly SimulationMod RbmAutoResolve = new("RBM Auto Resolve", "RBMAutoResolve", "com.rbmautoresolve");
     private static readonly SimulationMod[] SimulationMods = [new("Auto Resolve Rebalanced", "AutoResolveRebalanced", "CIMO.AutoResolveRebalanced"), RbmAutoResolve];

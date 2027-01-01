@@ -11,7 +11,7 @@ The mod learns from the battles the player fights: they slowly correct the simul
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md). How the simulation works is described in [Docs/SIM_MODEL.md](Docs/SIM_MODEL.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/12593).
 
 ## Building
 

@@ -38,7 +38,7 @@ internal sealed class PhaseState
     internal readonly int[][][] HitsByClass = [ // [missile 0/1][struckSide][struckClass]
         [new int[TroopClassifier.ClassCount], new int[TroopClassifier.ClassCount]],
         [new int[TroopClassifier.ClassCount], new int[TroopClassifier.ClassCount]]];
-    // SUMMARY v=2 ledger (log only; schema in Docs/CALIBRATION.md). Side index as above.
+    // SUMMARY v=2 ledger (log only; schema in notes: CALIBRATION). Side index as above.
     internal string Seed = "-";
     internal int PlayerSimRound = -1;                    // TotalRounds when the player simulation began; -1 = AI battle
     internal bool EndLogged;                             // finished + SUMMARY written (player sims: at the result round)

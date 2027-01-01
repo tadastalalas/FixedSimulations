@@ -1,7 +1,7 @@
 ﻿namespace FixedSimulations.Core;
 
 // Every fixed number of the simulated battles and tournaments. What players may change is in ModConfiguration.
-// Read TUNING.md before you change a value: it says which ones are settled and why (#N = entry N there).
+// Read notes: TUNING before you change a value: it says which ones are settled and why (#N = entry N there).
 internal static class Balance
 {
     internal const float PercentToShare = 0.01f;
