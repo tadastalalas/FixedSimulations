@@ -15,6 +15,7 @@ namespace FixedSimulations.Simulation;
 // How much the perks of a captain, and of a hero for his own hits, change the damage of a strike. Asks the game's own damage model for the same hit
 // with and without them, so there is no copied list of perks and models of other mods count, too.
 // Only the two steps of the model that work outside a mission (no agents): ApplyDamageAmplifications and ApplyDamageReductions.
+// War Sails needs a patch for it: Compat\WarSailsBridge.cs.
 internal static class PerkDamage
 {
     private static readonly AttackCollisionData Swing = Collision(StrikeType.Swing);
@@ -52,7 +53,7 @@ internal static class PerkDamage
         catch (Exception e)
         {
             _failed = true;
-            FsLog.Warn($"The damage model of the game could not be asked outside a battle: perks of captains and heroes do not count in simulated battles. {e.GetType().Name}: {e.Message}");
+            FsLog.Warn($"The damage model of the game could not be asked outside a battle: perks of captains and heroes do not count in simulated battles. {e}");
             return 1f;
         }
     }

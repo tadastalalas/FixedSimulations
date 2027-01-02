@@ -28,6 +28,7 @@ namespace FixedSimulations
         {
             base.OnBeforeInitialModuleScreenSetAsRoot();
             ModCompat.SwitchOffSimulationMods("after load"); // every module's OnSubModuleLoad has run
+            if (_harmony is not null) WarSailsBridge.TryApply(_harmony);
         }
 
         protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
